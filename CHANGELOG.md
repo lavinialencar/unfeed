@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.1
+
+- Fixed two small players on screen: YouTube's own "Continue watching" player no longer shows up next to Unfeed's
+
 ## 1.5.0
 
 - Welcome screens on the first open: choose what you want to see, then sign in with Google or use it without an account. They are also in Settings

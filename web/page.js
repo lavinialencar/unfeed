@@ -1380,7 +1380,8 @@
     if (Date.now() - desde > 2500) anotarVisita();
   }, 1500);
 
-  // security: if YouTube's own small player opens in a tab via another path, it won't play over it
+  // YouTube's own small player ("Continue watching" opens it by itself) never shows or plays in a tab: Unfeed has its own
+  if (PAPEL === 'aba') html.setAttribute('tela-aba', '');
   if (PAPEL === 'aba') document.addEventListener('play', (e) => {
     if (e.target.tagName === 'VIDEO' && e.target.closest('ytd-miniplayer')) e.target.pause();
   }, true);

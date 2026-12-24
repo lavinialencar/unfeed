@@ -277,6 +277,7 @@ tp-yt-iron-overlay-backdrop + ytd-mealbar-promo-renderer { display: none !import
 
 /* the "View products" tag over the video, and the notice YouTube shows when it notices an ad blocker (marked in page.js) */
 #movie_player .ytp-suggested-action, snackbar-container[tela-aviso] { display: none !important; }
+html[tela-aba] ytd-miniplayer { display: none !important; }   /* the app has its own miniplayer */
 /* with the blocker on: sponsored cards in search, on Home and beside the video, which uBlock Origin Lite leaves in place */
 html[tela-sem-anuncio] :is(ytd-ad-slot-renderer, ytd-in-feed-ad-layout-renderer, ytd-search-pyv-renderer, ytd-promoted-sparkles-web-renderer, ytd-player-legacy-desktop-watch-ads-renderer, #player-ads, ytd-rich-item-renderer:has(ytd-ad-slot-renderer)) { display: none !important; }
 
