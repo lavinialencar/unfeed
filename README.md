@@ -12,9 +12,9 @@ Unfeed opens YouTube in its own Mac window, **with an ad blocker built in**, and
 
 It is written in Swift and uses the web engine that already comes with macOS. The download is about 11 MB, and most of that is the ad blocker.
 
-[![Watch the demo, 80 seconds with sound. Unfeed playing a video](docs/demo.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=4)
+[![Watch the demo, 80 seconds with sound. The YouTube home page with its row of Shorts lit up](docs/demo.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=4)
 
-[Watch the demo](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=4), 80 seconds. It compares a YouTube page with the same page in Unfeed.
+[Watch the demo](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=4), 80 seconds. It starts on the YouTube home page and ends in Unfeed.
 
 ## Ad blocker built in
 
