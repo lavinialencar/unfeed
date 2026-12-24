@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
+## 1.0.1
 
+- New icon
 - Homebrew install
 - New README, images and a full guide
 

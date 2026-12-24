@@ -23,11 +23,14 @@ cp "$HERE/Info.plist" "$APP/Contents/Info.plist"
 # one folder per language: macOS uses them to translate its own texts (Window menu, About panel)
 touch "$RES"/{en,pt-BR,es}.lproj/InfoPlist.strings
 
-# icon
+# icon (the two smallest sizes use a version with a larger cube)
 SET="$WORK/icon.iconset"; mkdir -p "$SET"
 for t in 16 32 128 256 512; do
-  sips -z $t $t "$HERE/icon.png" --out "$SET/icon_${t}x${t}.png" >/dev/null
-  sips -z $((t*2)) $((t*2)) "$HERE/icon.png" --out "$SET/icon_${t}x${t}@2x.png" >/dev/null
+  one="$HERE/icon.png"; two="$HERE/icon.png"
+  (( t <= 32 )) && one="$HERE/icon-small.png"
+  (( t == 16 )) && two="$HERE/icon-small.png"
+  sips -z $t $t "$one" --out "$SET/icon_${t}x${t}.png" >/dev/null
+  sips -z $((t*2)) $((t*2)) "$two" --out "$SET/icon_${t}x${t}@2x.png" >/dev/null
 done
 iconutil -c icns "$SET" -o "$RES/icon.icns"
 

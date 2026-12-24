@@ -4,22 +4,7 @@
 
 Cada clique, atalho e ajuste. Uma versão curta fica dentro do app: abra os Ajustes, depois o guia.
 
-[No vídeo](#no-vídeo) &nbsp; [Fila](#fila) &nbsp; [Canais](#canais) &nbsp; [Botão direito](#botão-direito) &nbsp; [O que some](#o-que-some) &nbsp; [Línguas](#línguas) &nbsp; [Teclado](#teclado) &nbsp; [Links de outros apps](#links-de-outros-apps) &nbsp; [Cópia dos ajustes](#cópia-dos-ajustes)
-
-## No vídeo
-
-| Clique | Vídeo grande | Miniplayer |
-|---|---|---|
-| 1 clique | Toca ou pausa | Volta pro tamanho grande |
-| 2 cliques | Tela cheia | Tela cheia |
-| 1 clique direito | Menu | Menu |
-| 2 cliques direitos | Vídeo flutuante | Vídeo flutuante |
-
-- O menos e o mais ao lado do tempo mudam a velocidade de 0,25 em 0,25. Clique no número pra voltar a 1x.
-- As duas setas redondas voltam e avançam 10 segundos.
-- Quando o vídeo tem capítulos, clique no nome do capítulo pra abrir a lista do lado.
-- O menu do botão direito repete o vídeo, copia a foto do momento ou copia o link daquele ponto.
-- Trocar de app com um vídeo tocando liga o vídeo flutuante. Dá pra desligar nos Ajustes.
+[Fila](#fila) &nbsp; [Canais](#canais) &nbsp; [No vídeo](#no-vídeo) &nbsp; [Botão direito](#botão-direito) &nbsp; [O que some](#o-que-some) &nbsp; [Línguas](#línguas) &nbsp; [Teclado](#teclado) &nbsp; [Links de outros apps](#links-de-outros-apps) &nbsp; [Cópia dos ajustes](#cópia-dos-ajustes)
 
 ## Fila
 
@@ -39,6 +24,20 @@ A fila fica guardada quando você fecha o app.
 
 **Esconder um canal.** Botão direito nele. Pra trazer de volta, botão direito no ícone do Início.
 
+## No vídeo
+
+| Clique | Vídeo grande | Miniplayer |
+|---|---|---|
+| 1 clique | Toca ou pausa | Volta pro tamanho grande |
+| 2 cliques | Tela cheia | Tela cheia |
+| 1 clique direito | Menu | Menu |
+| 2 cliques direitos | Vídeo flutuante | Vídeo flutuante |
+
+- O menos e o mais ao lado do tempo mudam a velocidade de 0,25 em 0,25. Clique no número pra voltar a 1x.
+- As duas setas redondas voltam e avançam 10 segundos.
+- O menu do botão direito repete o vídeo, copia a foto do momento ou copia o link daquele ponto.
+- Trocar de app com um vídeo tocando liga o vídeo flutuante. Dá pra desligar nos Ajustes.
+
 ## Botão direito
 
 | Em | Dá pra |
@@ -50,7 +49,7 @@ A fila fica guardada quando você fecha o app.
 
 ## O que some
 
-Shorts, Joguinhos, postagens e Hype já vêm escondidos. Link de Short abre como vídeo normal. Estes têm chave nos Ajustes:
+Shorts, Joguinhos, postagens, enquetes, Hype e a faixa "Mais relevantes" das Inscrições já vêm escondidos. Link de Short abre como vídeo normal. Estes têm chave nos Ajustes:
 
 | Ajuste | O que faz |
 |---|---|

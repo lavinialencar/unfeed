@@ -4,22 +4,7 @@
 
 Every click, shortcut and setting. A shorter version lives inside the app: open Settings, then the guide.
 
-[On the video](#on-the-video) &nbsp; [Queue](#queue) &nbsp; [Channels](#channels) &nbsp; [Right-click](#right-click) &nbsp; [What gets hidden](#what-gets-hidden) &nbsp; [Languages](#languages) &nbsp; [Keyboard](#keyboard) &nbsp; [Links from other apps](#links-from-other-apps) &nbsp; [Backup](#backup)
-
-## On the video
-
-| Click | Large video | Miniplayer |
-|---|---|---|
-| 1 click | Play or pause | Back to full size |
-| 2 clicks | Full screen | Full screen |
-| 1 right-click | Menu | Menu |
-| 2 right-clicks | Picture in Picture | Picture in Picture |
-
-- The minus and plus next to the time change the speed by 0.25. Click the number to go back to 1x.
-- The two round arrows go 10 seconds back and forward.
-- When a video has chapters, click the chapter name to open the list beside the video.
-- The right-click menu can loop the video, copy the current frame, or copy a link to that moment.
-- Switching apps while a video plays turns on Picture in Picture. You can turn this off in Settings.
+[Queue](#queue) &nbsp; [Channels](#channels) &nbsp; [On the video](#on-the-video) &nbsp; [Right-click](#right-click) &nbsp; [What gets hidden](#what-gets-hidden) &nbsp; [Languages](#languages) &nbsp; [Keyboard](#keyboard) &nbsp; [Links from other apps](#links-from-other-apps) &nbsp; [Backup](#backup)
 
 ## Queue
 
@@ -39,6 +24,20 @@ The queue is saved when you quit.
 
 **Hide a channel.** Right-click it. To bring it back, right-click the Home icon.
 
+## On the video
+
+| Click | Large video | Miniplayer |
+|---|---|---|
+| 1 click | Play or pause | Back to full size |
+| 2 clicks | Full screen | Full screen |
+| 1 right-click | Menu | Menu |
+| 2 right-clicks | Picture in Picture | Picture in Picture |
+
+- The minus and plus next to the time change the speed by 0.25. Click the number to go back to 1x.
+- The two round arrows go 10 seconds back and forward.
+- The right-click menu can loop the video, copy the current frame, or copy a link to that moment.
+- Switching apps while a video plays turns on Picture in Picture. You can turn this off in Settings.
+
 ## Right-click
 
 | On | You can |
@@ -50,7 +49,7 @@ The queue is saved when you quit.
 
 ## What gets hidden
 
-Shorts, Playables, posts and Hype are hidden from the start. A Shorts link opens as a regular video. These have a switch in Settings:
+Shorts, Playables, posts, polls, Hype and the "Most relevant" shelf in Subscriptions are hidden from the start. A Shorts link opens as a regular video. These have a switch in Settings:
 
 | Setting | What it does |
 |---|---|

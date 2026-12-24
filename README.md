@@ -8,40 +8,53 @@
   <a href="README.pt-BR.md">Português</a>
 </p>
 
-Unfeed opens YouTube in its own Mac window and leaves out Shorts, Playables, posts and Hype. Your subscriptions, playlists and history are all there, because it is your own YouTube account.
+Unfeed opens YouTube in its own Mac window and leaves out most of what YouTube puts between you and a video. Your subscriptions, playlists and history are all there, because it is your own YouTube account.
 
-It is written in Swift and uses the web engine that already comes with macOS. The download is 2.2 MB.
+It is written in Swift and uses the web engine that already comes with macOS. The download is about 2 MB.
 
-## Keep watching while you browse
+## A queue that stays
 
-![A YouTube channel page in Unfeed, with a video still playing in the bottom corner](docs/miniplayer.png)
+![The queue open over a Blender film, with six more films lined up](docs/queue.png)
 
-Open another page and the video moves to the corner. Leave the app and it floats above your other windows. Click the X when you are done with it.
+Click the queue button on any thumbnail and the video goes to the end of the line. Drag to reorder, click the X to remove. When one video ends, the next one starts.
 
-## Sort your channels into groups
+Quit the app, restart the Mac, come back next week. The queue is still there.
+
+## Your channels, in groups
 
 ![Creating a group called Space with four channels selected](docs/groups.png)
 
-Pick the channels, name the group, and it becomes a filter at the top of your subscriptions. The same page lets you search, sort and unsubscribe.
+Pick the channels, name the group, and it becomes a filter at the top of your subscriptions. Open Space and you only see videos about space. The same page lets you search, sort and unsubscribe.
 
-## Jump to the part you want
+## YouTube Music in the same window
 
-![Chapters listed beside a Blender video](docs/chapters.png)
+![YouTube Music open in its own tab inside Unfeed](docs/music.png)
 
-Chapters open as a list beside the video. Speed and 10-second skips sit next to the time, so you don't have to open a menu for them.
+Music has its own tab, next to your subscriptions. No second app and no browser tab to lose.
 
-## Line up what's next, hide what you don't want
+## Only the videos
 
-<table>
-  <tr>
-    <td width="50%"><img src="docs/queue.png" alt="The queue with six Blender films, each with a drag handle and a remove button"></td>
-    <td width="50%"><img src="docs/settings.png" alt="Settings with switches for Shorts, clickbait titles, watched videos and members-only videos"></td>
-  </tr>
-  <tr>
-    <td valign="top"><b>The queue stays.</b> Drag to reorder it. Quit the app, and it is still there tomorrow.</td>
-    <td valign="top"><b>You choose what goes.</b> Hide videos by word, videos you have watched, members-only videos, comments and recommendations.</td>
-  </tr>
-</table>
+![A Blender film with no comments or suggestions around it, and the switches that hide them](docs/clean.png)
+
+**Gone from the start**
+
+- Shorts
+- Playables, posts, polls and the other strips YouTube puts in the middle of Home
+- The "Most relevant" shelf in Subscriptions, so you get your channels by date
+- Join, Hype and Thanks buttons
+
+**You decide, with a switch for each**
+
+- Comments
+- Suggested videos beside the player
+- Videos you have watched, and members-only videos
+- Any video with a word you choose in the title
+
+## Keep watching while you browse
+
+![Blender Studio's channel in Unfeed, with a film still playing in the bottom corner](docs/miniplayer.png)
+
+Open another page and the video moves to the corner. Leave the app and it floats above your other windows.
 
 ## And also
 
@@ -124,7 +137,7 @@ Bug reports, ideas and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING
 
 Unfeed started from [Brisa](https://github.com/pinhoco/Brisa) by pinhoco, under the MIT license, and keeps its history in this repository. Sponsor segments come from [SponsorBlock](https://sponsor.ajay.app/) and community titles from [DeArrow](https://dearrow.ajay.app/), both [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
-The film in the images is [Spring](https://studio.blender.org/projects/spring/) by Blender Studio, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Other thumbnails and channel pictures belong to their creators.
+The films in the images are by [Blender Studio](https://studio.blender.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): Project Gold, Singularity, Coffee Run and Caminandes 3. Other thumbnails, covers and channel pictures belong to their creators.
 
 Unfeed is an unofficial app. It is not affiliated with, endorsed by or sponsored by YouTube or Google. YouTube is a trademark of Google LLC.
 
