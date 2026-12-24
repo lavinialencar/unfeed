@@ -33,11 +33,17 @@ The queue is saved when you quit.
 | 1 right-click | Menu | Menu |
 | 2 right-clicks | Picture in Picture | Picture in Picture |
 
-- The minus and plus next to the time change the speed by 0.25. Click the number to go back to 1x.
-- The two round arrows go 10 seconds back and forward.
-- When a video has chapters, click the chapter name to open the list beside the video.
-- The right-click menu can loop the video, copy the current frame, or copy a link to that moment.
-- Switching apps while a video plays turns on Picture in Picture. You can turn this off in Settings.
+![The player controls in Unfeed](controls.png)
+
+1. Previous and next video. Next takes the first one in your queue. With an empty queue, it follows the YouTube playlist you are in, or plays what YouTube suggests.
+2. Back and forward 10 seconds.
+3. Speed, in steps of 0.25. Click the number to go back to 1x.
+4. Previous and next chapter. These two show up when the video has chapters.
+5. The chapter name. Click it to open the list beside the video.
+
+The right-click menu can also loop the video, copy the current frame, or copy a link to that moment.
+
+Switching apps while a video plays turns on Picture in Picture. You can turn this off in Settings.
 
 ## Right-click
 
@@ -82,7 +88,10 @@ The app itself is in English, Portuguese and Spanish, and follows your Mac unles
 | ⌘+, ⌘−, ⌘0 | Interface size |
 | ⌃⌘F | Window in full screen |
 | ⇧⌘K | Play or pause |
-| ⇧⌘N | Next in queue |
+| ⇧⌘N | Next video |
+| ⇧⌘B | Previous video |
+| ⌥⌘→ | Next chapter |
+| ⌥⌘← | Previous chapter |
 | ⇧⌘L | Open the queue |
 | ⇧⌘M | Miniplayer |
 | ⇧⌘P | Picture in Picture |

@@ -33,11 +33,17 @@ A fila fica guardada quando você fecha o app.
 | 1 clique direito | Menu | Menu |
 | 2 cliques direitos | Vídeo flutuante | Vídeo flutuante |
 
-- O menos e o mais ao lado do tempo mudam a velocidade de 0,25 em 0,25. Clique no número pra voltar a 1x.
-- As duas setas redondas voltam e avançam 10 segundos.
-- Quando o vídeo tem capítulos, clique no nome do capítulo pra abrir a lista do lado.
-- O menu do botão direito repete o vídeo, copia a foto do momento ou copia o link daquele ponto.
-- Trocar de app com um vídeo tocando liga o vídeo flutuante. Dá pra desligar nos Ajustes.
+![Os controles do player no Unfeed](controls.png)
+
+1. Vídeo anterior e próximo vídeo. O próximo é o primeiro da sua fila. Com a fila vazia, segue a playlist do YouTube em que você está ou toca o que o YouTube sugere.
+2. Voltar e avançar 10 segundos.
+3. Velocidade, de 0,25 em 0,25. Clique no número pra voltar a 1x.
+4. Capítulo anterior e próximo capítulo. Só aparecem quando o vídeo tem capítulos.
+5. O nome do capítulo. Clique nele pra abrir a lista do lado do vídeo.
+
+O menu do botão direito também repete o vídeo, copia a foto do momento ou copia o link daquele ponto.
+
+Trocar de app com um vídeo tocando liga o vídeo flutuante. Dá pra desligar nos Ajustes.
 
 ## Botão direito
 
@@ -82,7 +88,10 @@ O app está em português, inglês e espanhol, e segue a língua do Mac se você
 | ⌘+, ⌘−, ⌘0 | Tamanho da interface |
 | ⌃⌘F | Janela em tela cheia |
 | ⇧⌘K | Toca ou pausa |
-| ⇧⌘N | Próximo da fila |
+| ⇧⌘N | Próximo vídeo |
+| ⇧⌘B | Vídeo anterior |
+| ⌥⌘→ | Próximo capítulo |
+| ⌥⌘← | Capítulo anterior |
 | ⇧⌘L | Abre a fila |
 | ⇧⌘M | Miniplayer |
 | ⇧⌘P | Vídeo flutuante |

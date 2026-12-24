@@ -518,6 +518,7 @@ extension Janela {
         p.observe(\.url, options: [.new]) { [weak self, weak p] _, _ in
           guard let self = self, let p = p else { return }
           //video from the queue opened directly via the cover is removed from it to prevent replaying later
+          if let id = idDoVideo(p.url) { self.anotarTroca(id) }
           if let id = idDoVideo(p.url), let i = self.fila.firstIndex(where: { $0.id == id }) { self.tirarDaFila(i) }
           if p === self.web { self.marcarSecao() }
         },
@@ -857,6 +858,32 @@ extension Janela {
     filaMudou()
     abrirVideo("/watch?v=\(item.id)", mini: !playerCheio)
   }
+  //---------- previous and next video ----------
+  //every video that goes through the player is noted: back walks the list, next returns to where it was, then the queue
+  func anotarTroca(_ id: String) {
+    defer { Troca.atual = id; avisarAnterior() }
+    guard let antes = Troca.atual, antes != id else { return }
+    if Troca.pedido == id { Troca.pedido = nil; return }
+    Troca.pedido = nil
+    Troca.antes.append(antes); Troca.depois = []
+    if Troca.antes.count > 50 { Troca.antes.removeFirst() }
+  }
+  func avisarAnterior() { player?.evaluateJavaScript("window.telaTemAnterior && window.telaTemAnterior(\(!Troca.antes.isEmpty))") }
+  func videoAnterior() {
+    guard player != nil, let id = Troca.antes.popLast() else { return }
+    if let a = Troca.atual { Troca.depois.append(a) }
+    Troca.pedido = id
+    abrirVideo("/watch?v=\(id)", mini: !playerCheio)
+  }
+  func proximoVideo() {
+    guard let p = player else { return }
+    if let id = Troca.depois.popLast() {
+      if let a = Troca.atual { Troca.antes.append(a) }
+      Troca.pedido = id
+      abrirVideo("/watch?v=\(id)", mini: !playerCheio)
+    } else if !fila.isEmpty { videoAcabou() }
+    else { soltarVideo(); p.evaluateJavaScript("(function(){var p=document.getElementById('movie_player');if(p&&p.nextVideo)p.nextVideo()})()") }
+  }
   @objc func mostrarFila(_ sender: Any?) {
     if let p = popoverFila, p.isShown { p.close(); return }
     let lista = ListaFila()
@@ -943,7 +970,11 @@ extension Janela {
     case "soltou": if origem === player { soltarVideo() }
     case "naoToca": if origem === player, moldura.superview != nil { fecharPlayer() }
     case "acabou": if origem === player { videoAcabou() }
-    case "quantosNaFila": origem?.evaluateJavaScript("window.telaFila && window.telaFila(\(fila.count))")
+    case "proximovideo": if origem === player { proximoVideo() }
+    case "videoanterior": if origem === player { videoAnterior() }
+    case "quantosNaFila":
+      origem?.evaluateJavaScript("window.telaFila && window.telaFila(\(fila.count))")
+      if origem === player { avisarAnterior() }
     case "tocou":
       if origem === player { moldura.mostrarTocando((d["tocando"] as? Bool) ?? false) }
     case "pip":
@@ -1214,3 +1245,6 @@ extension Janela {
     for v in todasPaginas { v.evaluateJavaScript("window.telaOpcao && window.telaOpcao('\(attr)', \(ligado))") }
   }
 }
+
+//videos already seen in the player in this session, to go back and forward
+enum Troca { static var antes: [String] = [], depois: [String] = [], atual: String?, pedido: String? }

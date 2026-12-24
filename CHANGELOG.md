@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0
+
+- Previous and next video buttons beside play. Next follows your queue, or YouTube's suggestion when the queue is empty
+- Previous and next chapter buttons, shown when the video has chapters
+- A keyboard shortcut for each of the four, which you can change
+
 ## 1.2.0
 
 - Subscriptions always shows your channel groups, with a New group button even before you have one

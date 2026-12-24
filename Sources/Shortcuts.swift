@@ -33,7 +33,10 @@ enum Teclado {
   struct Acao { let id: String, nome: String, padrao: String, seletor: Selector, tag: Int }
   static let video = [
     Acao(id: "tocar", nome: "Tocar ou pausar", padrao: "shift+cmd+k", seletor: #selector(Janela.teclaTocar), tag: 0),
-    Acao(id: "proximo", nome: "Próximo da fila", padrao: "shift+cmd+n", seletor: #selector(Janela.teclaProximo), tag: 0),
+    Acao(id: "proximo", nome: "Próximo vídeo", padrao: "shift+cmd+n", seletor: #selector(Janela.teclaProximo), tag: 0),
+    Acao(id: "anterior", nome: "Vídeo anterior", padrao: "shift+cmd+b", seletor: #selector(Janela.teclaAnterior), tag: 0),
+    Acao(id: "capProximo", nome: "Próximo capítulo", padrao: "alt+cmd+right", seletor: #selector(Janela.teclaCapProximo), tag: 0),
+    Acao(id: "capAnterior", nome: "Capítulo anterior", padrao: "alt+cmd+left", seletor: #selector(Janela.teclaCapAnterior), tag: 0),
     Acao(id: "fila", nome: "Abrir a fila", padrao: "shift+cmd+l", seletor: #selector(Janela.mostrarFila(_:)), tag: 0),
     Acao(id: "mini", nome: "Miniplayer", padrao: "shift+cmd+m", seletor: #selector(Janela.teclaMini), tag: 0),
     Acao(id: "pip", nome: "Vídeo flutuante", padrao: "shift+cmd+p", seletor: #selector(Janela.alternarPiP), tag: 0),
@@ -92,7 +95,10 @@ enum Teclado {
 
 extension Janela {
   @objc func teclaTocar() { tocarOuPausar() }
-  @objc func teclaProximo() { videoAcabou() }
+  @objc func teclaProximo() { proximoVideo() }
+  @objc func teclaAnterior() { videoAnterior() }
+  @objc func teclaCapProximo() { player?.evaluateJavaScript("window.telaTrocarCapitulo && window.telaTrocarCapitulo(1)") }
+  @objc func teclaCapAnterior() { player?.evaluateJavaScript("window.telaTrocarCapitulo && window.telaTrocarCapitulo(-1)") }
   @objc func teclaFechar() { if player != nil { fecharPlayer() } }
   @objc func teclaMini() { guard player != nil else { return }; if playerCheio { encolherPlayer() } else { abrirPlayerGrande() } }
   func atalhosMudaram() {

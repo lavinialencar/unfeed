@@ -403,7 +403,8 @@ extension Janela {
   func menuDoMini() -> NSMenu {
     let id = idDoVideo(player?.url) ?? "", link = "https://youtu.be/\(id)"
     var controles = [ItemAcao(tr("Tocar ou pausar"), "play") { [weak self] in self?.tocarOuPausar() }]
-    if !fila.isEmpty { controles.append(ItemAcao(tr("Próximo da fila"), "proximo") { [weak self] in self?.videoAcabou() }) }
+    controles.append(ItemAcao(tr("Próximo vídeo"), "proximo") { [weak self] in self?.proximoVideo() })
+    if !Troca.antes.isEmpty { controles.append(ItemAcao(tr("Vídeo anterior"), "anterior") { [weak self] in self?.videoAnterior() }) }
     controles.append(ItemAcao(tr("Voltar pro vídeo grande"), "youtube") { [weak self] in self?.crescerPlayer() })
     controles.append(ItemAcao(tr("Vídeo flutuante"), "pip") { [weak self] in self?.alternarPiP() })
     return menu([controles, [

@@ -327,6 +327,10 @@
     avancar: { p: ['M12.5 4.5V2L17 5.5l-4.5 3.5V6.5a6.5 6.5 0 1 0 6.36 7.8 1 1 0 1 1 1.96.4A8.5 8.5 0 1 1 12.5 4.5z'], t: '10' },
     tocar: { p: ['M8 5.2v13.6c0 .8.9 1.3 1.6.8l10.2-6.8a1 1 0 0 0 0-1.6L9.6 4.4C8.9 3.9 8 4.4 8 5.2z'] },
     pausar: { p: ['M7.2 4.5h1.8c.66 0 1.2.54 1.2 1.2v12.6c0 .66-.54 1.2-1.2 1.2H7.2c-.66 0-1.2-.54-1.2-1.2V5.7c0-.66.54-1.2 1.2-1.2z', 'M15 4.5h1.8c.66 0 1.2.54 1.2 1.2v12.6c0 .66-.54 1.2-1.2 1.2H15c-.66 0-1.2-.54-1.2-1.2V5.7c0-.66.54-1.2 1.2-1.2z'] },
+    videoAntes: { p: ['M4 4 a1 1 0 0 0 -1 1 v14 a1 1 0 1 0 2 0 V5 a1 1 0 0 0 -1 -1 Z m14.955 .23 L7.943 10.837 L6 12.003 l1.943 1.167 l11.012 6.605 A1.35 1.35 0 0 0 21 18.617 V5.387 a1.35 1.35 0 0 0 -2.045 -1.157 Z'] },
+    videoDepois: { p: ['M20 20 a1 1 0 0 0 1 -1 V5 a1 1 0 0 0 -2 0 v14 a1 1 0 0 0 1 1 Z m-14.955 -.226 l11.012 -6.607 L18 12.001 l-1.943 -1.166 L5.045 4.228 A1.35 1.35 0 0 0 3 5.386 v13.23 a1.35 1.35 0 0 0 2.045 1.158 Z'] },
+    capAntes: { p: ['M6 6h2v12H6z', 'M18.4 16.6 13.8 12l4.6-4.6L17 6l-6 6 6 6z'] },
+    capDepois: { p: ['M16 6h2v12h-2z', 'M5.6 7.4 10.2 12l-4.6 4.6L7 18l6-6-6-6z'] },
     sair: { p: ['M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19l5.6-5.6 5.6 5.6 1.4-1.4-5.6-5.6L19 6.4 17.6 5 12 10.6z'] },
     menos: { p: ['M6 11h12a1 1 0 1 1 0 2H6a1 1 0 1 1 0-2z'] },
     mais: { p: ['M11 6a1 1 0 1 1 2 0v5h5a1 1 0 1 1 0 2h-5v5a1 1 0 1 1-2 0v-5H6a1 1 0 1 1 0-2h5z'] },
@@ -1274,6 +1278,7 @@
   if (PAPEL === 'player') {
     let filaN = 0;
     window.telaFila = (n) => { filaN = n | 0; };
+    window.telaTemAnterior = (sim) => { document.documentElement.toggleAttribute('tela-tem-anterior', !!sim); };
     const idAgora = () => new URLSearchParams(location.search).get('v') || '';
     // end of video: notifies the app, which plays the next in queue before YouTube's "up next"
     document.addEventListener('ended', (e) => {
@@ -1299,7 +1304,7 @@
       avisar({ acao: 'acabou', id: idAgora() });
     }, true));
     const midia = navigator.mediaSession, porTecla = midia && midia.setActionHandler.bind(midia);
-    if (porTecla) midia.setActionHandler = (nome, f) => porTecla(nome, nome === 'play' && f ? (x) => { window.telaSoltar(); f(x); } : nome !== 'nexttrack' ? f : (x) => { if (filaN > 0) avisar({ acao: 'acabou', id: idAgora() }); else if (f) f(x); });
+    if (porTecla) midia.setActionHandler = (nome, f) => porTecla(nome, nome === 'play' && f ? (x) => { window.telaSoltar(); f(x); } : nome === 'previoustrack' ? () => window.telaTrocarVideo(-1) : nome !== 'nexttrack' ? f : (x) => { if (filaN > 0) avisar({ acao: 'acabou', id: idAgora() }); else if (f) f(x); });
     // unplayable queue video (member-only, private, removed) does not freeze the queue: skips to the next
     let parado = 0, idParado = '';
     setInterval(() => {
@@ -1718,14 +1723,46 @@
   function mostrarVelocidade() {
     document.querySelectorAll('.tela-vel-valor').forEach((e) => { e.textContent = textoVelocidade(velocidadeAtual()); });
   }
+  // previous / next video: a YouTube playlist follows its own order, the rest is decided by Swift (history, then the queue)
+  const naLista = () => /[?&]list=/.test(location.search);
+  window.telaTrocarVideo = (passo) => {
+    const p = player(); if (!p) return;
+    if (naLista() && passo < 0 && p.getPlaylistIndex && p.getPlaylistIndex() > 0) { p.previousVideo(); return; }
+    avisar({ acao: passo < 0 ? 'videoanterior' : 'proximovideo' });
+  };
+  // chapters: read from the page data, which changes along with the video
+  let capsDe = null, caps = [];
+  function capitulos() {
+    const f = document.querySelector('ytd-watch-flexy'), d = f && f.data && f.data.playerOverlays;
+    if (d === capsDe) return caps;
+    capsDe = d; caps = [];
+    const ver = (x, n) => {
+      if (!x || typeof x !== 'object' || n > 16) return;
+      if (x.chapterRenderer) caps.push(x.chapterRenderer.timeRangeStartMillis / 1000);
+      else for (const k in x) ver(x[k], n + 1);
+    };
+    ver(d, 0); caps = [...new Set(caps)].filter((s) => s >= 0).sort((a, b) => a - b);
+    return caps;
+  }
+  window.telaTrocarCapitulo = (passo) => {
+    const p = player(), v = videoDoPlayer(), c = capitulos();
+    if (!p || !v || c.length < 2 || p.classList.contains('ad-showing')) return false;
+    const t = v.currentTime;
+    // back: start of this chapter, or the one before when it has just started
+    const alvo = passo > 0 ? c.find((s) => s > t + 0.3) : [...c].reverse().find((s) => s < t - 3) || 0;
+    if (alvo === undefined) return false;
+    window.telaSoltar && window.telaSoltar();
+    p.seekTo(alvo, true); return true;
+  };
   function montarControles() {
     const p = player();
     if (!p) return;
     const esquerda = p.querySelector('.ytp-left-controls');
     const tempo = esquerda && esquerda.querySelector('.ytp-time-display');
     if (!tempo) return;
-    const cap = p.querySelector('.ytp-chapter-container');
-    p.classList.toggle('tela-apertado', p.clientWidth < 860 && !!cap && getComputedStyle(cap).display !== 'none');
+    const comCap = capitulos().length > 1;
+    p.classList.toggle('tela-com-capitulos', comCap);
+    p.classList.toggle('tela-apertado', p.clientWidth < (comCap ? 1030 : 760));
     document.documentElement.toggleAttribute('tela-em-lista', /[?&]list=/.test(location.search));
     if (esquerda.querySelector('.tela-ctl')) { mostrarVelocidade(); return; }
     const valor = el('button', 'ytp-button tela-ctl tela-vel-valor', [textoVelocidade(velocidadeAtual())], T('Velocidade normal (1x)'));
@@ -1738,7 +1775,15 @@
       botaoCtl('tela-vel', 'mais', T('Mais rápido (+0,25)'), () => mudarVelocidade(0.25)),
     ];
     const pilula = el('div', 'tela-ctl-grupo', grupo);
-    tempo.after(pilula);
+    const tocar = esquerda.querySelector('.ytp-play-button');
+    if (tocar) {
+      tocar.before(botaoCtl('tela-troca tela-antes', 'videoAntes', T('Vídeo anterior'), () => window.telaTrocarVideo(-1)));
+      tocar.after(botaoCtl('tela-troca', 'videoDepois', T('Próximo vídeo'), () => window.telaTrocarVideo(1)));
+    }
+    tempo.after(pilula, el('div', 'tela-ctl-grupo tela-ctl-cap', [
+      botaoCtl('tela-cap', 'capAntes', T('Capítulo anterior'), () => window.telaTrocarCapitulo(-1)),
+      botaoCtl('tela-cap', 'capDepois', T('Próximo capítulo'), () => window.telaTrocarCapitulo(1)),
+    ]));
     const v = videoDoPlayer();
     if (v && !v.__telaVel) { v.__telaVel = true; v.addEventListener('ratechange', mostrarVelocidade); }
   }

@@ -894,7 +894,15 @@ html[tela-claro] .tela-inscrito { background: rgba(0,0,0,.06); }
 html[tela-claro] .tela-inscrito:hover { background: rgba(0,0,0,.1); }
 
 /* player controls: only the essentials on the left side */
-html:not([tela-em-lista]) .ytp-next-button, html:not([tela-em-lista]) .ytp-prev-button { display: none !important; }
+.ytp-next-button, .ytp-prev-button { display: none !important; }
+/* previous and next video, one on each side of play */
+#movie_player .ytp-left-controls > .tela-troca {
+  width: 40px !important; height: 40px !important; padding: 0 !important; margin: 8px 0 !important; flex: none;
+  display: inline-flex !important; align-items: center; justify-content: center;
+}
+#movie_player .ytp-left-controls > .tela-troca svg { width: 40px !important; height: 40px !important; padding: 8px !important; box-sizing: border-box !important; fill: #fff !important; }
+html:not([tela-tem-anterior]):not([tela-em-lista]) #movie_player .tela-antes { opacity: .35 !important; pointer-events: none; }
+#movie_player:not(.tela-com-capitulos) .tela-ctl-cap { display: none !important; }
 /* pill matching YouTube's new player: 30% black background, 40 px height, 28 px corners, 24 px icons */
 #movie_player .tela-ctl-grupo {
   display: flex !important; align-items: center; height: 40px; margin: 8px 0;
