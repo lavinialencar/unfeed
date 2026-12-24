@@ -1,6 +1,6 @@
 <h1><img src="docs/hero.png" alt="Unfeed. YouTube, minus the noise. A native Mac app with an ad blocker built in. Free and open source."></h1>
 
-<p>
+<p align="center">
   <a href="https://github.com/lavinialencar/unfeed/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/download-en-dark.png"><img src="docs/buttons/download-en.png" height="40" alt="Download for Mac"></picture></a>&nbsp;
   <a href="#install"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/install-en-dark.png"><img src="docs/buttons/install-en.png" height="40" alt="Install"></picture></a>&nbsp;
   <a href="docs/GUIDE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/guide-en-dark.png"><img src="docs/buttons/guide-en.png" height="40" alt="Guide"></picture></a>&nbsp;
