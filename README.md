@@ -1,4 +1,4 @@
-<h1><img src="docs/hero.png" alt="Unfeed. YouTube, minus the noise. A small native app for your Mac. Open source and free."></h1>
+<h1><img src="docs/hero.png" alt="Unfeed. YouTube, minus the noise. A native Mac app with an ad blocker built in. Free and open source."></h1>
 
 <p>
   <a href="https://github.com/lavinialencar/unfeed/releases/latest"><b>Download</b></a> &nbsp;&nbsp;
@@ -8,13 +8,21 @@
   <a href="README.pt-BR.md">Português</a>
 </p>
 
-Unfeed opens YouTube in its own Mac window and leaves out most of what YouTube puts between you and a video. Your subscriptions, playlists and history are all there, because it is your own YouTube account.
+Unfeed opens YouTube in its own Mac window, **with an ad blocker built in**, and leaves out most of what YouTube puts between you and a video. Your subscriptions, playlists and history are all there, because it is your own YouTube account.
 
 It is written in Swift and uses the web engine that already comes with macOS. The download is about 11 MB, and most of that is the ad blocker.
 
 [![Watch the demo, 81 seconds with sound. Unfeed playing a video](docs/demo.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4)
 
 [Watch the demo](https://lavinialencar.com.br/assets/unfeed-demo.mp4), 81 seconds. It shows what you get and what you lose.
+
+## Ad blocker built in
+
+![Ad blocker built in. The Block ads switch from the app's settings, turned on](docs/adblock.png)
+
+[uBlock Origin Lite](https://github.com/uBlockOrigin/uBOL-home) comes inside the app and is on the first time you open it, with no extension to install. It blocks video ads and the sponsored cards in search and next to the video. One switch in Settings turns it off.
+
+It needs macOS 15.4 or later. [What to know about blocking ads on YouTube](#questions).
 
 ## A queue that stays
 
@@ -42,7 +50,7 @@ Music has its own tab, next to your subscriptions, so you don't need a second ap
 
 **Gone from the start**
 
-- Ads, with [uBlock Origin Lite](https://github.com/uBlockOrigin/uBOL-home) built in. One switch turns it off
+- Ads
 - Shorts
 - Playables, posts, polls and the other strips YouTube puts in the middle of Home
 - The "Most relevant" shelf in Subscriptions, so you get your channels by date

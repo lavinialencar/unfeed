@@ -1,4 +1,4 @@
-<h1><img src="docs/hero.png" alt="Unfeed. O YouTube sem o barulho. Um app pequeno e nativo pro seu Mac, grátis e de código aberto."></h1>
+<h1><img src="docs/hero.png" alt="Unfeed. O YouTube sem o barulho. Um app nativo pro Mac com bloqueador de anúncios embutido, grátis e de código aberto."></h1>
 
 <p>
   <a href="https://github.com/lavinialencar/unfeed/releases/latest"><b>Baixar</b></a> &nbsp;&nbsp;
@@ -8,13 +8,21 @@
   <a href="README.md">English</a>
 </p>
 
-O Unfeed abre o YouTube numa janela própria do Mac e tira quase tudo o que o YouTube põe entre você e o vídeo. Suas inscrições, playlists e histórico estão todos lá, porque é a sua conta do YouTube.
+O Unfeed abre o YouTube numa janela própria do Mac, **com bloqueador de anúncios embutido**, e tira quase tudo o que o YouTube põe entre você e o vídeo. Suas inscrições, playlists e histórico estão todos lá, porque é a sua conta do YouTube.
 
 Ele é escrito em Swift e usa o motor de páginas que já vem no macOS. O download tem uns 11 MB, e quase tudo isso é o bloqueador de anúncios.
 
 [![Assista à demonstração, 81 segundos com som. O Unfeed tocando um vídeo](docs/demo.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4)
 
 [Assista à demonstração](https://lavinialencar.com.br/assets/unfeed-demo.mp4), 81 segundos, em inglês. Ela mostra o que você ganha e o que perde.
+
+## Bloqueador de anúncios embutido
+
+![Bloqueador de anúncios embutido. A chave Block ads dos ajustes do app, ligada](docs/adblock.png)
+
+O [uBlock Origin Lite](https://github.com/uBlockOrigin/uBOL-home) vem dentro do app e já está ligado na primeira vez que você abre, sem extensão pra instalar. Ele bloqueia os anúncios dos vídeos e os cartões patrocinados na busca e do lado do vídeo. Uma chave nos Ajustes desliga.
+
+Precisa do macOS 15.4 ou mais novo. [O que saber sobre bloquear anúncio no YouTube](#perguntas).
 
 ## Uma fila que não some
 
@@ -42,7 +50,7 @@ A música tem aba própria, do lado das suas inscrições, e você não precisa 
 
 **Já vem sem**
 
-- Anúncios, com o [uBlock Origin Lite](https://github.com/uBlockOrigin/uBOL-home) embutido. Uma chave desliga
+- Anúncios
 - Shorts
 - Joguinhos, postagens, enquetes e as outras faixas que o YouTube põe no meio do Início
 - A faixa "Mais relevantes" das Inscrições, então seus canais aparecem por data
