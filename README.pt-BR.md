@@ -12,6 +12,10 @@ O Unfeed abre o YouTube numa janela própria do Mac e tira quase tudo o que o Yo
 
 Ele é escrito em Swift e usa o motor de páginas que já vem no macOS. O download tem uns 11 MB, e quase tudo isso é o bloqueador de anúncios.
 
+[![Assista à demonstração, 81 segundos com som. O Unfeed tocando um vídeo](docs/demo.jpg)](https://github.com/lavinialencar/unfeed/blob/main/docs/unfeed-demo.mp4)
+
+[Assista à demonstração](https://github.com/lavinialencar/unfeed/blob/main/docs/unfeed-demo.mp4), 81 segundos, em inglês. Ela mostra o que você ganha e o que perde.
+
 ## Uma fila que não some
 
 ![A fila aberta por cima de um vídeo, com mais cinco esperando](docs/queue.png)
@@ -146,7 +150,9 @@ O Unfeed começou do [Brisa](https://github.com/pinhoco/Brisa) do pinhoco, com l
 
 Quem bloqueia os anúncios é o [uBlock Origin Lite](https://github.com/uBlockOrigin/uBOL-home), do Raymond Hill e colaboradores. É um programa separado, incluído sem mudança, com licença [GPL-3.0](https://github.com/gorhill/uBlock/blob/master/LICENSE.txt), e o código dele está em [gorhill/uBlock](https://github.com/gorhill/uBlock).
 
-Os vídeos das imagens são do [Kurzgesagt, In a Nutshell](https://www.youtube.com/@kurzgesagt), que não tem ligação com este projeto. Vídeos, capas e fotos de canal são dos seus criadores.
+A narração da demonstração é de uma voz sintética, a [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M). A música é [Real Estate Construction Architecture](https://pixabay.com/music/corporate-real-estate-construction-architecture-432212/), do DELOSound, no Pixabay.
+
+Os vídeos das imagens e da demonstração são do [Kurzgesagt, In a Nutshell](https://www.youtube.com/@kurzgesagt), que não tem ligação com este projeto. Vídeos, capas e fotos de canal são dos seus criadores.
 
 O Unfeed é um app não oficial. Não é afiliado, apoiado nem patrocinado pelo YouTube ou pelo Google. YouTube é marca do Google LLC.
 
