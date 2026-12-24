@@ -12,9 +12,9 @@ O Unfeed abre o YouTube numa janela própria do Mac, **com bloqueador de anúnci
 
 Ele é escrito em Swift e usa o motor de páginas que já vem no macOS. O download tem uns 11 MB, e quase tudo isso é o bloqueador de anúncios.
 
-[![Assista à demonstração, 81 segundos com som. O Unfeed tocando um vídeo](docs/demo.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4)
+[![Assista à demonstração, 80 segundos com som. O Unfeed tocando um vídeo](docs/demo.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=2)
 
-[Assista à demonstração](https://lavinialencar.com.br/assets/unfeed-demo.mp4), 81 segundos, em inglês. Ela mostra o que você ganha e o que perde.
+[Assista à demonstração](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=2), 80 segundos, em inglês. Ela compara uma página do YouTube com a mesma página no Unfeed.
 
 ## Bloqueador de anúncios embutido
 
@@ -36,7 +36,7 @@ A fila fica salva quando você fecha o app e continua lá quando abre de novo.
 
 ![Criando um grupo chamado Space com quatro canais marcados](docs/groups.png)
 
-Marque os canais, dê um nome, e o grupo vira filtro no topo das suas inscrições. No grupo da imagem, só aparece vídeo de espaço. Na mesma página dá pra buscar, ordenar e cancelar inscrição.
+Comece pelas Inscrições ou pela página Canais. Marque os canais, dê um nome, e o grupo vira filtro no topo das Inscrições. Clicou em Space, só aparecem os vídeos dos seus canais de espaço. Na página Canais também dá pra buscar, ordenar e cancelar inscrição.
 
 ## YouTube Music na mesma janela
 

@@ -18,7 +18,7 @@ The queue is saved when you quit.
 
 ## Channels
 
-**Groups.** On the Channels page, click **New group**, click the channels you want and type a name. The group shows up as a filter there and at the top of Subscriptions. The + on a channel card adds it to a group later.
+**Groups.** In Subscriptions or on the Channels page, click **New group**, click the channels you want and type a name. The group shows up as a filter in both places. In Subscriptions, click it to see only the videos from those channels, and **Edit group** to change it. The + on a channel card adds it to a group later.
 
 **Remember for this channel.** Right-click the video to save the current speed, captions or quality for that channel only.
 

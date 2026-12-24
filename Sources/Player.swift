@@ -933,6 +933,7 @@ extension Janela {
     case "salvargrupo": salvarGrupo(d)
     case "apagargrupo": if let n = d["nome"] as? String { apagarGrupo(n) }
     case "abrirgrupo": if let n = d["nome"] as? String { abrirGrupo(n) }
+    case "montargrupo": montarGrupo(d["nome"] as? String ?? "")
     case "visita": anotarVisita(d)
     // saved or removed from Watch Later: if the user's tab is already open in the background, updates it
     case "mudouMaisTarde": if let v = paginas["/playlist?list=WL"], v !== web, v !== origem { v.reload() }

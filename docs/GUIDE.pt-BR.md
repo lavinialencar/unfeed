@@ -18,7 +18,7 @@ A fila fica guardada quando você fecha o app.
 
 ## Canais
 
-**Grupos.** Na página Canais, clique em **Novo grupo**, marque os canais e escreva um nome. O grupo vira filtro ali e no topo das Inscrições. O + no cartão do canal põe ele num grupo depois.
+**Grupos.** Nas Inscrições ou na página Canais, clique em **Novo grupo**, marque os canais e escreva um nome. O grupo vira filtro nos dois lugares. Nas Inscrições, clique nele pra ver só os vídeos daqueles canais, e em **Editar grupo** pra mudar. O + no cartão do canal põe ele num grupo depois.
 
 **Lembrar neste canal.** Botão direito no vídeo guarda a velocidade, a legenda ou a qualidade só pra aquele canal.
 

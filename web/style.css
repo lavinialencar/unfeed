@@ -927,15 +927,16 @@ ytd-watch-flexy #secondary #chips { display: none !important; }
 html[tela-menu-oculto] tp-yt-iron-dropdown { opacity: 0 !important; }
 
 /* ---------- channel groups: strip above Subscriptions and group grid ---------- */
-#tela-grupo { padding: 8px 56px 0; box-sizing: border-box; }
+#tela-grupo { width: 100%; align-self: stretch; padding: 8px 56px 0; box-sizing: border-box; }
 html[tela-em-grupo] #tela-grupo { padding-bottom: 40px; }
 .tela-g-faixa { display: flex; flex-wrap: wrap; gap: 12px; padding: 0 0 20px; }
 .tela-g-filtro {
-  appearance: none; border: 0; cursor: pointer; height: 32px; padding: 0 12px; border-radius: 8px;
+  appearance: none; border: 0; cursor: pointer; height: 32px; padding: 0 12px; border-radius: 8px; user-select: none; -webkit-user-select: none;
   font: 500 14px/32px "Roboto", "Arial", sans-serif; color: var(--tela-texto); background: rgba(255,255,255,.1);
   transition: background .15s ease;
 }
 .tela-g-filtro:hover { background: rgba(255,255,255,.2); }
+.tela-g-dica { font: 400 14px/32px "Roboto", "Arial", sans-serif; color: var(--tela-texto-2); }
 .tela-g-filtro[aria-pressed="true"] { background: #f1f1f1; color: #0f0f0f; }
 html[tela-claro] .tela-g-filtro { background: rgba(0,0,0,.05); }
 html[tela-claro] .tela-g-filtro:hover { background: rgba(0,0,0,.1); }

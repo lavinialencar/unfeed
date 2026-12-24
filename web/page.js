@@ -984,19 +984,29 @@
     return el('div', 'tela-g-cartao', [capa, el('h3', 'tela-g-titulo', [titulo]), el('div', 'tela-g-dados', [canal, el('span', '', [haQuanto(v.data)])])]);
   }
   const casaDosGrupos = () => location.pathname === '/feed/subscriptions' && document.querySelector('ytd-browse[page-subtype="subscriptions"]:not([hidden])');
+  // The strip is there even before the first group, so people find out that groups exist. Signed out there are no subscriptions to group.
+  const temFaixa = () => { try { return grupos.length > 0 || !!window.ytcfg.get('LOGGED_IN'); } catch (e) { return false; } };
   function desenharGrupos() {
     const casa = casaDosGrupos(); let caixa = document.getElementById('tela-grupo');
-    if (!casa || !grupos.length) { if (caixa && !grupos.length) caixa.remove(); if (!grupos.length) grupoAtual = ''; html.toggleAttribute('tela-em-grupo', !!(casa && grupoAtual)); return !!casa; }
+    if (!grupos.length) grupoAtual = '';
+    if (!casa || !temFaixa()) { if (caixa && !temFaixa()) caixa.remove(); html.toggleAttribute('tela-em-grupo', !!(casa && grupoAtual)); return !!casa; }
     if (!caixa || caixa.parentElement !== casa) {
       if (caixa) caixa.remove();
       caixa = el('div', '', [el('div', 'tela-g-faixa'), el('div', 'tela-g-grade')]); caixa.id = 'tela-grupo'; casa.prepend(caixa);
     }
     if (grupoAtual && !grupos.some((g) => g.nome === grupoAtual)) grupoAtual = '';
     const faixa = caixa.firstChild;
-    faixa.replaceChildren(...['', ...grupos.map((g) => g.nome)].map((n) => {
-      const b = el('button', 'tela-g-filtro', [n || T('Todos')]); b.type = 'button'; b.setAttribute('aria-pressed', String(n === grupoAtual));
-      b.addEventListener('click', () => window.telaAbrirGrupo(n)); return b;
-    }));
+    const botao = (rotulo, f) => { const b = el('button', 'tela-g-filtro', [rotulo]); b.type = 'button'; b.addEventListener('click', f); return b; };
+    const filtros = (grupos.length ? ['', ...grupos.map((g) => g.nome)] : []).map((n) => {
+      const b = botao(n || T('Todos'), () => window.telaAbrirGrupo(n)); b.setAttribute('aria-pressed', String(n === grupoAtual));
+      if (n) b.addEventListener('contextmenu', (e) => { e.preventDefault(); e.stopPropagation(); avisar({ acao: 'menu', tipo: 'grupo', nome: n }); });
+      return b;
+    });
+    // creating and editing happen on the Channels page, where the channels are, and saving comes back here
+    const novo = botao(T('Novo grupo'), () => avisar({ acao: 'montargrupo', nome: '' })); novo.classList.toggle('tela-c-novo', grupos.length > 0);
+    const fim = grupoAtual ? [botao(T('Editar grupo'), () => avisar({ acao: 'montargrupo', nome: grupoAtual }))] : [];
+    fim.forEach((b) => b.classList.add('tela-c-ver'));
+    faixa.replaceChildren(...filtros, novo, ...(grupos.length ? [] : [el('span', 'tela-g-dica', [T('Junte canais por assunto e veja só os vídeos deles')])]), ...fim);
     html.toggleAttribute('tela-em-grupo', !!grupoAtual);
     return true;
   }
@@ -1055,11 +1065,17 @@
     if (!montagem || !podeSalvar()) return;
     const m = montagem; grupoSalvo = m.nome; montagem = null;
     avisar({ acao: 'salvargrupo', original: m.original, nome: m.nome, canais: m.canais.map((x) => ({ caminho: x.caminho, nome: x.nome, outros: x.outros })) });
+    if (m.volta) avisar({ acao: 'abrirgrupo', nome: m.nome });
     arrumarCanais(); window.scrollTo(0, 0);
   }
   window.telaNovoGrupo = (caminho) => {
     if (!casaDosCanais()) return false;
     comecarGrupo('', [...document.querySelectorAll('ytd-channel-renderer')].find((c) => chavesDoCanal(c).includes(caminho))); return true;
+  };
+  // asked for in Subscriptions: opens the assembly here and goes back to the group's videos after saving
+  window.telaMontarGrupo = (nome) => {
+    if (!casaDosCanais() || (nome && !grupos.some((g) => g.nome === nome))) return false;
+    comecarGrupo(nome || ''); montagem.volta = true; return true;
   };
   function painelDoGrupo() {
     const nome = el('input', 'tela-m-nome'); nome.type = 'text'; nome.maxLength = 40; nome.autocomplete = 'off'; nome.spellcheck = false;
@@ -1208,7 +1224,7 @@
     window.addEventListener('yt-navigate-finish', vigiar); document.addEventListener('DOMContentLoaded', vigiar); vigiar();
   }
   if (PAPEL === 'aba') {
-    const montar = () => { if (grupos.length || document.getElementById('tela-grupo')) desenharGrupos(); };
+    const montar = () => { if (temFaixa() || document.getElementById('tela-grupo')) desenharGrupos(); };
     window.addEventListener('yt-navigate-finish', montar); window.addEventListener('yt-page-data-updated', montar);
   }
 

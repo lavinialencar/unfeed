@@ -12,9 +12,9 @@ Unfeed opens YouTube in its own Mac window, **with an ad blocker built in**, and
 
 It is written in Swift and uses the web engine that already comes with macOS. The download is about 11 MB, and most of that is the ad blocker.
 
-[![Watch the demo, 81 seconds with sound. Unfeed playing a video](docs/demo.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4)
+[![Watch the demo, 80 seconds with sound. Unfeed playing a video](docs/demo.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=2)
 
-[Watch the demo](https://lavinialencar.com.br/assets/unfeed-demo.mp4), 81 seconds. It shows what you get and what you lose.
+[Watch the demo](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=2), 80 seconds. It compares a YouTube page with the same page in Unfeed.
 
 ## Ad blocker built in
 
@@ -36,7 +36,7 @@ The queue is saved when you quit, so it is still there the next time you open th
 
 ![Creating a group called Space with four channels selected](docs/groups.png)
 
-Pick the channels, name the group, and it becomes a filter at the top of your subscriptions. Open Space and you only see videos about space. The same page lets you search, sort and unsubscribe.
+Start from Subscriptions or from the Channels page. Pick the channels, name the group, and it becomes a filter at the top of Subscriptions. Click Space and you only see videos from your space channels. The Channels page also lets you search, sort and unsubscribe.
 
 ## YouTube Music in the same window
 

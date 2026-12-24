@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.0
+
+- Subscriptions always shows your channel groups, with a New group button even before you have one
+- Create and edit a group from Subscriptions, and go back to its videos after saving
+- Right-click a group in Subscriptions for its menu
+
 ## 1.1.1
 
 - With the blocker on, also hides sponsored cards in search, on Home and beside the video

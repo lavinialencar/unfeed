@@ -144,11 +144,14 @@ extension Janela {
     guard Grupos.todos.contains(where: { $0.nome == nome }) else { return }
     Grupos.todos.removeAll { $0.nome == nome }; gruposMudaram(); avisoCurto(tr("Grupo apagado"))
   }
-  func abrirGrupo(_ nome: String) {
+  func abrirGrupo(_ nome: String) { irEChamar(ABA_INSCRICOES, "telaAbrirGrupo", nome) }
+  // empty name = new group
+  func montarGrupo(_ nome: String) { irEChamar("/feed/channels", "telaMontarGrupo", nome) }
+  private func irEChamar(_ aba: String, _ funcao: String, _ nome: String) {
     if player != nil && web === player { encolherPlayer() }
-    if abaAtual != ABA_INSCRICOES { navegarAba(ABA_INSCRICOES) }
-    let v = web, js = "return await window.telaAbrirGrupo(n)"
-    if v.url?.path != ABA_INSCRICOES, !v.isLoading { v.load(URLRequest(url: enderecoDaAba(ABA_INSCRICOES))) }
+    if abaAtual != aba { navegarAba(aba) }
+    let v = web, js = "return !!(window.\(funcao) && await window.\(funcao)(n))"
+    if v.url?.path != aba, !v.isLoading { v.load(URLRequest(url: enderecoDaAba(aba))) }
     // the page might still be loading: retry until it responds
     func tentar(_ n: Int) {
       guard n < 40, web === v else { return }

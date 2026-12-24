@@ -225,6 +225,7 @@ let TRADUCOES: [String: (en: String, es: String)] = [
   "Inscrito": ("Subscribed", "Suscrito"),
   "Cancelar inscrição": ("Unsubscribe", "Cancelar suscripción"),
   "Editar grupo": ("Edit group", "Editar grupo"),
+  "Junte canais por assunto e veja só os vídeos deles": ("Group channels by topic and watch only their videos", "Agrupa canales por tema y mira solo sus videos"),
   "Criar grupo": ("Create group", "Crear grupo"),
   "Salvar": ("Save", "Guardar"),
   "canal": ("channel", "canal"),
