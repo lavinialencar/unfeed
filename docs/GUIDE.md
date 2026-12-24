@@ -35,6 +35,7 @@ The queue is saved when you quit.
 
 - The minus and plus next to the time change the speed by 0.25. Click the number to go back to 1x.
 - The two round arrows go 10 seconds back and forward.
+- When a video has chapters, click the chapter name to open the list beside the video.
 - The right-click menu can loop the video, copy the current frame, or copy a link to that moment.
 - Switching apps while a video plays turns on Picture in Picture. You can turn this off in Settings.
 

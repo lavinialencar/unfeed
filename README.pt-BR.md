@@ -18,19 +18,19 @@ Ele é escrito em Swift e usa o motor de páginas que já vem no macOS. O downlo
 
 Clique no botão de fila em qualquer capa e o vídeo entra no fim da lista. Arraste pra mudar a ordem, clique no X pra tirar. Quando um vídeo acaba, o próximo começa.
 
-Feche o app, reinicie o Mac, volte semana que vem. A fila continua lá.
+A fila fica salva quando você fecha o app e continua lá quando abre de novo.
 
 ## Seus canais em grupos
 
 ![Criando um grupo chamado Space com quatro canais marcados](docs/groups.png)
 
-Marque os canais, dê um nome, e o grupo vira filtro no topo das suas inscrições. Abriu o grupo Espaço, só aparece vídeo de espaço. Na mesma página dá pra buscar, ordenar e cancelar inscrição.
+Marque os canais, dê um nome, e o grupo vira filtro no topo das suas inscrições. No grupo da imagem, só aparece vídeo de espaço. Na mesma página dá pra buscar, ordenar e cancelar inscrição.
 
 ## YouTube Music na mesma janela
 
 ![YouTube Music aberto numa aba própria dentro do Unfeed](docs/music.png)
 
-A música tem aba própria, do lado das suas inscrições. Sem outro app e sem aba perdida no navegador.
+A música tem aba própria, do lado das suas inscrições, e você não precisa de outro app nem de uma aba no navegador.
 
 ## Só os vídeos
 
@@ -137,7 +137,7 @@ Aviso de erro, ideia e código são bem-vindos. O [CONTRIBUTING.md](CONTRIBUTING
 
 O Unfeed começou do [Brisa](https://github.com/pinhoco/Brisa) do pinhoco, com licença MIT, e guarda o histórico dele neste repositório. Os trechos de patrocínio vêm do [SponsorBlock](https://sponsor.ajay.app/) e os títulos da comunidade vêm do [DeArrow](https://dearrow.ajay.app/), os dois com licença [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
-Os filmes das imagens são do [Blender Studio](https://studio.blender.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): Project Gold, Singularity, Coffee Run e Caminandes 3. As outras capas e fotos de canal são dos seus criadores.
+Os filmes das imagens são do [Blender Studio](https://studio.blender.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): Project Gold, Singularity e Caminandes 3. As outras capas e fotos de canal são dos seus criadores.
 
 O Unfeed é um app não oficial. Não é afiliado, apoiado nem patrocinado pelo YouTube ou pelo Google. YouTube é marca do Google LLC.
 

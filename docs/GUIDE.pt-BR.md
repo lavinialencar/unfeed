@@ -35,6 +35,7 @@ A fila fica guardada quando você fecha o app.
 
 - O menos e o mais ao lado do tempo mudam a velocidade de 0,25 em 0,25. Clique no número pra voltar a 1x.
 - As duas setas redondas voltam e avançam 10 segundos.
+- Quando o vídeo tem capítulos, clique no nome do capítulo pra abrir a lista do lado.
 - O menu do botão direito repete o vídeo, copia a foto do momento ou copia o link daquele ponto.
 - Trocar de app com um vídeo tocando liga o vídeo flutuante. Dá pra desligar nos Ajustes.
 

@@ -18,7 +18,7 @@ It is written in Swift and uses the web engine that already comes with macOS. Th
 
 Click the queue button on any thumbnail and the video goes to the end of the line. Drag to reorder, click the X to remove. When one video ends, the next one starts.
 
-Quit the app, restart the Mac, come back next week. The queue is still there.
+The queue is saved when you quit, so it is still there the next time you open the app.
 
 ## Your channels, in groups
 
@@ -30,7 +30,7 @@ Pick the channels, name the group, and it becomes a filter at the top of your su
 
 ![YouTube Music open in its own tab inside Unfeed](docs/music.png)
 
-Music has its own tab, next to your subscriptions. No second app and no browser tab to lose.
+Music has its own tab, next to your subscriptions, so you don't need a second app or a browser tab for it.
 
 ## Only the videos
 
@@ -137,7 +137,7 @@ Bug reports, ideas and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING
 
 Unfeed started from [Brisa](https://github.com/pinhoco/Brisa) by pinhoco, under the MIT license, and keeps its history in this repository. Sponsor segments come from [SponsorBlock](https://sponsor.ajay.app/) and community titles from [DeArrow](https://dearrow.ajay.app/), both [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
-The films in the images are by [Blender Studio](https://studio.blender.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): Project Gold, Singularity, Coffee Run and Caminandes 3. Other thumbnails, covers and channel pictures belong to their creators.
+The films in the images are by [Blender Studio](https://studio.blender.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): Project Gold, Singularity and Caminandes 3. Other thumbnails, covers and channel pictures belong to their creators.
 
 Unfeed is an unofficial app. It is not affiliated with, endorsed by or sponsored by YouTube or Google. YouTube is a trademark of Google LLC.
 
