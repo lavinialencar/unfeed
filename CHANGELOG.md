@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.4.1
+
+- The cube in the app icon is larger
+
 ## 1.4.0
 
 - Download a video, or only its audio: choose the quality and the folder, and follow it in a download list (uses yt-dlp and ffmpeg, which Unfeed offers to install)
