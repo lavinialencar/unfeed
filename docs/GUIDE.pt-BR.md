@@ -4,7 +4,7 @@
 
 Cada clique, atalho e ajuste. Uma versão curta fica dentro do app: abra os Ajustes, depois o guia.
 
-[Fila](#fila) &nbsp; [Canais](#canais) &nbsp; [No vídeo](#no-vídeo) &nbsp; [Botão direito](#botão-direito) &nbsp; [O que some](#o-que-some) &nbsp; [Línguas](#línguas) &nbsp; [Teclado](#teclado) &nbsp; [Links de outros apps](#links-de-outros-apps) &nbsp; [Cópia dos ajustes](#cópia-dos-ajustes)
+[Fila](#fila) &nbsp; [Selecionar vários](#selecionar-vários) &nbsp; [Downloads](#downloads) &nbsp; [Canais](#canais) &nbsp; [No vídeo](#no-vídeo) &nbsp; [Botão direito](#botão-direito) &nbsp; [O que some](#o-que-some) &nbsp; [Línguas](#línguas) &nbsp; [Teclado](#teclado) &nbsp; [Links de outros apps](#links-de-outros-apps) &nbsp; [Cópia dos ajustes](#cópia-dos-ajustes)
 
 ## Fila
 
@@ -15,6 +15,28 @@ Passe o mouse numa capa e clique no botão da fila, ou use o botão direito num 
 - clique na capa pra tocar
 
 A fila fica guardada quando você fecha o app.
+
+## Selecionar vários
+
+Passe o mouse numa capa e clique no círculo do canto, ou use o botão direito num vídeo e escolha **Selecionar vídeos**. Daí em diante, clicar num vídeo marca em vez de abrir.
+
+- segure ⇧ e clique pra marcar todos entre um e outro
+- **Pôr na fila** e **Baixar** seguem a ordem dos seus cliques
+- **Marcar todos** pega os vídeos já carregados na página. Role antes pra carregar mais
+- Esc ou **Cancelar** sai
+
+## Downloads
+
+Os 3 pontinhos e o botão direito de um vídeo têm **Baixar vídeo** e **Baixar a capa**.
+
+| Na janela | O que faz |
+|---|---|
+| Tipo | Vídeo, ou só o som |
+| Qualidade | Com um vídeo só, aparecem as qualidades que ele tem e o tamanho de cada uma. Até 1080p o arquivo abre no QuickTime. Acima disso, use o IINA ou o VLC |
+| Som | M4A guarda o som original, MP3 abre em qualquer lugar |
+| Pasta | A pasta Downloads, até você escolher outra. O Unfeed lembra, e as capas vão pra lá também |
+
+O botão de baixar aparece no topo enquanto houver algo na lista. Nela dá pra cancelar, tentar de novo ou mostrar o arquivo no Finder. Baixa um vídeo por vez, e o que faltava quando você fechou o app continua na próxima.
 
 ## Canais
 
@@ -49,7 +71,7 @@ Trocar de app com um vídeo tocando liga o vídeo flutuante. Dá pra desligar no
 
 | Em | Dá pra |
 |---|---|
-| Vídeo | Tocar em seguida, tocar no canto, pôr na fila, salvar, copiar o link |
+| Vídeo | Tocar em seguida, tocar no canto, pôr na fila, baixar, selecionar, salvar, copiar o link |
 | Canal | Ver os vídeos mais novos, pôr num grupo, fixar, esconder |
 | Playlist | Tocar, ou pôr tudo na fila |
 | Ícone do topo | Abrir atalhos daquela aba, como canais fixados e últimas playlists |

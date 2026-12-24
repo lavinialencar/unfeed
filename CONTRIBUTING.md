@@ -31,6 +31,8 @@ This builds the app, installs it in `/Applications` and opens it. An app built o
 | `Sources/Groups.swift` | Channel groups, per-channel memory, hidden words, sponsors |
 | `Sources/CalmTitles.swift` | Original and calmer titles, watched videos |
 | `Sources/AdBlock.swift`, `ublock.sh` | Loading uBlock Origin Lite, and which version of it |
+| `Sources/Downloads.swift` | Downloads through yt-dlp, the download window and its list |
+| `Sources/Rest.swift` | Tabs at rest, memory, and the player kept for the next video |
 | `Sources/Links.swift` | YouTube links from other apps |
 | `Sources/Shortcuts.swift` | Keyboard shortcuts |
 | `Sources/Backup.swift` | Export and import |
@@ -44,6 +46,21 @@ To update uBlock Origin Lite, run `./ublock.sh --update`, build, and check that 
 
 To add a language, add a column in `Sources/Strings.swift`. The Portuguese text is the key for each line.
 
+## Where help is wanted
+
+- **Speed.** Anything that makes a page open sooner or a tab in the background cost less. Include what you measured, before and after.
+- **Accounts that look different.** YouTube tests layouts on some accounts first. If a button or strip shows up for you, a screenshot and a rule in `web/` fix it for everyone.
+- **Languages.** The app speaks English, Portuguese and Spanish.
+- **Intel Macs and older macOS.** I test on Apple silicon with the current macOS.
+- **Accessibility.** VoiceOver labels and keyboard paths.
+
+## How speed works here
+
+- A tab that is not in front rests (`Sources/Rest.swift`): it is hidden for real, so WebKit stops drawing it.
+- The closed player is kept for the next video, which then opens inside it instead of loading YouTube again.
+- When the Mac runs short of memory, tabs nobody opened in the last 10 minutes are let go and load again on click.
+- In `web/page.js`, avoid timers and watchers over the whole page, and measure before you change the page, not after.
+
 ## Send a pull request
 
 What helps a pull request get merged:
@@ -53,7 +70,7 @@ What helps a pull request get merged:
 - New text goes in `Sources/Strings.swift`, in English, Portuguese and Spanish.
 - No analytics, and no new server without a switch and a line in the README, under "What leaves my Mac?".
 
-Out of scope: downloading videos.
+Not sure if something fits? Open an [idea](https://github.com/lavinialencar/unfeed/issues/new?template=idea.yml) first and we talk it over there.
 
 ## A note on the code
 

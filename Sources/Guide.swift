@@ -24,6 +24,17 @@ final class Guia: NSWindowController {
       ("Botão da fila, no topo", "Abre a lista. Arraste pra mudar a ordem, X pra tirar, clique na capa pra tocar."),
       ("Fechar o app", "A fila fica guardada."),
     ]),
+    ("Baixar", [
+      ("Num vídeo", "3 pontinhos ou botão direito: Baixar vídeo ou Baixar a capa."),
+      ("Só o som", "Na janela que abre, junto com a qualidade e a pasta."),
+      ("Botão de baixar, no topo", "Aparece quando há downloads. Mostra o andamento e acha o arquivo no Finder."),
+      ("O que precisa", "O yt-dlp e o ffmpeg, gratuitos. Se faltarem, o Unfeed oferece instalar."),
+    ]),
+    ("Selecionar vários", [
+      ("Passar o mouse na capa", "Aparece um círculo no canto. Clique nele e depois nos outros vídeos."),
+      ("Com ⇧", "Marca todos entre um e outro."),
+      ("Barra de baixo", "Põe os marcados na fila, baixa todos ou marca a página inteira. Esc sai."),
+    ]),
     ("Botão direito", [
       ("Num vídeo", "Tocar em seguida, no canto ou pôr na fila, salvar e copiar o link."),
       ("Num canal", "Os vídeos mais novos, pôr num grupo, fixar nos atalhos ou esconder o canal."),

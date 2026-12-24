@@ -103,6 +103,10 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
   // observers of each page, released along with it (previously they only grew)
   var olhos: [ObjectIdentifier: [NSKeyValueObservation]] = [:]
   // background pages that macOS closed to free memory: reload only when they return to view
+  // tabs at rest and the player in waiting (Rest.swift)
+  var descanso: DispatchWorkItem?, alivio: DispatchSourceMemoryPressure?
+  var prontaEm: [ObjectIdentifier: Date] = [:], vistaEm: [String: Date] = [:]
+  var reserva: WKWebView?, basePlayer = 0
   var caidas = Set<ObjectIdentifier>()
   var filaPre: [String] = []
   weak var carregandoPre: WKWebView?
@@ -130,6 +134,9 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
   var fila: [ItemFila] = Fila.carregar()
   let filaBotao = NSButton()
   var popoverFila: NSPopover?
+  let baixasBotao = NSButton()
+  var popoverBaixas: NSPopover?
+  var pedidoDeBaixa: PedidoDeBaixa?
   var botaoPiP: NSToolbarItem?
   var relogioTocando: Timer?
   var retomarPausado = false
@@ -148,6 +155,7 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
 
   static func porScript(_ uc: WKUserContentController, claro: Bool, player: Bool = false, parado: Bool = false) {
     uc.removeAllUserScripts()
+    if ProcessInfo.processInfo.environment["YT_PURO"] != nil { return }   // speed test: plain YouTube, nothing of ours
     let semRec = UserDefaults.standard.bool(forKey: "semRecomendacoes")
     let semComent = UserDefaults.standard.bool(forKey: "semComentarios")
     let comShorts = UserDefaults.standard.bool(forKey: "comShorts")
@@ -276,6 +284,8 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
     filaBotao.target = self
     filaBotao.action = #selector(mostrarFila(_:))
     filaMudou()
+    prepararBaixas()
+    ligarAlivioDeMemoria()
     vigiarCliqueDireito()
     ligarDepuracao()
     retomarVideoDeAntes()
@@ -314,6 +324,9 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
     v.autoresizingMask = [.width, .height]
   }
   func mostrar(_ v: WKWebView) {
+    v.isHidden = false
+    if let c = paginas.first(where: { $0.value === v })?.key { vistaEm[c] = Date() }
+    marcarDescanso()
     // moves in front of other pages, but stays below the mini player
     fundo.addSubview(v, positioned: .below, relativeTo: moldura.superview != nil ? moldura : alca)
     let ordem = { (x: WKWebView) in SECOES.firstIndex { self.paginas[$0.caminho] === x } ?? 0 }
@@ -348,6 +361,9 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
   }
   // one at a time: the next one only starts when the previous one finishes (or after 15 s)
   func proximaPre() {
+    // short of memory: only one more tab loads ahead, the others when clicked. In real trouble, none
+    let aperto = Janela.apertoDeMemoria
+    if aperto >= 4 || (aperto > 1 && paginas.count > 1) { filaPre = [] }
     while let c = filaPre.first {
       filaPre.removeFirst()
       if paginas[c] == nil {
@@ -372,11 +388,17 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
   func descartarPagina(_ caminho: String, _ v: WKWebView) {
     v.removeFromSuperview()
     olhos[ObjectIdentifier(v)] = nil
+    prontaEm[ObjectIdentifier(v)] = nil
     caidas.remove(ObjectIdentifier(v))
     paginas[caminho] = nil
   }
   func atualizarAbasPorTras() {
-    for (c, v) in paginas where v !== web && caminhoDe(v) == c && !v.isLoading && !caidas.contains(ObjectIdentifier(v)) { v.reload() }
+    // one tab per turn, the oldest: reloading all of them at once froze the Mac for a while
+    guard Janela.apertoDeMemoria == 1, NSApp.isActive || Janela.testando else { return }
+    let velhas = paginas.filter { c, v in v !== web && caminhoDe(v) == c && !v.isLoading && !caidas.contains(ObjectIdentifier(v)) && c != ABA_MUSICA }
+    guard let v = velhas.values.min(by: { (prontaEm[ObjectIdentifier($0)] ?? .distantPast) < (prontaEm[ObjectIdentifier($1)] ?? .distantPast) }) else { return }
+    v.isHidden = false
+    v.reload()
   }
   func caminhoDe(_ v: WKWebView) -> String? {
     guard let u = v.url else { return nil }
@@ -391,7 +413,7 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
   func toolbarDefaultItemIdentifiers(_ t: NSToolbar) -> [NSToolbarItem.Identifier] {
     [.navegar, .flexibleSpace, .secoes, .flexibleSpace, .fila, .pip, .busca, .conta]
   }
-  func toolbarAllowedItemIdentifiers(_ t: NSToolbar) -> [NSToolbarItem.Identifier] { toolbarDefaultItemIdentifiers(t) }
+  func toolbarAllowedItemIdentifiers(_ t: NSToolbar) -> [NSToolbarItem.Identifier] { toolbarDefaultItemIdentifiers(t) + [.baixas] }
 
   func toolbar(_ t: NSToolbar, itemForItemIdentifier id: NSToolbarItem.Identifier, willBeInsertedIntoToolbar: Bool) -> NSToolbarItem? {
     switch id {
@@ -445,6 +467,11 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
       let item = NSToolbarItem(itemIdentifier: id)
       item.label = tr("Fila")
       item.view = filaBotao
+      return item
+    case .baixas:
+      let item = NSToolbarItem(itemIdentifier: id)
+      item.label = tr("Downloads")
+      item.view = baixasBotao
       return item
     case .pip:
       let item = NSToolbarItem(itemIdentifier: id)
@@ -546,30 +573,6 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
     sub(tr("Idioma"), "idioma", idiomas)
     m.addItem(.separator())
     add("Ajustes do app…", #selector(abrirAjustes), "ajustes")
-    return
-    let rec = NSMenuItem(title: tr("Recomendações ao lado dos comentários"), action: #selector(alternarRecomendacoes), keyEquivalent: "")
-    rec.target = self; rec.state = semRecomendacoes ? .off : .on
-    rec.image = NSImage(systemSymbolName: "sidebar.right", accessibilityDescription: nil)
-    m.addItem(rec)
-    itensLavs().forEach(m.addItem)
-    let zoom = NSMenuItem(title: String(format: tr("Tamanho: %d%%"), Int((web.pageZoom * 100).rounded())), action: nil, keyEquivalent: ""); zoom.isEnabled = false
-    let mais = NSMenuItem(title: tr("Aumentar"), action: #selector(aumentarZoom), keyEquivalent: "")
-    let menos = NSMenuItem(title: tr("Diminuir"), action: #selector(diminuirZoom), keyEquivalent: "")
-    let normal = NSMenuItem(title: tr("Tamanho normal"), action: #selector(zoomNormal), keyEquivalent: "")
-    for i in [mais, menos, normal] { i.target = self }
-    sub(tr("Tamanho da interface"), "textformat.size", [zoom, .separator(), mais, menos, normal])
-    let principais = SECOES.prefix(4).map { tr($0.nome) }
-    let pre: [(String, String)] = [("desligado", tr("Desligado (carrega ao clicar)")),
-                                   ("principais", tr("Principais") + " (" + principais.dropLast().joined(separator: ", ") + " " + tr("e") + " " + principais.last! + ")"),
-                                   ("todas", tr("Todas as abas"))]
-    let itensPre = pre.map { (modo, nome) -> NSMenuItem in
-      let i = NSMenuItem(title: nome, action: #selector(escolherPre(_:)), keyEquivalent: "")
-      i.target = self; i.representedObject = modo; i.state = modoPre == modo ? .on : .off
-      return i
-    }
-    let nota = NSMenuItem(title: tr("Cada aba carregada usa uns 400 a 650 MB de memória"), action: nil, keyEquivalent: "")
-    nota.isEnabled = false
-    sub(tr("Pré-carregar abas"), "bolt.horizontal", itensPre + [.separator(), nota])
   }
   // "Up next" column on the video page: can be hidden to leave only the player and comments
   var semRecomendacoes: Bool { UserDefaults.standard.bool(forKey: "semRecomendacoes") }
@@ -784,7 +787,7 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
   // ---------- actions ----------
   @objc func clicouNavegar(_ s: NSSegmentedControl) { s.selectedSegment == 0 ? voltar() : avancar() }
   @objc func voltar() {
-    if let p = player, web === p, !p.canGoBack { encolherPlayer(); return }
+    if let p = player, web === p, !p.canGoBack || p.backForwardList.backList.count <= basePlayer { encolherPlayer(); return }
     web.goBack()
   }
   @objc func avancar() { web.goForward() }
@@ -933,6 +936,8 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
   // ---------- navigation ----------
   func webView(_ w: WKWebView, didCommit n: WKNavigation!) { avisarAlturaDaBarra(forcar: true, em: w) }
   func webView(_ w: WKWebView, didFinish n: WKNavigation!) {
+    prontaEm[ObjectIdentifier(w)] = Date()
+    if w !== web { marcarDescanso() }
     avisarAlturaDaBarra(forcar: true, em: w)
     if w === web {
       marcarSecao()
@@ -943,7 +948,7 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
       if moldura.superview != nil { w.evaluateJavaScript("window.telaMini && window.telaMini(true)") }
     }
     //Subscriptions finished: starts loading the other tabs in the background
-    if !comecouPre && w === paginas[ABA_INICIAL] { comecouPre = true; comecarPreCarregamento() }
+    if !comecouPre && w === paginas[ABA_INICIAL] { comecouPre = true; comecarPreCarregamento(); DispatchQueue.main.asyncAfter(deadline: .now() + 3) { [weak self] in self?.adiantarPlayer() } }
     else if w === carregandoPre { proximaPre() }
   }
 
@@ -996,7 +1001,7 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
   //macOS terminates background page processes when memory is low (with preloading, each tab weighs
   //hundreds of MB). Reloading all at once brought the out-of-memory issue back: only the visible one reloads immediately.
   func webViewWebContentProcessDidTerminate(_ w: WKWebView) {
-    if w === web || w === player { w.reload() } else { caidas.insert(ObjectIdentifier(w)) }
+    if w === reserva { largarReserva() } else if w === web || w === player { w.reload() } else { caidas.insert(ObjectIdentifier(w)) }
   }
 
   // ---------- test mode: only enables with YT_DEPURAR=<folder> in the environment ----------
@@ -1294,6 +1299,7 @@ final class Delegado: NSObject, NSApplicationDelegate {
     }
     NSApp.activate(ignoringOtherApps: true)
   }
+  func applicationWillTerminate(_ n: Notification) { Baixas.unica.parar() }
   func applicationShouldTerminateAfterLastWindowClosed(_ s: NSApplication) -> Bool { false }
   // left the app with video playing: it floats over other apps; returned: it goes back to its place
   func applicationDidResignActive(_ n: Notification) { janela?.entrarPiPSePrecisar() }

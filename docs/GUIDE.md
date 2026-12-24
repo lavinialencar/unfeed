@@ -4,7 +4,7 @@
 
 Every click, shortcut and setting. A shorter version lives inside the app: open Settings, then the guide.
 
-[Queue](#queue) &nbsp; [Channels](#channels) &nbsp; [On the video](#on-the-video) &nbsp; [Right-click](#right-click) &nbsp; [What gets hidden](#what-gets-hidden) &nbsp; [Languages](#languages) &nbsp; [Keyboard](#keyboard) &nbsp; [Links from other apps](#links-from-other-apps) &nbsp; [Backup](#backup)
+[Queue](#queue) &nbsp; [Selecting several](#selecting-several) &nbsp; [Downloads](#downloads) &nbsp; [Channels](#channels) &nbsp; [On the video](#on-the-video) &nbsp; [Right-click](#right-click) &nbsp; [What gets hidden](#what-gets-hidden) &nbsp; [Languages](#languages) &nbsp; [Keyboard](#keyboard) &nbsp; [Links from other apps](#links-from-other-apps) &nbsp; [Backup](#backup)
 
 ## Queue
 
@@ -15,6 +15,28 @@ Hover over a thumbnail and click the queue button, or right-click a video. The q
 - click a thumbnail to play it
 
 The queue is saved when you quit.
+
+## Selecting several
+
+Hover over a thumbnail and click the circle in its corner, or right-click a video and pick **Select videos**. From then on, a click on any video selects it instead of opening it.
+
+- hold ⇧ and click to select everything in between
+- **Add to queue** and **Download** follow the order you clicked
+- **Select all** takes every video loaded on the page. Scroll down first to load more
+- Esc or **Cancel** leaves
+
+## Downloads
+
+The 3-dot menu and the right-click menu of a video have **Download video** and **Download thumbnail**.
+
+| In the window | What it does |
+|---|---|
+| Type | Video, or audio only |
+| Quality | For one video, only the qualities it has, with the size of each. Up to 1080p the file opens in QuickTime. Above that, use IINA or VLC |
+| Audio | M4A keeps the original audio, MP3 opens anywhere |
+| Folder | Your Downloads folder until you choose another. Unfeed remembers it, and thumbnails go there too |
+
+The download button appears in the toolbar while there is something in the list. From the list you can cancel, try again or show the file in Finder. One video downloads at a time, and what was left when you quit continues next time.
 
 ## Channels
 
@@ -49,7 +71,7 @@ Switching apps while a video plays turns on Picture in Picture. You can turn thi
 
 | On | You can |
 |---|---|
-| A video | Play next, play in the corner, add to the queue, save, copy the link |
+| A video | Play next, play in the corner, add to the queue, download, select, save, copy the link |
 | A channel | See its newest videos, add it to a group, pin it, hide it |
 | A playlist | Play it, or add all of it to the queue |
 | A toolbar icon | Open shortcuts for that tab, such as pinned channels and recent playlists |

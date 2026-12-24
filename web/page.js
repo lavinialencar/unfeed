@@ -172,7 +172,7 @@
   window.telaTocavel = tocavel;
   window.telaTocar = (id, caminho) => new Promise((pronto) => {
     const app = document.querySelector('ytd-app');
-    if (!app || location.pathname !== '/watch' || !tocavel()) return pronto(false);
+    if (!app || (location.pathname === '/watch' ? !tocavel() : PAPEL !== 'player')) return pronto(false);
     const endpoint = {
       commandMetadata: { webCommandMetadata: { url: caminho || ('/watch?v=' + id), webPageType: 'WEB_PAGE_TYPE_WATCH', rootVe: 3832 } },
       watchEndpoint: { videoId: id },
@@ -191,6 +191,16 @@
     }, 60);
   });
   window.telaIr = ir;
+  // the closed player waits with its page covered, so the next video never flashes the previous one
+  let descobrir = 0;
+  window.telaGuardar = (sim) => {
+    clearTimeout(descobrir); html.toggleAttribute('tela-guardado', !!sim);
+  };
+  if (PAPEL === 'player') {
+    const mostrar = () => { if (html.hasAttribute('tela-guardado')) { clearTimeout(descobrir); descobrir = setTimeout(() => window.telaGuardar(false), 60); } };
+    window.addEventListener('yt-navigate-finish', mostrar);
+    document.addEventListener('loadeddata', (e) => { if (e.target.tagName === 'VIDEO') mostrar(); }, true);
+  }
 
   // internal YouTube navigation (without reloading the page)
   window.addEventListener('yt-navigate-start', (ev) => {
@@ -360,7 +370,7 @@
   };
   function tocando() { const p = player(); return p && p.getPlayerState ? p.getPlayerState() === 1 : false; }
   function alternarPlay() { const p = player(); if (!p) return; tocando() ? p.pauseVideo() : p.playVideo(); atualizarPainel(); mostrarControles(); }
-  function pular(seg) { const p = player(); if (!p || !p.getCurrentTime) return; p.seekTo(Math.max(0, p.getCurrentTime() + seg), true); atualizarPainel(); mostrarControles(); }
+  function pularCinema(seg) { const p = player(); if (!p || !p.getCurrentTime) return; p.seekTo(Math.max(0, p.getCurrentTime() + seg), true); atualizarPainel(); mostrarControles(); }
   function montarPainel() {
     if (painel) return painel;
     const bSair = el('button', 'tc-sair', [icone('sair')], textos.sair || 'Sair do modo cinema (Esc)');
@@ -375,7 +385,7 @@
     painel.id = 'tela-cinema';
     painel.querySelector('.tc-sair').onclick = (e) => { e.stopPropagation(); avisar({ acao: 'sairCinema' }); };
     painel.querySelector('.tc-play').onclick = (e) => { e.stopPropagation(); alternarPlay(); };
-    painel.querySelectorAll('.tc-pulo').forEach((b) => { b.onclick = (e) => { e.stopPropagation(); pular(+b.dataset.seg); }; });
+    painel.querySelectorAll('.tc-pulo').forEach((b) => { b.onclick = (e) => { e.stopPropagation(); pularCinema(+b.dataset.seg); }; });
     // single click on video plays/pauses; double click toggles fullscreen
     painel.addEventListener('click', (e) => { if (e.target === painel || e.target.classList.contains('tc-meio')) alternarPlay(); });
     painel.addEventListener('dblclick', (e) => { if (e.target === painel || e.target.classList.contains('tc-meio')) { alternarPlay(); avisar({ acao: 'telaCheia' }); } });
@@ -427,8 +437,8 @@
     const k = e.key;
     let usou = true;
     if (k === ' ' || k === 'k' || k === 'K') alternarPlay();
-    else if (k === 'ArrowLeft' || k === 'j' || k === 'J') pular(-10);
-    else if (k === 'ArrowRight' || k === 'l' || k === 'L') pular(10);
+    else if (k === 'ArrowLeft' || k === 'j' || k === 'J') pularCinema(-10);
+    else if (k === 'ArrowRight' || k === 'l' || k === 'L') pularCinema(10);
     else if (k === 'Escape') avisar({ acao: 'sairCinema' });
     else usou = false;
     if (usou) { e.preventDefault(); e.stopImmediatePropagation(); }
@@ -677,6 +687,9 @@
     bMais.hidden = location.pathname === '/playlist' && /[?&]list=WL\b/.test(location.search);   // the video is already saved there
     acoes.classList.toggle('pequeno', largura < 230);
     capa.appendChild(acoes);
+    if (!bMarca) { bMarca = el('button', 'tela-capa-b tela-capa-marca', [], T('Selecionar')); bMarca.type = 'button'; bMarca.setAttribute('aria-label', bMarca.title); desenho(bMarca, P_FEITO); }
+    bMarca.classList.toggle('pequeno', largura < 230);
+    if (!semVideos()) capa.appendChild(bMarca);
   }, { passive: true, capture: true });
 
   // save to Watch Later: the same request the YouTube site makes, using this page's login
@@ -743,8 +756,103 @@
       if (caixa && caixa.close) caixa.close();
       return;
     }
-    if (tipo === 'click') { const b = t.closest('button, yt-icon-button'), c = b && b.closest(CARTOES); if (c) cartaoDoMenu = c; }
+    if (tipo === 'click') { const b = t.closest('button, yt-icon-button'), c = b && b.closest(CARTOES); if (c) { cartaoDoMenu = c; completarMenu(); } }
   }, true));
+  // Two more items in the same 3-dot menu: download the video and download its cover.
+  // YouTube's own Download only works with Premium, so it leaves the menu.
+  const P_BAIXAR = 'M12 2a1 1 0 0 0-1 1v11.586l-4.293-4.293a1 1 0 1 0-1.414 1.414L12 18.414l6.707-6.707a1 1 0 1 0-1.414-1.414L13 14.586V3a1 1 0 0 0-1-1Zm7 18H5a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2Z';
+  const P_CAPA = 'M20 3H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2ZM4 5h16v9.586l-3.293-3.293a1 1 0 0 0-1.414 0L11 15.586l-2.293-2.293a1 1 0 0 0-1.414 0L4 16.586V5Zm0 14v-.586l4-4L12.586 19H4Zm11.414 0-3-3L16 12.414l4 4V19h-4.586ZM8 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z';
+  const P_SELECIONAR = 'M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm0 2a9 9 0 1 1 0 18 9 9 0 0 1 0-18Zm4.293 5.293L10.5 14.086l-2.793-2.793a1 1 0 1 0-1.414 1.414l4.207 4.207 7.207-7.207a1 1 0 1 0-1.414-1.414Z';
+  const RE_BAIXAR = /^\s*(fazer download|baixar|download|descargar)\s*$/i;
+  const semVideos = () => location.pathname === '/watch';   // selecting is for pages with a list, not for the player
+  let vigiaMenu = 0;
+  function completarMenu() {
+    clearInterval(vigiaMenu); let n = 0;
+    vigiaMenu = setInterval(() => {
+      if (++n > 40) return clearInterval(vigiaMenu);
+      const caixa = [...document.querySelectorAll('ytd-popup-container tp-yt-iron-dropdown')].find((c) => c.getClientRects().length && getComputedStyle(c).display !== 'none');
+      if (!caixa) return;
+      const itens = [...caixa.querySelectorAll(ITENS_MENU)].filter((i) => !i.classList.contains('tela-menu-item'));
+      const daFila = itens.find(itemDeFila); if (!daFila) return;
+      itens.forEach((i) => { if (RE_BAIXAR.test(i.textContent || '')) i.style.display = 'none'; });
+      if (caixa.querySelector('.tela-menu-item')) return;
+      const card = cartaoDoMenu, novo = (rotulo, icone, f) => {
+        const i = el('button', 'tela-menu-item', [el('span', 'tela-menu-icone'), el('span', '', [rotulo])]); i.type = 'button'; desenho(i.firstChild, icone);
+        i.addEventListener('click', () => { if (caixa.close) caixa.close(); f(linkDoCartao(card)); });
+        return i;
+      };
+      const meus = [novo(T('Baixar vídeo…'), P_BAIXAR, (a) => a && avisar({ acao: 'baixar', videos: [dadosDaCapa(a)] })), novo(T('Baixar a capa'), P_CAPA, (a) => a && avisar({ acao: 'baixarcapa', videos: [dadosDaCapa(a)] }))];
+      if (!semVideos()) meus.push(novo(T('Selecionar vídeos'), P_SELECIONAR, (a) => window.telaSelecionar(idDaCapa(a))));
+      daFila.after(...meus);
+      // YouTube measured the menu before these arrived: measures again so nothing falls off the window
+      if (caixa.refit) caixa.refit();
+    }, 50);
+  }
+  // the menu is reused for other things (comments, channel): ours leave when it closes
+  setInterval(() => { document.querySelectorAll('.tela-menu-item').forEach((i) => { if (!i.getClientRects().length) i.remove(); }); }, 400);
+
+  // ---------- selecting several videos: queue or download them together ----------
+  let selecao = null, ultimoSel = null, barraSel = null, bMarca = null, relogioSel = 0, casaSel = '';
+  function videosDaPagina() {
+    const vistos = new Set(), l = [];
+    document.querySelectorAll(CARTOES).forEach((c) => {
+      if (!c.getClientRects().length || c.parentElement.closest(CARTOES)) return;
+      const a = linkDoCartao(c), id = idDaCapa(a);
+      if (id && !vistos.has(id)) { vistos.add(id); l.push({ id, a, c }); }
+    });
+    return l;
+  }
+  const cartaoDeFora = (t) => { let c = t.closest(CARTOES); while (c && c.parentElement.closest(CARTOES)) c = c.parentElement.closest(CARTOES); return c; };
+  function pintarSelecao() {
+    if (!selecao) return;
+    videosDaPagina().forEach(({ id, c }) => { c.toggleAttribute('tela-video', true); c.toggleAttribute('tela-sel', selecao.has(id)); });
+    const n = selecao.size, [conta, fila, baixar] = barraSel.partes;
+    conta.textContent = n === 0 ? T('Clique nos vídeos') : T(n === 1 ? '%d selecionado' : '%d selecionados').replace('%d', n);
+    fila.disabled = baixar.disabled = n === 0;
+  }
+  function marcar(id, a, sim) {
+    if (sim) { const d = dadosDaCapa(a); if (d) selecao.set(id, d); } else selecao.delete(id);
+  }
+  window.telaSelecionar = (id) => {
+    if (semVideos()) return;
+    if (!selecao) {
+      selecao = new Map(); ultimoSel = null; casaSel = location.href;
+      const b = (r, f, forte) => { const x = el('button', 'tela-g-filtro' + (forte ? ' tela-s-forte' : ''), [r]); x.type = 'button'; x.addEventListener('click', f); return x; };
+      const enviar = (acao) => () => { const videos = [...selecao.values()]; if (videos.length) avisar({ acao, videos }); sairDaSelecao(); };
+      const conta = el('span', 'tela-s-conta'), fila = b(T('Pôr na fila'), enviar('variosnafila'), true), baixar = b(T('Baixar'), enviar('baixar'));
+      conta.setAttribute('role', 'status');
+      barraSel = el('div', 'tela-s-barra', [conta, fila, baixar, b(T('Marcar todos'), () => { videosDaPagina().forEach((v) => marcar(v.id, v.a, true)); pintarSelecao(); }), b(T('Cancelar'), sairDaSelecao)]);
+      barraSel.partes = [conta, fila, baixar];
+      document.body.appendChild(barraSel);
+      document.documentElement.setAttribute('tela-selecionando', '');
+      // videos that arrive while scrolling also need their circle
+      relogioSel = setInterval(() => { if (location.href !== casaSel) sairDaSelecao(); else pintarSelecao(); }, 400);
+    }
+    if (id) { const v = videosDaPagina().find((x) => x.id === id); if (v) { marcar(id, v.a, true); ultimoSel = id; } }
+    pintarSelecao();
+  };
+  function sairDaSelecao() {
+    if (!selecao) return;
+    clearInterval(relogioSel); selecao = null; barraSel.remove(); barraSel = null;
+    document.documentElement.removeAttribute('tela-selecionando');
+    document.querySelectorAll('[tela-video]').forEach((c) => { c.removeAttribute('tela-video'); c.removeAttribute('tela-sel'); });
+  }
+  window.addEventListener('keydown', (e) => { if (selecao && e.key === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); sairDaSelecao(); } }, true);
+  // while selecting, a card is a big check box: nothing in it opens
+  ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click', 'dragstart'].forEach((tipo) => window.addEventListener(tipo, (e) => {
+    const t = e.target; if (!t || !t.closest || (e.button || 0) !== 0) return;
+    const noCirculo = bMarca && bMarca.contains(t);
+    if (!selecao && !noCirculo) return;
+    const c = cartaoDeFora(t), a = linkDoCartao(c), id = idDaCapa(a); if (!id) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    if (tipo !== 'click') return;
+    if (!selecao) { window.telaSelecionar(id); return; }
+    const sim = !selecao.has(id), l = videosDaPagina(), de = l.findIndex((v) => v.id === ultimoSel), ate = l.findIndex((v) => v.id === id);
+    if (e.shiftKey && de >= 0 && ate >= 0) { const passo = de < ate ? 1 : -1; for (let i = de; i !== ate + passo; i += passo) marcar(l[i].id, l[i].a, true); }
+    else marcar(id, a, sim);
+    ultimoSel = id; pintarSelecao();
+  }, true));
+
   // ---------- right click: the app builds the menu, the page only says what is under the mouse ----------
   const LINK_CANAL = 'a[href^="/@"], a[href^="/channel/UC"], a[href^="/c/"], a[href^="/user/"]';
   const raizCanal = (h) => { const m = (h || '').match(/^\/(?:@[^\/?#]+|(?:channel|c|user)\/[^\/?#]+)/); return m ? m[0] : ''; };
@@ -782,7 +890,7 @@
     if (!dv) return null;
     const caminhoCanal = canalDe(card);
     if (!dv.canal && caminhoCanal) dv.canal = texto(card.querySelector('.ytContentMetadataViewModelMetadataRow'));   // video side
-    return Object.assign({ tipo: 'video', caminho: caminhoDeVideo(video.href), caminhoCanal, salvo: salvos.has(dv.id), meu: card.matches('.tela-g-cartao'), conta: !!(window.ytcfg && ytcfg.get('LOGGED_IN')) }, dv,
+    return Object.assign({ tipo: 'video', caminho: caminhoDeVideo(video.href), caminhoCanal, salvo: salvos.has(dv.id), selecionar: !semVideos(), meu: card.matches('.tela-g-cartao'), conta: !!(window.ytcfg && ytcfg.get('LOGGED_IN')) }, dv,
       card.querySelector(LINK_CANAL) || !raizCanal(location.pathname) ? {} : { canal: nomeDaPagina() });
   }
   let tinhaSelecao = false;
@@ -1028,7 +1136,7 @@
     if (!lista.length) return recado(T(falhas ? 'Não deu pra buscar os vídeos agora. Tente recarregar.' : 'Nenhum vídeo novo por aqui.'));
     grade.replaceChildren(...lista.map(cartaoDoGrupo));
     if (falhas) window.telaAviso(T('Alguns canais não responderam agora'));
-    olharPalavras();
+    marcarCartoes();
   }
   window.telaAbrirGrupo = (nome) => {
     if (!casaDosGrupos() || (nome && !grupos.some((g) => g.nome === nome))) return false;
@@ -1508,7 +1616,7 @@
     window.telaPrefs = (n) => {
       const antes = Object.assign({}, prefs); Object.assign(prefs, n);
       if (antes.dub !== prefs.dub || antes.leg !== prefs.leg) { ptFeito = ''; mexeuNaLegenda = ''; comecarPT(); }
-      if (antes.qual !== prefs.qual) { qualFeita = ''; comecarQualidade(); }
+      if (antes.qual !== prefs.qual) { preferirQualidade(prefs.qual); qualFeita = ''; comecarQualidade(); }
     };
     function trilha(id) {
       try {
@@ -1595,6 +1703,17 @@
     // quality: the one chosen in Settings (or the highest the video has, if it does not reach it)
     const ORDEM = ['hd2160', 'hd1440', 'hd1080', 'hd720', 'large', 'medium', 'small', 'tiny'];
     let qualFeita = '';
+    // YouTube reads this preference before the first second of video: it starts in the right quality.
+    // Asking for it after the start made the video stop and load again, 1 to 2 s lost on every video
+    const ALTURA = { hd2160: 2160, hd1440: 1440, hd1080: 1080, hd720: 720, large: 480, medium: 360, small: 240, tiny: 144 };
+    function preferirQualidade(q) {
+      try {
+        const n = ALTURA[q], agora = Date.now();
+        if (!n) { localStorage.removeItem('yt-player-quality'); return; }
+        localStorage.setItem('yt-player-quality', JSON.stringify({ data: JSON.stringify({ quality: n, previousQuality: n }), expiration: agora + 31536e6, creation: agora }));
+      } catch (e) {}
+    }
+    preferirQualidade(prefs.qual);
     function ajustarQualidade() {
       const id = idAgora();
       if (!id || qualFeita === id || location.pathname !== '/watch') return true;
@@ -1606,11 +1725,17 @@
       if (!niveis.length) return false;
       const quer = doCanal().qual || prefs.qual, teto = ORDEM.indexOf(quer);
       const alvo = quer === 'auto' ? 'auto' : ORDEM.slice(Math.max(0, teto)).find((q) => niveis.includes(q)) || niveis.filter((q) => q !== 'auto').pop() || niveis[0];
+      if (alvo === 'auto' && quer === 'auto' && !doCanal().qual) { qualFeita = id; return true; }
+      // already there: nothing to ask. Not there yet: gives it 4 s of playing to climb on its own
+      if (p.getPlaybackQuality && p.getPlaybackQuality() === alvo) { qualFeita = id; return true; }
+      const v = p.querySelector('video');
+      if (v && !v.paused && v.currentTime - (qualDe.id === id ? qualDe.t : (qualDe = { id, t: v.currentTime }).t) < 4) return false;
+      if (v && v.paused && v.readyState < 3) return false;
       try { p.setPlaybackQualityRange(alvo, alvo); if (p.setPlaybackQuality) p.setPlaybackQuality(alvo); } catch (e) { return false; }
       qualFeita = id;
       return true;
     }
-    let relogioQual = null;
+    let relogioQual = null, qualDe = {};
     function comecarQualidade() {
       clearInterval(relogioQual);
       let n = 0;
@@ -1629,7 +1754,7 @@
     e.classList.toggle('tela-some', re.test(t));
   });
   function limpar() {
-    if (location.pathname !== '/watch') return;
+    if (document.hidden || location.pathname !== '/watch') return;
     somePorTexto('ytd-watch-metadata #actions button-view-model, ytd-watch-metadata #actions ytd-button-renderer, ytd-watch-metadata #actions yt-button-view-model', /^\s*(hype|perguntar|ask|preguntar)\b/i);
     somePorTexto('ytd-watch-metadata #info span, ytd-watch-metadata #info-container span, ytd-watch-metadata #info a', /pontos de hype|hype points|puntos de hype/i);
     somePorTexto('ytd-menu-service-item-renderer, tp-yt-paper-item, yt-list-item-view-model', /^\s*(valeu|super thanks|thanks|gracias)\b/i);
@@ -1755,14 +1880,15 @@
     p.seekTo(alvo, true); return true;
   };
   function montarControles() {
+    if (document.hidden || location.pathname !== '/watch') return;
     const p = player();
     if (!p) return;
     const esquerda = p.querySelector('.ytp-left-controls');
     const tempo = esquerda && esquerda.querySelector('.ytp-time-display');
     if (!tempo) return;
-    const comCap = capitulos().length > 1;
+    const comCap = capitulos().length > 1, apertado = p.clientWidth < (comCap ? 1030 : 760);   // measures before changing anything
     p.classList.toggle('tela-com-capitulos', comCap);
-    p.classList.toggle('tela-apertado', p.clientWidth < (comCap ? 1030 : 760));
+    p.classList.toggle('tela-apertado', apertado);
     document.documentElement.toggleAttribute('tela-em-lista', /[?&]list=/.test(location.search));
     if (esquerda.querySelector('.tela-ctl')) { mostrarVelocidade(); return; }
     const valor = el('button', 'ytp-button tela-ctl tela-vel-valor', [textoVelocidade(velocidadeAtual())], T('Velocidade normal (1x)'));

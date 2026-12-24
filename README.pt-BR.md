@@ -12,9 +12,9 @@ O Unfeed abre o YouTube numa janela própria do Mac, **com bloqueador de anúnci
 
 Ele é escrito em Swift e usa o motor de páginas que já vem no macOS. O download tem uns 11 MB, e quase tudo isso é o bloqueador de anúncios.
 
-[![Assista à demonstração, 80 segundos com som. A página cheia do YouTube ao lado do mesmo vídeo no Unfeed](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=4)
+[![Assista à demonstração, 95 segundos com som. A página cheia do YouTube ao lado do mesmo vídeo no Unfeed](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=5)
 
-[Assista à demonstração](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=4), 80 segundos, em inglês. Ela começa no Início do YouTube e termina no Unfeed.
+[Assista à demonstração](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=5), 95 segundos, em inglês. Ela começa no Início do YouTube e termina no Unfeed.
 
 ## Bloqueador de anúncios embutido
 
@@ -31,6 +31,20 @@ Precisa do macOS 15.4 ou mais novo. [O que saber sobre bloquear anúncio no YouT
 Clique no botão de fila em qualquer capa e o vídeo entra no fim da lista. Arraste pra mudar a ordem, clique no X pra tirar. Quando um vídeo acaba, o próximo começa.
 
 A fila fica salva quando você fecha o app e continua lá quando abre de novo.
+
+## Selecione a página inteira
+
+![Quatro vídeos marcados na página de um canal, com a barra pra pôr na fila ou baixar](docs/select.png)
+
+Num canal, nas Inscrições, no Início ou na busca, clique no círculo da capa e siga clicando nas outras. Depois mande tudo pra fila, ou baixe tudo, de uma vez.
+
+## Downloads
+
+![A janela de baixar, com tipo, qualidade e pasta](docs/download.png)
+
+Abra os 3 pontinhos de um vídeo e escolha **Baixar vídeo**. Você decide a qualidade, ou só o som, e a pasta. Uma lista mostra o andamento e acha o arquivo. O mesmo menu salva a capa.
+
+Os downloads usam o [yt-dlp](https://github.com/yt-dlp/yt-dlp) e o [ffmpeg](https://ffmpeg.org), dois programas gratuitos que não vêm com o Unfeed. Se faltarem, ele oferece instalar. [O que dá pra baixar](#perguntas).
 
 ## Seus canais em grupos
 
@@ -137,9 +151,11 @@ O título original é pedido ao YouTube, sem sua conta nem cookies. Os três tê
 </details>
 
 <details>
-<summary><b>Dá pra baixar vídeo?</b></summary>
+<summary><b>Dá pra baixar qualquer vídeo?</b></summary>
 
-Não, e não está nos planos.
+Baixe o que é seu, o que tem licença que permite, como a Creative Commons, ou o que o criador liberou. Os termos do YouTube não permitem baixar os outros, e a responsabilidade pelo que você guarda é sua.
+
+O Unfeed chama o yt-dlp instalado no seu Mac, sem a sua conta. Vídeo privado, só de membros ou com restrição de idade não baixa. Se um dia os downloads pararem, atualize com `brew upgrade yt-dlp`.
 </details>
 
 <details>
@@ -148,9 +164,18 @@ Não, e não está nos planos.
 O YouTube muda o site de tempos em tempos, e algumas contas recebem a mudança antes. [Abra um aviso](https://github.com/lavinialencar/unfeed/issues/new/choose) com uma foto da tela e a versão do seu macOS. Pode ser em português.
 </details>
 
-## Contribuir
+## Ajude a melhorar
 
-Aviso de erro, ideia e código são bem-vindos. O [CONTRIBUTING.md](CONTRIBUTING.md), em inglês, mostra como montar o app e onde fica cada parte.
+Faço o Unfeed sozinha e quero ouvir você. Escolha o que combina:
+
+| Você quer | Faça assim |
+|---|---|
+| Sugerir algo, grande ou pequeno | [Mande uma ideia](https://github.com/lavinialencar/unfeed/issues/new?template=idea.yml). Não precisa saber programar |
+| Avisar que algo quebrou ou está lento | [Abra um aviso](https://github.com/lavinialencar/unfeed/issues/new?template=bug.yml) com os passos e a versão do macOS. Pode ser em português |
+| Mexer no código | Abra um pull request. Conserto pequeno não precisa de aviso antes |
+| Colocar o seu idioma | Acrescente uma coluna no [`Strings.swift`](Sources/Strings.swift), onde ficam todos os textos do app |
+
+Aviso de lentidão ajuda muito: diga qual página demorou e quantas abas estavam carregadas. O [CONTRIBUTING.md](CONTRIBUTING.md), em inglês, mostra como montar o app, onde fica cada parte e onde a ajuda faz mais falta.
 
 ## Créditos
 

@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.4.0
+
+- Download a video, or only its audio: choose the quality and the folder, and follow it in a download list (uses yt-dlp and ffmpeg, which Unfeed offers to install)
+- Download the thumbnail of a video
+- Select several videos on Home, Subscriptions, channels and search, and queue or download them together
+- Both are in the 3-dot menu and in the right-click menu
+- Videos start sooner: the player no longer stops and reloads to reach your chosen quality, and it is reused after you close it
+- Tabs out of view stop drawing, and unused ones are let go when the Mac runs short of memory
+- Fixed: word, watched and members-only filters did not apply inside a channel group
+
 ## 1.3.0
 
 - Previous and next video buttons beside play. Next follows your queue, or YouTube's suggestion when the queue is empty

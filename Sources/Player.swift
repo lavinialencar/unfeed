@@ -408,7 +408,7 @@ extension NSToolbarItem.Identifier {
 }
 
 extension Janela {
-  var todasPaginas: [WKWebView] { Array(paginas.values) + (player.map { [$0] } ?? []) }
+  var todasPaginas: [WKWebView] { Array(paginas.values) + [player, reserva].compactMap { $0 } }
   //dubbing language, subtitle language ("" = none) and quality. Previously disabled Portuguese stays disabled.
   static let linguas = [("pt", "Português"), ("en", "Inglês"), ("es", "Espanhol"), ("fr", "Francês"), ("it", "Italiano"), ("de", "Alemão"), ("ja", "Japonês"), ("ko", "Coreano")]
   static let qualidades = [("hd2160", "4K"), ("hd1440", "1440p"), ("hd1080", "1080p"), ("hd720", "720p"), ("large", "480p"), ("medium", "360p"), ("auto", "Automática")]
@@ -486,9 +486,38 @@ extension Janela {
     c.queryItems = itens.filter { ["v", "list", "index", "t"].contains($0.name) }
     return c.string
   }
+  func novoPlayer() -> WKWebView {
+    let p = Janela.novaPagina(conteudoPlayer)
+    p.navigationDelegate = self
+    p.uiDelegate = self
+    p.underPageBackgroundColor = .black
+    p.appearance = NSAppearance(named: claro ? .aqua : .darkAqua)
+    olhos[ObjectIdentifier(p)] = [
+      p.observe(\.url, options: [.new]) { [weak self, weak p] _, _ in
+        guard let self = self, let p = p else { return }
+        //video from the queue opened directly via the cover is removed from it to prevent replaying later
+        if let id = idDoVideo(p.url) { self.anotarTroca(id) }
+        if let id = idDoVideo(p.url), let i = self.fila.firstIndex(where: { $0.id == id }) { self.tirarDaFila(i) }
+        if p === self.web { self.marcarSecao() }
+      },
+      p.observe(\.canGoBack) { [weak self, weak p] _, _ in if let self = self, p === self.web { self.atualizarSetas() } },
+      p.observe(\.canGoForward) { [weak self, weak p] _, _ in if let self = self, p === self.web { self.atualizarSetas() } },
+    ]
+    return p
+  }
   func abrirVideo(_ caminho: String, mini: Bool = false) {
     guard let u = URL(string: SITE + caminho) else { return }
+    Cronometro.comecar(caminho)
     let p: WKWebView
+    videoPedido = u
+    // the player closed earlier is still loaded: the new video opens in it, like a click inside YouTube
+    if player == nil, let r = reserva {
+      reserva = nil
+      player = r
+      basePlayer = r.backForwardList.backList.count + (idDoVideo(r.url) == idDoVideo(u) ? 0 : 1)
+      ligarRelogioTocando()
+      r.evaluateJavaScript("window.telaFila && window.telaFila(\(fila.count))")
+    }
     if let atual = player {
       p = atual
       soltarVideo()
@@ -498,33 +527,21 @@ extension Janela {
       if idDoVideo(p.url) != id || (lista(u) != nil && lista(u) != lista(p.url)) {
         //page still loading (freshly opened app): requests the new video directly, replacing the other
         if p.isLoading { insistencias = 0; videoPedido = u; p.load(URLRequest(url: u)) }
-        else { p.callAsyncJavaScript("return window.telaTocar ? await window.telaTocar(id, c) : false", arguments: ["id": id, "c": caminho], in: nil, in: .page) { [weak p] r in
+        else { p.callAsyncJavaScript("return window.telaTocar ? await window.telaTocar(id, c) : false", arguments: ["id": id, "c": caminho], in: nil, in: .page) { [weak self, weak p] r in
           if case .success(let ok) = r, (ok as? Bool) == true { return }
-          p?.load(URLRequest(url: u))
+          // another video was asked for meanwhile: this answer is late
+          guard let self = self, let p = p, p === self.player, self.videoPedido == u else { return }
+          p.load(URLRequest(url: u))
         } }
       } else {
         //the same video was already there, paused: the user chose it, so it plays
-        p.evaluateJavaScript(Janela.jsTocar)
+        p.evaluateJavaScript("window.telaGuardar && window.telaGuardar(false);" + Janela.jsTocar)
       }
     } else {
-      p = Janela.novaPagina(conteudoPlayer)
+      p = novoPlayer()
       player = p
+      basePlayer = 0
       if retomarPausado { Janela.mudo(p, true) }
-      p.navigationDelegate = self
-      p.uiDelegate = self
-      p.underPageBackgroundColor = .black
-      p.appearance = NSAppearance(named: claro ? .aqua : .darkAqua)
-      olhos[ObjectIdentifier(p)] = [
-        p.observe(\.url, options: [.new]) { [weak self, weak p] _, _ in
-          guard let self = self, let p = p else { return }
-          //video from the queue opened directly via the cover is removed from it to prevent replaying later
-          if let id = idDoVideo(p.url) { self.anotarTroca(id) }
-          if let id = idDoVideo(p.url), let i = self.fila.firstIndex(where: { $0.id == id }) { self.tirarDaFila(i) }
-          if p === self.web { self.marcarSecao() }
-        },
-        p.observe(\.canGoBack) { [weak self, weak p] _, _ in if let self = self, p === self.web { self.atualizarSetas() } },
-        p.observe(\.canGoForward) { [weak self, weak p] _, _ in if let self = self, p === self.web { self.atualizarSetas() } },
-      ]
       insistencias = 0
       videoPedido = u
       p.load(URLRequest(url: u))
@@ -649,6 +666,7 @@ extension Janela {
     if !playerCheio && surgindo { surgir(p, escala: 0.98, 0.24) }
     for v in paginas.values { v.alphaValue = 0 }
     playerCheio = true
+    marcarDescanso()
     web = p
     p.evaluateJavaScript("window.telaMini && window.telaMini(false)")
     aplicarTemaNaJanela()
@@ -710,15 +728,19 @@ extension Janela {
       moldura = MolduraMini(frame: .zero)
       velha.aoClicar = nil; velha.aoFechar = nil; velha.aoTocarPausar = nil
       velha.aoClicarDireito = nil; velha.aoClicarDuplo = nil; velha.aoClicarDuploDireito = nil
-      NSAnimationContext.runAnimationGroup({ c in c.duration = 0.16; velha.animator().alphaValue = 0 }) {
-        velha.removeFromSuperview(); p.removeFromSuperview()
+      NSAnimationContext.runAnimationGroup({ c in c.duration = 0.16; velha.animator().alphaValue = 0 }) { [weak self] in
+        guard let self = self else { return }
+        velha.removeFromSuperview()
+        if p.superview == nil || p !== self.player { p.removeFromSuperview() }   // reopened meanwhile: it is on screen
       }
     } else {
       moldura.removeFromSuperview()
       p.removeFromSuperview()
     }
-    olhos[ObjectIdentifier(p)] = nil
+    let preso = retomarPausado   // last session's video, closed without playing: its page is locked, so it goes
     player = nil
+    if preso || p.isLoading { olhos[ObjectIdentifier(p)] = nil } else { guardarPlayer(p) }
+    if preso { DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in self?.adiantarPlayer() } }
     playerCheio = false
     //the video is gone: without this the app thought the floating player was still open and wouldn't open another
     emPiP = false
@@ -956,6 +978,9 @@ extension Janela {
     case "titulos": pediuTitulos(d, de: origem)
     case "visto": if origem === player, let id = d["id"] as? String { anotarVisto(id) }
     case "fila": adicionarNaFila(d, de: origem)
+    case "variosnafila": porVariosNaFila(d["videos"] as? [[String: Any]] ?? [])
+    case "baixar": pedirBaixa(Janela.videosPedidos(d))
+    case "baixarcapa": baixarCapas(Janela.videosPedidos(d))
     case "menu": pediuMenu(d, de: origem)
     case "salvargrupo": salvarGrupo(d)
     case "apagargrupo": if let n = d["nome"] as? String { apagarGrupo(n) }
@@ -977,6 +1002,7 @@ extension Janela {
       if origem === player { avisarAnterior() }
     case "tocou":
       if origem === player { moldura.mostrarTocando((d["tocando"] as? Bool) ?? false) }
+      if origem === player, d["tocando"] as? Bool == true { Cronometro.anotar("play") }
     case "pip":
       guard origem === player else { break }   // delayed notice for an already closed video
       let antes = emPiP

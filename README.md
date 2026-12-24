@@ -12,9 +12,9 @@ Unfeed opens YouTube in its own Mac window, **with an ad blocker built in**, and
 
 It is written in Swift and uses the web engine that already comes with macOS. The download is about 11 MB, and most of that is the ad blocker.
 
-[![Watch the demo, 80 seconds with sound. Same video, less YouTube: a crowded YouTube page beside the same video in Unfeed](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=4)
+[![Watch the demo, 95 seconds with sound. Same video, less YouTube: a crowded YouTube page beside the same video in Unfeed](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=5)
 
-[Watch the demo](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=4), 80 seconds. It starts on the YouTube home page and ends in Unfeed.
+[Watch the demo](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=5), 95 seconds. It starts on the YouTube home page and ends in Unfeed.
 
 ## Ad blocker built in
 
@@ -31,6 +31,20 @@ It needs macOS 15.4 or later. [What to know about blocking ads on YouTube](#ques
 Click the queue button on any thumbnail and the video goes to the end of the line. Drag to reorder, click the X to remove. When one video ends, the next one starts.
 
 The queue is saved when you quit, so it is still there the next time you open the app.
+
+## Select a whole page
+
+![Four videos selected on a channel page, with a bar to queue or download them](docs/select.png)
+
+On any channel, on Subscriptions, Home or search, click the circle on a thumbnail and keep clicking. Then send everything to the queue, or download it, in one go.
+
+## Downloads
+
+![The download window with type, quality and folder](docs/download.png)
+
+Open the 3-dot menu of a video and pick **Download video**. Choose the quality or audio only, and the folder. A download list shows the progress and finds the file for you. The same menu saves the thumbnail.
+
+Downloads use [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [ffmpeg](https://ffmpeg.org), two free programs that don't come with Unfeed. If they are missing, it offers to install them. [What you can download](#questions).
 
 ## Your channels, in groups
 
@@ -137,9 +151,11 @@ Original titles come from YouTube, asked without your account or cookies. Each o
 </details>
 
 <details>
-<summary><b>Can I download videos with it?</b></summary>
+<summary><b>Can I download any video?</b></summary>
 
-No, and it is not planned.
+Download what is yours, what has a license that allows it, such as Creative Commons, or what the creator let you keep. YouTube's terms don't allow downloading other videos, and the responsibility for what you save is yours.
+
+Unfeed calls the yt-dlp installed on your Mac, without your account. Private, members-only and age-restricted videos don't download. If downloads stop working one day, update it with `brew upgrade yt-dlp`.
 </details>
 
 <details>
@@ -148,9 +164,18 @@ No, and it is not planned.
 YouTube changes its site from time to time, and some accounts get the change first. [Open an issue](https://github.com/lavinialencar/unfeed/issues/new/choose) with a screenshot and your macOS version.
 </details>
 
-## Contributing
+## Help make it better
 
-Bug reports, ideas and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) shows how to build the app and where each part of the code lives.
+I build Unfeed on my own and I want to hear from you. Pick whichever fits:
+
+| You want to | Do this |
+|---|---|
+| Suggest something, big or small | [Send an idea](https://github.com/lavinialencar/unfeed/issues/new?template=idea.yml). No code needed |
+| Report something broken or slow | [Report a bug](https://github.com/lavinialencar/unfeed/issues/new?template=bug.yml) with the steps and your macOS version |
+| Change the code | Open a pull request. A small fix needs no issue first |
+| Add your language | Add a column in [`Strings.swift`](Sources/Strings.swift), where every text of the app lives |
+
+Speed reports are especially useful: say which page was slow and how many tabs you had loaded. [CONTRIBUTING.md](CONTRIBUTING.md) shows how to build the app, where each part of the code lives and where help is wanted most.
 
 ## Credits
 

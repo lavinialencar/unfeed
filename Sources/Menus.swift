@@ -74,6 +74,17 @@ final class AbasDoTopo: NSSegmentedControl {
   }
 }
 
+// test copy only: how long from the click until the video asks to play
+enum Cronometro {
+  static var inicio = Date(), nome = ""
+  static func comecar(_ n: String) { inicio = Date(); nome = n; anotar("click") }
+  static func anotar(_ o: String) {
+    guard Janela.testando, let d = ProcessInfo.processInfo.environment["YT_DEPURAR"] else { return }
+    let l = "\(nome) \(o) \(Int(Date().timeIntervalSince(inicio) * 1000))\n", f = URL(fileURLWithPath: d + "/tempos.txt")
+    if let h = try? FileHandle(forWritingTo: f) { h.seekToEndOfFile(); h.write(l.data(using: .utf8)!); try? h.close() } else { try? l.write(to: f, atomically: true, encoding: .utf8) }
+  }
+}
+
 extension Janela {
   static func curto(_ s: String) -> String { s.count > 48 ? s.prefix(47).trimmingCharacters(in: .whitespaces) + "…" : s }
   // in testing, the window is nearly invisible or off-screen: without this, WebKit considers it covered and pauses the video
@@ -175,6 +186,8 @@ extension Janela {
         self?.perguntar("await window.telaMaisTarde(id)", ["id": id], em: origem) { _ in } },
     ] + (d["meu"] as? Bool == true ? [] : [ItemAcao(tr("Salvar em playlist…"), "salvar") { [weak self] in
         if d["conta"] as? Bool == true { doCartao("salvar") } else { self?.avisoCurto(tr("Entre na sua conta pra salvar vídeos")) } }])]
+    grupos.append(itensDeBaixar(id, nome, canal) + (d["selecionar"] as? Bool != true ? [] : [
+      ItemAcao(tr("Selecionar vídeos"), "selecionar") { [weak origem] in origem?.evaluateJavaScript("window.telaSelecionar && window.telaSelecionar(\(textoJS(id)))") }]))
     if !caminhoCanal.isEmpty { grupos.append([sub(canal.isEmpty ? tr("Canal") : canal, "conta", menuDeCanal(caminhoCanal, canal))]) }
     grupos.append(linkECompanhia("https://youtu.be/\(id)"))
     if d["conta"] as? Bool == true, d["meu"] as? Bool != true {
@@ -182,6 +195,11 @@ extension Janela {
                      ItemAcao(tr("Não recomendar este canal"), "naorecomendar") { doCartao("recomendar") }])
     }
     return menu(grupos)
+  }
+
+  func itensDeBaixar(_ id: String, _ nome: String, _ canal: String) -> [NSMenuItem] {
+    [ItemAcao(tr("Baixar vídeo…"), "baixar") { [weak self] in self?.pedirBaixa([(id, nome, canal)]) },
+     ItemAcao(tr("Baixar a capa"), "capa") { [weak self] in self?.baixarCapas([(id, nome, canal)]) }]
   }
 
   // ---------- channel menu, with newest videos ----------
@@ -376,7 +394,7 @@ extension Janela {
     return menu([[
       ItemAcao(tr("Miniplayer"), "miniplayer") { [weak self] in self?.encolherPlayer() },
       ItemAcao(tr("Vídeo flutuante"), "pip") { [weak self] in self?.alternarPiP() },
-    ], meio, menuDaMemoria(d).map { [$0] } ?? [], [
+    ], meio, menuDaMemoria(d).map { [$0] } ?? [], itensDeBaixar(id, d["titulo"] as? String ?? id, d["canal"] as? String ?? ""), [
       ItemAcao(tr("Copiar foto deste momento"), "foto") { [weak self] in self?.copiarFoto() },
       ItemAcao(tr("Copiar link"), "link") { [weak self] in self?.copiar(link) },
       ItemAcao(tr("Copiar link neste ponto"), "link") { [weak self] in self?.copiarLinkNoPonto(link) },
@@ -485,6 +503,17 @@ extension Janela {
         return "\(i)>\(secoes.segmento(em: p) ?? -1) (\(Int(r.width)))"
       }.joined(separator: " ")
     case "copiado": saida = copiadoNoTeste
+    case "irpara": navegarAba(q[1])
+    case "voltar": voltar(); saida = web === player ? "player" : abaAtual
+    case "alivio": aliviarMemoria(critico: q[1] == "critico"); saida = paginas.keys.sorted().joined(separator: " ") + (reserva == nil ? "" : " +reserva")
+    case "atualizar": atualizarAbasPorTras()
+    case "processos":   // each living page: tab, process, opacity, asleep or not
+      saida = (paginas.map { ($0.key, $0.value) } + (player.map { [("player", $0)] } ?? [])).map { "\($0.0) \($0.1.value(forKey: "_webProcessIdentifier") ?? 0) \($0.1.alphaValue) \($0.1.isHidden ? "dorme" : "acordada") \($0.1.isLoading)" }.joined(separator: "\n")
+    case "naaba":   // "tab|script": runs it in that page, in view or not; the answer goes to naaba.txt
+      let p = q[1].split(separator: "|", maxSplits: 1).map(String.init)
+      (p[0] == "player" ? player : paginas[p[0]])?.evaluateJavaScript(p[1]) { r, e in
+        try? "\(r ?? e?.localizedDescription ?? "nil")".write(to: pasta.appendingPathComponent("naaba.txt"), atomically: true, encoding: .utf8)
+      }
     case "nome": nomeNoTeste = q[1]
     case "janela":   // "fora": opaque, with only 2 points at the screen edge, to photograph animation; "volta": as before
       if let w = window, let t = NSScreen.screens.map({ $0.frame.maxX }).max() {
@@ -506,6 +535,37 @@ extension Janela {
     case "sair": NSApp.terminate(nil)
     case "tamanho": if let w = window, let l = Double(q[1].split(separator: " ")[0]), let h = Double(q[1].split(separator: " ")[1]) { w.setContentSize(NSSize(width: l, height: h)) }
     case "notificacoes": notificacoes()
+    case "pedir": pedidoDeBaixa = nil; pedirBaixa(q[1].split(separator: " ").map { (String($0), "Video " + $0, "") })
+    case "pedido":   // "som m4a", "video 720", "pasta /x", "ok", "falta sim" or nothing: what the download window says
+      let p = q.count > 1 ? q[1].split(separator: " ", maxSplits: 1).map(String.init) : []
+      switch p.first {
+      case "som": pedidoDeBaixa?.escolher(true, p[1])
+      case "video": pedidoDeBaixa?.escolher(false, p[1])
+      case "pasta": pedidoDeBaixa?.mudarPasta(p[1])
+      case "ok": pedidoDeBaixa?.confirmar()
+      case "falta": Ferramenta.falsa = p[1] == "sim"
+      case "fechar": pedidoDeBaixa?.fechar()
+      default: break
+      }
+      saida = pedidoDeBaixa?.resumo ?? "sem pedido"
+    case "baixas": saida = Baixas.unica.itens.map { "\($0.fase.rawValue) \(Int($0.parte * 100)) \($0.nomeDoFormato) \($0.titulo) \($0.arquivo ?? $0.motivo ?? "")" }.joined(separator: "\n") + "\nbotao=\(window?.toolbar?.items.contains { $0.itemIdentifier == .baixas } ?? false) lista=\(popoverBaixas != nil)"
+    case "baixacancelar": if let b = Baixas.unica.itens.first(where: { $0.fase == .baixando }) { Baixas.unica.tirar(b.chave) }
+    case "baixalimpar": Baixas.unica.limparProntas()
+    case "baixarepetir": if let b = Baixas.unica.itens.first(where: { $0.fase == .falhou }) { Baixas.unica.tentarDeNovo(b.chave) }
+    case "fotobaixa":   // draws the download window or the list off-screen
+      let q = [q[0]] + q[1].split(separator: " ").map(String.init)
+      let v: NSView? = q[1] == "janela" ? pedidoDeBaixa?.janela.contentView : popoverBaixas?.contentViewController?.view
+      if let v = v {
+        if v.window == nil { let j = NSPanel(contentRect: v.bounds, styleMask: [.borderless], backing: .buffered, defer: true); j.contentView = v; janelaLista = j }
+        v.window?.appearance = NSAppearance(named: q.count > 2 ? .aqua : .darkAqua); v.layoutSubtreeIfNeeded()
+        if let rep = v.bitmapImageRepForCachingDisplay(in: v.bounds) {
+          v.effectiveAppearance.performAsCurrentDrawingAppearance {
+            NSGraphicsContext.saveGraphicsState(); NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: rep); NSColor.windowBackgroundColor.setFill(); v.bounds.fill(); NSGraphicsContext.restoreGraphicsState()
+            v.cacheDisplay(in: v.bounds, to: rep)
+          }
+          try? rep.representation(using: .png, properties: [:])?.write(to: pasta.appendingPathComponent("baixa-\(q[1]).png"))
+        }
+      } else { saida = "sem vista" }
     case "bloqueio": mudarBloqueio(q[1] == "sim"); saida = String(Bloqueio.ligado)
     case "som":   // is the Mac sound cut on? (1 = yes) and does the app still hold the video?
       let g = NSSelectorFromString("_mediaMutedState")
