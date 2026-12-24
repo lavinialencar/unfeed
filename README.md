@@ -12,9 +12,9 @@ Unfeed opens YouTube in its own Mac window, **with an ad blocker built in**, and
 
 It is written in Swift and uses the web engine that already comes with macOS. The download is about 11 MB, and most of that is the ad blocker.
 
-[![Watch the demo, 95 seconds with sound. Same video, less YouTube: a crowded YouTube page beside the same video in Unfeed](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=5)
+[![Watch the demo, 95 seconds with sound. Same video, less YouTube: a crowded YouTube page beside the same video in Unfeed](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=6)
 
-[Watch the demo](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=5), 95 seconds. It starts on the YouTube home page and ends in Unfeed.
+[Watch the demo](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=6), 95 seconds. It starts on the YouTube home page and ends in Unfeed.
 
 ## Ad blocker built in
 
@@ -40,9 +40,9 @@ On any channel, on Subscriptions, Home or search, click the circle on a thumbnai
 
 ## Downloads
 
-![The download window with type, quality and folder](docs/download.png)
+![The download window with type, quality, format and folder](docs/download.png)
 
-Open the 3-dot menu of a video and pick **Download video**. Choose the quality or audio only, and the folder. A download list shows the progress and finds the file for you. The same menu saves the thumbnail.
+Open the 3-dot menu of a video, on its thumbnail or under the player, and pick **Download video**. Choose the quality, the file format (MP4, MOV, MKV or WebM) and the folder. For audio only, there is M4A, MP3, WAV and Opus. A download list shows the progress and finds the file for you. The same menu saves the thumbnail and the transcript, as plain text, text with times or SRT subtitles.
 
 Downloads use [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [ffmpeg](https://ffmpeg.org), two free programs that don't come with Unfeed. If they are missing, it offers to install them. [What you can download](#questions).
 
@@ -81,7 +81,7 @@ Music has its own tab, next to your subscriptions, so you don't need a second ap
 
 ![Kurzgesagt's channel in Unfeed, with a video still playing in the bottom corner](docs/miniplayer.png)
 
-Open another page and the video moves to the corner. Leave the app and it floats above your other windows.
+Open another page and the video moves to the corner. Cover the window with another app and it floats on top.
 
 ## And also
 
@@ -114,6 +114,8 @@ Download the zip from the [latest release](https://github.com/lavinialencar/unfe
 **The first time you open it**
 
 macOS will say it can't verify Unfeed, because the app doesn't have Apple's paid signature. Open System Settings, then Privacy & Security, and click **Open Anyway**. You only do this once.
+
+Then Unfeed asks what you want to see, and lets you sign in with Google or use it without an account.
 
 If you prefer, [build it from source](CONTRIBUTING.md#build-it) with one command.
 
@@ -185,7 +187,7 @@ Ads are blocked by [uBlock Origin Lite](https://github.com/uBlockOrigin/uBOL-hom
 
 The demo is narrated by a synthetic voice, [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M). The music is [Real Estate Construction Architecture](https://pixabay.com/music/corporate-real-estate-construction-architecture-432212/) by DELOSound, from Pixabay.
 
-The videos in the images and in the demo are by [Kurzgesagt, In a Nutshell](https://www.youtube.com/@kurzgesagt), who have no connection with this project. Videos, thumbnails, covers and channel pictures belong to their creators.
+The videos in the images and in the demo are by [Kurzgesagt, In a Nutshell](https://www.youtube.com/@kurzgesagt) and [NASA Goddard](https://www.youtube.com/@NASAGoddard), who have no connection with this project. Videos, thumbnails, covers and channel pictures belong to their creators.
 
 Unfeed is an unofficial app. It is not affiliated with, endorsed by or sponsored by YouTube or Google. YouTube is a trademark of Google LLC.
 

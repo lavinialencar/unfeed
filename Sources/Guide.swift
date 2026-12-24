@@ -25,7 +25,8 @@ final class Guia: NSWindowController {
       ("Fechar o app", "A fila fica guardada."),
     ]),
     ("Baixar", [
-      ("Num vídeo", "3 pontinhos ou botão direito: Baixar vídeo ou Baixar a capa."),
+      ("Num vídeo", "3 pontinhos ou botão direito: Baixar vídeo, a transcrição ou a capa."),
+      ("Transcrição", "Em texto, texto com o tempo ou legenda SRT, na língua que você escolher."),
       ("Só o som", "Na janela que abre, junto com a qualidade e a pasta."),
       ("Botão de baixar, no topo", "Aparece quando há downloads. Mostra o andamento e acha o arquivo no Finder."),
       ("O que precisa", "O yt-dlp e o ffmpeg, gratuitos. Se faltarem, o Unfeed oferece instalar."),
@@ -55,7 +56,7 @@ final class Guia: NSWindowController {
     ("O que o Unfeed faz sozinho", [
       ("Outra língua", "Põe a dublagem escolhida nos Ajustes. Sem dublagem, liga a legenda."),
       ("Qualidade", "A que você escolheu nos Ajustes."),
-      ("Sair do app", "O vídeo que estiver tocando vira flutuante. Dá pra desligar nos Ajustes."),
+      ("Cobrir a janela", "Quando outra janela cobre o Unfeed inteiro, o vídeo vira flutuante. Dá pra desligar nos Ajustes."),
       ("Links de outros apps", "Com a chave ligada nos Ajustes, link do YouTube clicado em outro app abre aqui."),
       ("Limpeza", "Sem Shorts, Joguinhos, postagens e Hype."),
     ]),

@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.5.0
+
+- Welcome screens on the first open: choose what you want to see, then sign in with Google or use it without an account. They are also in Settings
+- Choose the file format of a download: MP4, MOV, MKV or WebM for video, and M4A, MP3, WAV or Opus for audio
+- Download the transcript of a video as plain text, text with times or SRT subtitles, in the languages the video has
+- The download window has the same design as Settings
+- Download video, transcript and thumbnail are also in the 3 dots under the player
+- Picture in Picture only starts by itself when another window covers Unfeed completely, not every time you click on another app
+- The player is always in theater mode, so its button is gone
+- The Ask button is hidden, also when YouTube shows it as an icon
+- More room between the speed and the chapter buttons
+- Fixed: downloading a video again in another format could delete the first file
+
 ## 1.4.1
 
 - The cube in the app icon is larger

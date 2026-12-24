@@ -27,14 +27,28 @@ Passe o mouse numa capa e clique no círculo do canto, ou use o botão direito n
 
 ## Downloads
 
-Os 3 pontinhos e o botão direito de um vídeo têm **Baixar vídeo** e **Baixar a capa**.
+Os 3 pontinhos e o botão direito de um vídeo têm **Baixar vídeo**, **Baixar a transcrição** e **Baixar a capa**. Os 3 pontinhos embaixo do player também.
 
 | Na janela | O que faz |
 |---|---|
-| Tipo | Vídeo, ou só o som |
-| Qualidade | Com um vídeo só, aparecem as qualidades que ele tem e o tamanho de cada uma. Até 1080p o arquivo abre no QuickTime. Acima disso, use o IINA ou o VLC |
-| Som | M4A guarda o som original, MP3 abre em qualquer lugar |
+| Tipo | Vídeo, só o som ou a transcrição |
+| Qualidade | Com um vídeo só, aparecem as qualidades que ele tem e o tamanho de cada uma. |
+| Formato | MP4 pro vídeo e M4A pro som, até você escolher outro. O Unfeed lembra |
+| Língua | Na transcrição: a falada no vídeo, ou outra que ele tenha |
 | Pasta | A pasta Downloads, até você escolher outra. O Unfeed lembra, e as capas vão pra lá também |
+
+| Formato | Bom pra |
+|---|---|
+| MP4 | Qualquer aparelho, até 1080p. Acima disso, abra no IINA ou no VLC |
+| MOV | Editar no Final Cut e no iMovie. Vai até 1080p |
+| MKV | A melhor imagem que o YouTube tem. Abre no IINA e no VLC |
+| WebM | Costuma ser menor. Abre no navegador e no VLC |
+| M4A | O som como está no YouTube |
+| MP3 | Som que abre em qualquer lugar |
+| WAV | Editar o som. Ocupa bastante espaço |
+| Opus | Arquivo pequeno com som bom. Abre no IINA e no VLC |
+| TXT | Ler a transcrição, ou colar em outro lugar. Com ou sem o tempo |
+| SRT | Legenda pra um editor ou player de vídeo |
 
 O botão de baixar aparece no topo enquanto houver algo na lista. Nela dá pra cancelar, tentar de novo ou mostrar o arquivo no Finder. Baixa um vídeo por vez, e o que faltava quando você fechou o app continua na próxima.
 
@@ -65,7 +79,7 @@ O botão de baixar aparece no topo enquanto houver algo na lista. Nela dá pra c
 
 O menu do botão direito também repete o vídeo, copia a foto do momento ou copia o link daquele ponto.
 
-Trocar de app com um vídeo tocando liga o vídeo flutuante. Dá pra desligar nos Ajustes.
+Quando outra janela cobre o Unfeed por inteiro, ou você troca de mesa, o vídeo que está tocando vira flutuante. Uma janela pequena na frente, como a do Finder, não muda nada. Dá pra desligar nos Ajustes.
 
 ## Botão direito
 

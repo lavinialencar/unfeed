@@ -928,9 +928,46 @@ extension Janela {
     guard let p = player else { return }
     p.evaluateJavaScript("window.telaPiP ? window.telaPiP() : null")
   }
-  func entrarPiPSePrecisar() {
-    guard pipAoSair, let p = player, !emPiP else { return }
-    p.evaluateJavaScript("window.telaPiPSeTocando ? window.telaPiPSeTocando() : null")
+  // Leaving the app is not enough: with Finder or a chat in front, the video is still in sight.
+  // It floats when the window is gone from view: covered whole, minimized, hidden or in another Space.
+  func vigiarCobertura() {
+    vigiaCobertura?.invalidate(); vezesCoberta = 0
+    guard pipAoSair, player != nil else { return }
+    vigiaCobertura = Timer.scheduledTimer(withTimeInterval: 0.35, repeats: true) { [weak self] t in
+      guard let self = self, self.pipAoSair, self.player != nil else { t.invalidate(); return }
+      if self.emPiP { self.vezesCoberta = 0; return }
+      // two looks in a row: a window passing by in an animation does not count
+      self.vezesCoberta = self.todaCoberta() ? self.vezesCoberta + 1 : 0
+      if self.vezesCoberta == 2 { self.entrarPiP() }
+    }
+    vigiaCobertura?.tolerance = 0.1
+  }
+  func pararDeVigiar() { vigiaCobertura?.invalidate(); vigiaCobertura = nil; vezesCoberta = 0 }
+  func entrarPiP() {
+    player?.evaluateJavaScript("window.telaPiPSeTocando ? window.telaPiPSeTocando() : null")
+  }
+  func todaCoberta() -> Bool {
+    guard let w = window else { return false }
+    if w.isMiniaturized || !w.isVisible || NSApp.isHidden { return true }
+    // front to back, only what is in this Space; the bounds do not need any permission
+    guard let l = CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] else { return false }
+    let caixa = { (d: [String: Any]) -> CGRect? in (d[kCGWindowBounds as String] as? NSDictionary).flatMap { CGRect(dictionaryRepresentation: $0) } }
+    guard let i = l.firstIndex(where: { ($0[kCGWindowNumber as String] as? Int) == w.windowNumber }), let nossa = caixa(l[i]) else { return true }
+    let meu = Int(ProcessInfo.processInfo.processIdentifier)
+    let naFrente = l[..<i].filter {
+      ($0[kCGWindowLayer as String] as? Int) == 0 && ($0[kCGWindowAlpha as String] as? Double ?? 1) > 0.9 && ($0[kCGWindowOwnerPID as String] as? Int) != meu
+    }.compactMap(caixa)
+    return Janela.cobertura(nossa, naFrente) >= 0.97   // rounded corners and a sliver at the edge do not count
+  }
+  // how much of the window is under the others, all together, looking at a grid of points
+  static func cobertura(_ r: CGRect, _ outras: [CGRect]) -> Double {
+    let perto = outras.filter { $0.intersects(r) }; if perto.isEmpty { return 0 }
+    let n = 24; var dentro = 0
+    for x in 0..<n { for y in 0..<n {
+      let p = CGPoint(x: r.minX + r.width * (CGFloat(x) + 0.5) / CGFloat(n), y: r.minY + r.height * (CGFloat(y) + 0.5) / CGFloat(n))
+      if perto.contains(where: { $0.contains(p) }) { dentro += 1 }
+    } }
+    return Double(dentro) / Double(n * n)
   }
   func sairPiPAoVoltar() {
     guard emPiP, let p = player else { return }
@@ -959,7 +996,7 @@ extension Janela {
 
   //---------- new account menu settings ----------
   func itensLavs() -> [NSMenuItem] {
-    let pip = NSMenuItem(title: tr("Vídeo flutuante ao sair do app"), action: #selector(alternarPiPAoSair), keyEquivalent: "")
+    let pip = NSMenuItem(title: tr("Vídeo flutuante sozinho"), action: #selector(alternarPiPAoSair), keyEquivalent: "")
     pip.target = self; pip.state = pipAoSair ? .on : .off
     pip.image = NSImage(systemSymbolName: "pip", accessibilityDescription: nil)
     return [pip]
@@ -979,7 +1016,7 @@ extension Janela {
     case "visto": if origem === player, let id = d["id"] as? String { anotarVisto(id) }
     case "fila": adicionarNaFila(d, de: origem)
     case "variosnafila": porVariosNaFila(d["videos"] as? [[String: Any]] ?? [])
-    case "baixar": pedirBaixa(Janela.videosPedidos(d))
+    case "baixar": pedirBaixa(Janela.videosPedidos(d), texto: d["tipo"] as? String == "texto")
     case "baixarcapa": baixarCapas(Janela.videosPedidos(d))
     case "menu": pediuMenu(d, de: origem)
     case "salvargrupo": salvarGrupo(d)
@@ -1048,7 +1085,9 @@ final class Ajustes: NSWindowController {
     self.dono = dono
     montar()
   }
-  private func linha(_ nome: String, _ nota: String?, _ controle: NSView) -> NSView {
+  private func linha(_ nome: String, _ nota: String?, _ controle: NSView) -> NSView { Ajustes.linha(nome, nota, controle) }
+  // a row and a card: the download window uses the same ones, so both always look alike
+  static func linha(_ nome: String, _ nota: String?, _ controle: NSView) -> NSView {
     let l = NSTextField(labelWithString: tr(nome))
     l.font = .systemFont(ofSize: 13)
     let textos = NSStackView(views: [l])
@@ -1079,6 +1118,38 @@ final class Ajustes: NSWindowController {
       v.heightAnchor.constraint(greaterThanOrEqualToConstant: 42),
     ])
     return v
+  }
+  static func cartao(_ linhas: [NSView]) -> NSBox {
+    let dentro = largura - 2 * margem
+    let cartao = NSBox()
+    cartao.boxType = .custom
+    cartao.titlePosition = .noTitle
+    cartao.cornerRadius = 10
+    cartao.borderWidth = 0
+    cartao.contentViewMargins = .zero
+    cartao.fillColor = NSColor(name: nil) { $0.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? NSColor(white: 1, alpha: 0.06) : NSColor(white: 0, alpha: 0.045) }
+    let corpo = NSStackView()
+    corpo.orientation = .vertical
+    corpo.alignment = .leading
+    corpo.spacing = 0
+    for (i, l) in linhas.enumerated() {
+      if i > 0 {
+        let r = NSBox(); r.boxType = .separator
+        corpo.addArrangedSubview(r)
+        r.widthAnchor.constraint(equalToConstant: dentro - 2 * Ajustes.recuo).isActive = true
+        r.leadingAnchor.constraint(equalTo: corpo.leadingAnchor, constant: Ajustes.recuo).isActive = true
+      }
+      corpo.addArrangedSubview(l)
+      l.widthAnchor.constraint(equalToConstant: dentro).isActive = true
+    }
+    corpo.translatesAutoresizingMaskIntoConstraints = false
+    cartao.contentView?.addSubview(corpo)
+    if let c = cartao.contentView {
+      NSLayoutConstraint.activate([corpo.topAnchor.constraint(equalTo: c.topAnchor), corpo.bottomAnchor.constraint(equalTo: c.bottomAnchor),
+                                   corpo.leadingAnchor.constraint(equalTo: c.leadingAnchor), corpo.trailingAnchor.constraint(equalTo: c.trailingAnchor)])
+    }
+    cartao.widthAnchor.constraint(equalToConstant: dentro).isActive = true
+    return cartao
   }
   private func chave(_ ligado: Bool, _ acao: @escaping (Bool) -> Void) -> NSView {
     let b = ChaveComAcao()
@@ -1113,46 +1184,18 @@ final class Ajustes: NSWindowController {
     pilha.alignment = .leading
     pilha.spacing = 8
     pilha.edgeInsets = NSEdgeInsets(top: 20, left: Ajustes.margem, bottom: 24, right: Ajustes.margem)
-    let dentro = Ajustes.largura - 2 * Ajustes.margem
     func grupo(_ titulo: String, _ linhas: [NSView]) {
       if let ultimo = pilha.arrangedSubviews.last { pilha.setCustomSpacing(20, after: ultimo) }
       let t = NSTextField(labelWithString: tr(titulo))
       t.font = .systemFont(ofSize: 13, weight: .semibold)
       pilha.addArrangedSubview(t)
-      let cartao = NSBox()
-      cartao.boxType = .custom
-      cartao.titlePosition = .noTitle
-      cartao.cornerRadius = 10
-      cartao.borderWidth = 0
-      cartao.contentViewMargins = .zero
-      cartao.fillColor = NSColor(name: nil) { $0.bestMatch(from: [.aqua, .darkAqua]) == .darkAqua ? NSColor(white: 1, alpha: 0.06) : NSColor(white: 0, alpha: 0.045) }
-      let corpo = NSStackView()
-      corpo.orientation = .vertical
-      corpo.alignment = .leading
-      corpo.spacing = 0
-      for (i, l) in linhas.enumerated() {
-        if i > 0 {
-          let r = NSBox(); r.boxType = .separator
-          corpo.addArrangedSubview(r)
-          r.widthAnchor.constraint(equalToConstant: dentro - 2 * Ajustes.recuo).isActive = true
-          r.leadingAnchor.constraint(equalTo: corpo.leadingAnchor, constant: Ajustes.recuo).isActive = true
-        }
-        corpo.addArrangedSubview(l)
-        l.widthAnchor.constraint(equalToConstant: dentro).isActive = true
-      }
-      corpo.translatesAutoresizingMaskIntoConstraints = false
-      cartao.contentView?.addSubview(corpo)
-      if let c = cartao.contentView {
-        NSLayoutConstraint.activate([corpo.topAnchor.constraint(equalTo: c.topAnchor), corpo.bottomAnchor.constraint(equalTo: c.bottomAnchor),
-                                     corpo.leadingAnchor.constraint(equalTo: c.leadingAnchor), corpo.trailingAnchor.constraint(equalTo: c.trailingAnchor)])
-      }
-      pilha.addArrangedSubview(cartao)
-      cartao.widthAnchor.constraint(equalToConstant: dentro).isActive = true
+      pilha.addArrangedSubview(Ajustes.cartao(linhas))
     }
     let guardado = UserDefaults.standard
     grupo("Ajuda", [
       linha("Guia do Unfeed", "Cliques, atalhos e o que o app faz sozinho.", botao("Abrir guia") { d.abrirGuia() }),
       linha("Atalhos de teclado", "Troque a tecla de cada ação.", botao("Mudar") { d.abrirAtalhos() }),
+      linha("Boas-vindas", "As telas da primeira vez, com o login.", botao("Ver") { d.ajustesJanela?.window?.close(); d.window?.makeKeyAndOrderFront(nil); d.abrirBoasVindas() }),
     ])
     grupo("Links", [
       linha("Links do YouTube abrem aqui", "Os clicados em outros apps. O Mac pede pra confirmar, e os outros links seguem pro seu navegador.", chave(Links.ligado) { quer in
@@ -1178,7 +1221,7 @@ final class Ajustes: NSWindowController {
       linha("Dublagem", "Entra sozinha em vídeo de outra língua.", lista([("nao", "Áudio original")] + Janela.linguas, Janela.pref("dublagem").isEmpty ? "nao" : Janela.pref("dublagem")) { d.mudarPref("dublagem", $0) }),
       linha("Legenda", "Entra quando não existe a dublagem.", lista([("nao", "Sem legenda")] + Janela.linguas, Janela.pref("legenda").isEmpty ? "nao" : Janela.pref("legenda")) { d.mudarPref("legenda", $0) }),
       linha("Pular patrocínio", "Trechos marcados pela comunidade do SponsorBlock.", chave(Janela.pulaPatrocinio) { d.mudarPatrocinio($0) }),
-      linha("Vídeo flutuante ao sair do app", nil, chave(d.pipAoSair) { _ in d.alternarPiPAoSair() }),
+      linha("Vídeo flutuante sozinho", "Quando outra janela cobre o Unfeed por inteiro.", chave(d.pipAoSair) { _ in d.alternarPiPAoSair() }),
     ])
     let zoom = Int((d.web.pageZoom * 100).rounded())
     let tamanhos = Set([80, 90, 100, 110, 120, 130, 150, zoom]).sorted().map { (String($0), "\($0)%") }

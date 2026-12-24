@@ -27,14 +27,28 @@ Hover over a thumbnail and click the circle in its corner, or right-click a vide
 
 ## Downloads
 
-The 3-dot menu and the right-click menu of a video have **Download video** and **Download thumbnail**.
+The 3-dot menu and the right-click menu of a video have **Download video**, **Download transcript** and **Download thumbnail**. The 3 dots under the player have them too.
 
 | In the window | What it does |
 |---|---|
-| Type | Video, or audio only |
-| Quality | For one video, only the qualities it has, with the size of each. Up to 1080p the file opens in QuickTime. Above that, use IINA or VLC |
-| Audio | M4A keeps the original audio, MP3 opens anywhere |
+| Type | Video, audio only, or the transcript |
+| Quality | For one video, only the qualities it has, with the size of each. |
+| Format | MP4 for video and M4A for audio, unless you pick another. Unfeed remembers it |
+| Language | For a transcript: the one spoken in the video, or another one it has |
 | Folder | Your Downloads folder until you choose another. Unfeed remembers it, and thumbnails go there too |
+
+| Format | Good for |
+|---|---|
+| MP4 | Any device, up to 1080p. Above that, open it in IINA or VLC |
+| MOV | Editing in Final Cut and iMovie. Up to 1080p |
+| MKV | The best picture YouTube has. Opens in IINA and VLC |
+| WebM | Usually a smaller file. Opens in browsers and VLC |
+| M4A | The audio as YouTube has it |
+| MP3 | Audio that opens anywhere |
+| WAV | Editing audio. Takes a lot of space |
+| Opus | A small file with good sound. Opens in IINA and VLC |
+| TXT | Reading the transcript, or pasting it somewhere. With or without times |
+| SRT | Subtitles for a video editor or player |
 
 The download button appears in the toolbar while there is something in the list. From the list you can cancel, try again or show the file in Finder. One video downloads at a time, and what was left when you quit continues next time.
 
@@ -65,7 +79,7 @@ The download button appears in the toolbar while there is something in the list.
 
 The right-click menu can also loop the video, copy the current frame, or copy a link to that moment.
 
-Switching apps while a video plays turns on Picture in Picture. You can turn this off in Settings.
+When another window covers Unfeed completely, or you switch to another Space, the playing video goes into Picture in Picture. A small window in front, like Finder, changes nothing. You can turn this off in Settings.
 
 ## Right-click
 

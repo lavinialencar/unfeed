@@ -12,9 +12,9 @@ O Unfeed abre o YouTube numa janela própria do Mac, **com bloqueador de anúnci
 
 Ele é escrito em Swift e usa o motor de páginas que já vem no macOS. O download tem uns 11 MB, e quase tudo isso é o bloqueador de anúncios.
 
-[![Assista à demonstração, 95 segundos com som. A página cheia do YouTube ao lado do mesmo vídeo no Unfeed](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=5)
+[![Assista à demonstração, 95 segundos com som. A página cheia do YouTube ao lado do mesmo vídeo no Unfeed](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=6)
 
-[Assista à demonstração](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=5), 95 segundos, em inglês. Ela começa no Início do YouTube e termina no Unfeed.
+[Assista à demonstração](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=6), 95 segundos, em inglês. Ela começa no Início do YouTube e termina no Unfeed.
 
 ## Bloqueador de anúncios embutido
 
@@ -40,9 +40,9 @@ Num canal, nas Inscrições, no Início ou na busca, clique no círculo da capa 
 
 ## Downloads
 
-![A janela de baixar, com tipo, qualidade e pasta](docs/download.png)
+![A janela de baixar, com tipo, qualidade, formato e pasta](docs/download.png)
 
-Abra os 3 pontinhos de um vídeo e escolha **Baixar vídeo**. Você decide a qualidade, ou só o som, e a pasta. Uma lista mostra o andamento e acha o arquivo. O mesmo menu salva a capa.
+Abra os 3 pontinhos de um vídeo, na capa ou embaixo do player, e escolha **Baixar vídeo**. Você decide a qualidade, o formato do arquivo (MP4, MOV, MKV ou WebM) e a pasta. Pra levar só o som, tem M4A, MP3, WAV e Opus. Uma lista mostra o andamento e acha o arquivo. O mesmo menu salva a capa e a transcrição, em texto corrido, texto com o tempo ou legenda SRT.
 
 Os downloads usam o [yt-dlp](https://github.com/yt-dlp/yt-dlp) e o [ffmpeg](https://ffmpeg.org), dois programas gratuitos que não vêm com o Unfeed. Se faltarem, ele oferece instalar. [O que dá pra baixar](#perguntas).
 
@@ -81,7 +81,7 @@ A música tem aba própria, do lado das suas inscrições, e você não precisa 
 
 ![Canal do Kurzgesagt no Unfeed, com um vídeo tocando no canto de baixo](docs/miniplayer.png)
 
-Abra outra página e o vídeo vai pro canto. Saia do app e ele flutua por cima das outras janelas.
+Abra outra página e o vídeo vai pro canto. Cubra a janela com outro app e ele flutua por cima.
 
 ## E mais
 
@@ -114,6 +114,8 @@ Baixe o zip da [última versão](https://github.com/lavinialencar/unfeed/release
 **Na primeira vez que abrir**
 
 O macOS vai dizer que não consegue verificar o Unfeed, porque ele não tem a assinatura paga da Apple. Abra os Ajustes do Sistema, depois Privacidade e Segurança, e clique em **Abrir Mesmo Assim**. É uma vez só.
+
+Depois o Unfeed pergunta o que você quer ver, e você entra com o Google ou usa sem conta.
 
 Se preferir, [monte pelo código](CONTRIBUTING.md#build-it) com um comando.
 
@@ -185,7 +187,7 @@ Quem bloqueia os anúncios é o [uBlock Origin Lite](https://github.com/uBlockOr
 
 A narração da demonstração é de uma voz sintética, a [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M). A música é [Real Estate Construction Architecture](https://pixabay.com/music/corporate-real-estate-construction-architecture-432212/), do DELOSound, no Pixabay.
 
-Os vídeos das imagens e da demonstração são do [Kurzgesagt, In a Nutshell](https://www.youtube.com/@kurzgesagt), que não tem ligação com este projeto. Vídeos, capas e fotos de canal são dos seus criadores.
+Os vídeos das imagens e da demonstração são do [Kurzgesagt, In a Nutshell](https://www.youtube.com/@kurzgesagt) e da [NASA Goddard](https://www.youtube.com/@NASAGoddard), que não têm ligação com este projeto. Vídeos, capas e fotos de canal são dos seus criadores.
 
 O Unfeed é um app não oficial. Não é afiliado, apoiado nem patrocinado pelo YouTube ou pelo Google. YouTube é marca do Google LLC.
 

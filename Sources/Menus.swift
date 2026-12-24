@@ -199,6 +199,7 @@ extension Janela {
 
   func itensDeBaixar(_ id: String, _ nome: String, _ canal: String) -> [NSMenuItem] {
     [ItemAcao(tr("Baixar vídeo…"), "baixar") { [weak self] in self?.pedirBaixa([(id, nome, canal)]) },
+     ItemAcao(tr("Baixar a transcrição…"), "transcricao") { [weak self] in self?.pedirBaixa([(id, nome, canal)], texto: true) },
      ItemAcao(tr("Baixar a capa"), "capa") { [weak self] in self?.baixarCapas([(id, nome, canal)]) }]
   }
 
@@ -541,6 +542,7 @@ extension Janela {
       switch p.first {
       case "som": pedidoDeBaixa?.escolher(true, p[1])
       case "video": pedidoDeBaixa?.escolher(false, p[1])
+      case "texto": pedidoDeBaixa?.escolherTexto(p[1])
       case "pasta": pedidoDeBaixa?.mudarPasta(p[1])
       case "ok": pedidoDeBaixa?.confirmar()
       case "falta": Ferramenta.falsa = p[1] == "sim"
@@ -550,6 +552,7 @@ extension Janela {
       saida = pedidoDeBaixa?.resumo ?? "sem pedido"
     case "baixas": saida = Baixas.unica.itens.map { "\($0.fase.rawValue) \(Int($0.parte * 100)) \($0.nomeDoFormato) \($0.titulo) \($0.arquivo ?? $0.motivo ?? "")" }.joined(separator: "\n") + "\nbotao=\(window?.toolbar?.items.contains { $0.itemIdentifier == .baixas } ?? false) lista=\(popoverBaixas != nil)"
     case "baixacancelar": if let b = Baixas.unica.itens.first(where: { $0.fase == .baixando }) { Baixas.unica.tirar(b.chave) }
+    case "coberta": saida = todaCoberta() ? "coberta" : "a vista"
     case "baixalimpar": Baixas.unica.limparProntas()
     case "baixarepetir": if let b = Baixas.unica.itens.first(where: { $0.fase == .falhou }) { Baixas.unica.tentarDeNovo(b.chave) }
     case "fotobaixa":   // draws the download window or the list off-screen
@@ -589,6 +592,12 @@ extension Janela {
         let t = Tecla(e), i = (NSApp.mainMenu?.items ?? []).flatMap { $0.submenu?.items ?? [] }.first { !$0.keyEquivalent.isEmpty && $0.keyEquivalent == t?.paraMenu && $0.keyEquivalentModifierMask == t?.mods }
         saida = "\(i.flatMap { $0.action.map { a in NSApp.sendAction(a, to: self, from: i) } } ?? false)"
       }
+    case "boasvindas":   // abrir, ver (step and texts), clicar <button text>
+      func todas(_ v: NSView) -> [NSView] { [v] + v.subviews.flatMap(todas) }
+      if q[1] == "abrir" { abrirBoasVindas() } else if q[1].hasPrefix("clicar ") {
+        if let b = boasVindas.flatMap({ todas($0).compactMap { $0 as? NSButton }.last { $0.title == String(q[1].dropFirst(7)) } }) { b.performClick(nil) } else { saida = "sem botao"; break }
+      }
+      saida = boasVindas.map { v in "passo \(v.passo) barra=\(window?.toolbar?.isVisible ?? false) " + todas(v).compactMap { ($0 as? NSButton)?.title ?? ($0 as? NSTextField)?.stringValue }.filter { !$0.isEmpty }.joined(separator: " | ") } ?? "fechada barra=\(window?.toolbar?.isVisible ?? false) \(web.url?.host ?? "")"
     case "fotojanela":   // draws Settings, Shortcuts or Guide off-screen
       if q[1] == "atalhos" { abrirAtalhos() } else if q[1] == "guia" { abrirGuia() } else { ajustesJanela = ajustesJanela ?? Ajustes(dono: self); ajustesJanela?.montar() }
       let j = q[1] == "atalhos" ? atalhosJanela?.window : q[1] == "guia" ? guiaJanela?.window : ajustesJanela?.window

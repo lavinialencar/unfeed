@@ -220,6 +220,12 @@
     return false;
   }
 
+  window.telaTeatro = teatro;
+  // YouTube's T key leaves theater mode: here there is only theater
+  window.addEventListener('keydown', (e) => {
+    if ((e.key === 't' || e.key === 'T') && !e.metaKey && !e.ctrlKey && !e.altKey && location.pathname === '/watch' && !(e.target.closest && e.target.closest('input, textarea, [contenteditable]'))) e.stopImmediatePropagation();
+  }, true);
+
   // high-res thumbnails: in Watch Later, YouTube sends the small thumbnail (built for a narrow list)
   function capaBoa(img) {
     const m = (img.getAttribute('src') || '').match(/^https:\/\/i\.ytimg\.com\/vi(?:_webp)?\/([\w-]{11})\/(?!hq720)/);
@@ -756,36 +762,42 @@
       if (caixa && caixa.close) caixa.close();
       return;
     }
-    if (tipo === 'click') { const b = t.closest('button, yt-icon-button'), c = b && b.closest(CARTOES); if (c) { cartaoDoMenu = c; completarMenu(); } }
+    if (tipo === 'click') { const b = t.closest('button, yt-icon-button'), c = b && b.closest(CARTOES); if (c) { cartaoDoMenu = c; completarMenu(); } else if (b && b.closest('ytd-watch-metadata #actions ytd-menu-renderer') && !b.closest('#top-level-buttons-computed, #flexible-item-buttons')) completarMenu(true); }
   }, true));
   // Two more items in the same 3-dot menu: download the video and download its cover.
   // YouTube's own Download only works with Premium, so it leaves the menu.
   const P_BAIXAR = 'M12 2a1 1 0 0 0-1 1v11.586l-4.293-4.293a1 1 0 1 0-1.414 1.414L12 18.414l6.707-6.707a1 1 0 1 0-1.414-1.414L13 14.586V3a1 1 0 0 0-1-1Zm7 18H5a1 1 0 1 0 0 2h14a1 1 0 1 0 0-2Z';
+  const P_TEXTO = 'M14 2 H6 a2 2 0 0 0 -2 2 v16 a2 2 0 0 0 2 2 h12 a2 2 0 0 0 2 -2 V8 Z M18 20 H6 V4 h7 v5 h5 v11 Z M8 12 h8 v2 H8 Z M8 16 h6 v2 H8 Z';
   const P_CAPA = 'M20 3H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2ZM4 5h16v9.586l-3.293-3.293a1 1 0 0 0-1.414 0L11 15.586l-2.293-2.293a1 1 0 0 0-1.414 0L4 16.586V5Zm0 14v-.586l4-4L12.586 19H4Zm11.414 0-3-3L16 12.414l4 4V19h-4.586ZM8 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z';
   const P_SELECIONAR = 'M12 1a11 11 0 1 0 0 22 11 11 0 0 0 0-22Zm0 2a9 9 0 1 1 0 18 9 9 0 0 1 0-18Zm4.293 5.293L10.5 14.086l-2.793-2.793a1 1 0 1 0-1.414 1.414l4.207 4.207 7.207-7.207a1 1 0 1 0-1.414-1.414Z';
   const RE_BAIXAR = /^\s*(fazer download|baixar|download|descargar)\s*$/i;
   const semVideos = () => location.pathname === '/watch';   // selecting is for pages with a list, not for the player
   let vigiaMenu = 0;
-  function completarMenu() {
+  // the video that is open, for the 3 dots next to Like and Share
+  const videoAberto = () => {
+    const id = new URLSearchParams(location.search).get('v'), txt = (s) => { const e = document.querySelector(s); return e ? e.textContent.trim() : ''; };
+    return id && { id, titulo: txt('ytd-watch-metadata h1') || document.title.replace(/ - YouTube$/, ''), canal: txt('ytd-watch-metadata ytd-channel-name a') };
+  };
+  function completarMenu(doAberto = false) {
     clearInterval(vigiaMenu); let n = 0;
     vigiaMenu = setInterval(() => {
       if (++n > 40) return clearInterval(vigiaMenu);
       const caixa = [...document.querySelectorAll('ytd-popup-container tp-yt-iron-dropdown')].find((c) => c.getClientRects().length && getComputedStyle(c).display !== 'none');
       if (!caixa) return;
       const itens = [...caixa.querySelectorAll(ITENS_MENU)].filter((i) => !i.classList.contains('tela-menu-item'));
-      const daFila = itens.find(itemDeFila); if (!daFila) return;
+      const daFila = itens.find(itemDeFila); if (doAberto ? !itens.length : !daFila) return;
       itens.forEach((i) => { if (RE_BAIXAR.test(i.textContent || '')) i.style.display = 'none'; });
       if (caixa.querySelector('.tela-menu-item')) return;
       const card = cartaoDoMenu, novo = (rotulo, icone, f) => {
         const i = el('button', 'tela-menu-item', [el('span', 'tela-menu-icone'), el('span', '', [rotulo])]); i.type = 'button'; desenho(i.firstChild, icone);
-        i.addEventListener('click', () => { if (caixa.close) caixa.close(); f(linkDoCartao(card)); });
+        i.addEventListener('click', () => { if (caixa.close) caixa.close(); f(doAberto ? videoAberto() : linkDoCartao(card)); });
         return i;
       };
-      const meus = [novo(T('Baixar vídeo…'), P_BAIXAR, (a) => a && avisar({ acao: 'baixar', videos: [dadosDaCapa(a)] })), novo(T('Baixar a capa'), P_CAPA, (a) => a && avisar({ acao: 'baixarcapa', videos: [dadosDaCapa(a)] }))];
+      const meus = [novo(T('Baixar vídeo…'), P_BAIXAR, (a) => a && avisar({ acao: 'baixar', videos: [doAberto ? a : dadosDaCapa(a)] })), novo(T('Baixar a transcrição…'), P_TEXTO, (a) => a && avisar({ acao: 'baixar', tipo: 'texto', videos: [doAberto ? a : dadosDaCapa(a)] })), novo(T('Baixar a capa'), P_CAPA, (a) => a && avisar({ acao: 'baixarcapa', videos: [doAberto ? a : dadosDaCapa(a)] }))];
       if (!semVideos()) meus.push(novo(T('Selecionar vídeos'), P_SELECIONAR, (a) => window.telaSelecionar(idDaCapa(a))));
-      daFila.after(...meus);
+      if (doAberto) itens[0].before(...meus); else daFila.after(...meus);
       // YouTube measured the menu before these arrived: measures again so nothing falls off the window
-      if (caixa.refit) caixa.refit();
+      if (caixa.refit) { caixa.refit(); if (doAberto) requestAnimationFrame(() => caixa.refit()); }
     }, 50);
   }
   // the menu is reused for other things (comments, channel): ours leave when it closes
@@ -1749,13 +1761,29 @@
   // ---------- cleaner video page ----------
   // removes Hype, hype points and "Thanks" from the three-dot menu ("Join" is removed via style)
   const somePorTexto = (sel, re) => document.querySelectorAll(sel).forEach((e) => {
-    const t = ((e.getAttribute('aria-label') || '') + ' ' + (e.textContent || '')).trim();
+    const b = e.querySelector('button[aria-label]'), t = ((e.getAttribute('aria-label') || (b && b.getAttribute('aria-label')) || '') + ' ' + (e.textContent || '')).trim();
     // YouTube reuses menu items for other options: removes the flag when the text changes
     e.classList.toggle('tela-some', re.test(t));
   });
+  // the Ask button (AI chat) by what it opens, so it goes away in any language, even as an icon without text
+  function rotulosDoPerguntar() {
+    const m = document.querySelector('ytd-watch-metadata #actions ytd-menu-renderer'), d = m && (m.data || (m.__data && m.__data.data)), l = [];
+    if (!d) return l;
+    if (m.__telaDados === d) return m.__telaRotulos;
+    const ver = (o) => {
+      if (!o || typeof o !== 'object') return;
+      const b = o.buttonViewModel || o.buttonRenderer;
+      if (b && /youchat|you_chat|"[A-Z_]*SPARK[A-Z_]*"/i.test(JSON.stringify(b))) l.push(b.accessibilityText || (b.accessibility && b.accessibility.label) || b.title);
+      Object.values(o).forEach(ver);
+    };
+    try { ver([d.topLevelButtons, d.flexibleItems]); } catch (e) { /* YouTube changed the data: the names below still work */ }
+    m.__telaDados = d; m.__telaRotulos = l.filter((x) => typeof x === 'string' && x);
+    return m.__telaRotulos;
+  }
   function limpar() {
     if (document.hidden || location.pathname !== '/watch') return;
-    somePorTexto('ytd-watch-metadata #actions button-view-model, ytd-watch-metadata #actions ytd-button-renderer, ytd-watch-metadata #actions yt-button-view-model', /^\s*(hype|perguntar|ask|preguntar)\b/i);
+    const daIA = rotulosDoPerguntar().map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
+    somePorTexto('ytd-watch-metadata #actions button-view-model, ytd-watch-metadata #actions ytd-button-renderer, ytd-watch-metadata #actions yt-button-view-model', new RegExp('^\\s*(?:(?:hype|pergunt\\w*|fa[çc]a (?:uma )?pergunta\\w*|ask|pregunt\\w*|gemini)\\b' + (daIA ? '|(?:' + daIA + ')' : '') + ')', 'i'));
     somePorTexto('ytd-watch-metadata #info span, ytd-watch-metadata #info-container span, ytd-watch-metadata #info a', /pontos de hype|hype points|puntos de hype/i);
     somePorTexto('ytd-menu-service-item-renderer, tp-yt-paper-item, yt-list-item-view-model', /^\s*(valeu|super thanks|thanks|gracias)\b/i);
     inscricaoSimples();
@@ -1881,6 +1909,7 @@
   };
   function montarControles() {
     if (document.hidden || location.pathname !== '/watch') return;
+    if (window.telaTeatro) window.telaTeatro();
     const p = player();
     if (!p) return;
     const esquerda = p.querySelector('.ytp-left-controls');

@@ -141,6 +141,7 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
   var relogioTocando: Timer?
   var retomarPausado = false
   var emPiP = false
+  var vigiaCobertura: Timer?, vezesCoberta = 0
   var olhoDireito: Any?
   var janelaLista: NSPanel?   // these three, only in test mode
   var menuDeTeste: NSMenu?
@@ -152,6 +153,7 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
   var insistencias = 0
   var videoPedido: URL?
   var saindoPiPPorNos = false
+  var boasVindas: BoasVindas?, primeiraVez = false
 
   static func porScript(_ uc: WKUserContentController, claro: Bool, player: Bool = false, parado: Bool = false) {
     uc.removeAllUserScripts()
@@ -253,7 +255,9 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
     fundo.addSubview(alca)
     w.contentView = fundo
     w.delegate = self
-    if !w.setFrameUsingName("JanelaBrisa") { w.center() }
+    let janelaNova = !w.setFrameUsingName("JanelaBrisa")
+    if janelaNova { w.center() }
+    primeiraVez = Janela.devemAparecer(janelaNova: janelaNova)
     w.setFrameAutosaveName("JanelaBrisa")
 
     let barra = NSToolbar(identifier: "barra")
@@ -677,6 +681,7 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
         guard let d = d, (resp as? HTTPURLResponse)?.statusCode == 200, let img = NSImage(data: d) else { return }
         DispatchQueue.main.async {
           guard let self = self else { return }
+          if UserDefaults.standard.data(forKey: "fotoConta") == nil { self.recarregarAbasSemConta() }
           self.fotoContaURL = url
           self.botaoConta?.image = Janela.redonda(img)
           UserDefaults.standard.set(d, forKey: "fotoConta")
@@ -898,6 +903,10 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
     b.beginSearchInteraction()
   }
   @objc func entrar() { abrir("https://accounts.google.com/ServiceLogin?service=youtube&continue=" + "https://www.youtube.com/signin?action_handle_signin=true&next=%2Ffeed%2Fsubscriptions".addingPercentEncoding(withAllowedCharacters: .alphanumerics)!) }
+  // just signed in: the tabs loaded without the account load again, one after the other
+  func recarregarAbasSemConta() {
+    for (i, v) in paginas.values.filter({ $0 !== web }).enumerated() { DispatchQueue.main.asyncAfter(deadline: .now() + Double(i) * 1.5) { [weak v] in v?.reload() } }
+  }
   @objc func trocarConta() { abrir(SITE + "/channel_switcher") }
   //for the large video, the panel opens on its page, which is the one in view
   @objc func notificacoes() {
@@ -1056,7 +1065,7 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
         case "fechar": self.fecharPlayer()
         case "pip": self.alternarPiP()
         case "travar": self.abrirVideo("/watch?v=dQw4w9WgXcQ"); self.player?.stopLoading()   //mimics the video page that fails to load
-        case "sairapp": self.entrarPiPSePrecisar()
+        case "sairapp": self.entrarPiP()
         case "miniarrastar":   //presses, moves 90 points left and up, releases
           guard let w = self.window, self.moldura.superview != nil else { break }
           let f = self.moldura.frame, p0 = self.fundo.convert(NSPoint(x: f.minX + 60, y: f.minY + 60), to: nil)
@@ -1295,15 +1304,17 @@ final class Delegado: NSObject, NSApplicationDelegate {
       janela.window?.alphaValue = 0.02
       janela.window?.ignoresMouseEvents = true
       janela.window?.orderBack(nil)
+      if chaveDeTeste("YT_PRIMEIRA") != nil, janela.primeiraVez { janela.abrirBoasVindas() }
       return
     }
+    if janela.primeiraVez, !Janela.semRetomar { janela.abrirBoasVindas() }
     NSApp.activate(ignoringOtherApps: true)
   }
   func applicationWillTerminate(_ n: Notification) { Baixas.unica.parar() }
   func applicationShouldTerminateAfterLastWindowClosed(_ s: NSApplication) -> Bool { false }
-  // left the app with video playing: it floats over other apps; returned: it goes back to its place
-  func applicationDidResignActive(_ n: Notification) { janela?.entrarPiPSePrecisar() }
-  func applicationDidBecomeActive(_ n: Notification) { janela?.sairPiPAoVoltar() }
+  // out of the app with video playing: it floats once the window is all covered; returned: it goes back to its place
+  func applicationDidResignActive(_ n: Notification) { janela?.vigiarCobertura() }
+  func applicationDidBecomeActive(_ n: Notification) { janela?.pararDeVigiar(); janela?.sairPiPAoVoltar() }
   func applicationShouldHandleReopen(_ s: NSApplication, hasVisibleWindows: Bool) -> Bool {
     guard janela != nil else { return true }
     if !hasVisibleWindows { janela.showWindow(nil) }
