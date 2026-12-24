@@ -12,9 +12,9 @@ O Unfeed abre o YouTube numa janela própria do Mac, **com bloqueador de anúnci
 
 Ele é escrito em Swift e usa o motor de páginas que já vem no macOS. O download tem uns 11 MB, e quase tudo isso é o bloqueador de anúncios.
 
-[![Assista à demonstração, 95 segundos com som. A página cheia do YouTube ao lado do mesmo vídeo no Unfeed](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=6)
+[![Assista à demonstração, 95 segundos com som. A página cheia do YouTube ao lado do mesmo vídeo no Unfeed](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)
 
-[Assista à demonstração](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=6), 95 segundos, em inglês. Ela começa no Início do YouTube e termina no Unfeed.
+[Assista à demonstração](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7), 95 segundos, em inglês. Ela começa no Início do YouTube e termina no Unfeed.
 
 ## Bloqueador de anúncios embutido
 
