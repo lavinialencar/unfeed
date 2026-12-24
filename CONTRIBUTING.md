@@ -48,9 +48,9 @@ What helps a pull request get merged:
 - One change per pull request.
 - Anything that hides or changes what people see gets a switch in Settings.
 - New text goes in `Sources/Strings.swift`, in English, Portuguese and Spanish.
-- No analytics, and no new server without a switch and a line in the Privacy section of the README.
+- No analytics, and no new server without a switch and a line in the README, under "What leaves my Mac?".
 
-Out of scope: downloading videos and blocking ads.
+Out of scope: downloading videos and blocking video ads.
 
 ## A note on the code
 

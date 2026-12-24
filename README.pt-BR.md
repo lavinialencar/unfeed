@@ -81,21 +81,18 @@ Se preferir, [monte pelo código](CONTRIBUTING.md#build-it) com um comando.
 
 <details>
 <summary><b>Ele bloqueia anúncio?</b></summary>
-<br>
 
-Não. O Unfeed não mexe nos anúncios do YouTube. Pular patrocínio é outra coisa: pula o trecho pago que o criador gravou dentro do vídeo.
+Não, os anúncios dentro dos vídeos tocam normalmente. O Unfeed só esconde o banner grande do topo do Início e as chamadas do próprio YouTube pro Premium e pra lojinha. Pular patrocínio é outra coisa: pula o trecho pago que o criador gravou dentro do vídeo.
 </details>
 
 <details>
 <summary><b>É seguro entrar com a minha conta do Google?</b></summary>
-<br>
 
 O login é feito na página do próprio Google, e a sessão fica guardada no seu Mac pelo macOS. O Unfeed não tem servidor pra onde mandar. Também dá pra usar sem entrar na conta. O código está todo aqui, se quiser conferir.
 </details>
 
 <details>
 <summary><b>O que sai do meu Mac?</b></summary>
-<br>
 
 O Unfeed não tem servidor nem contagem de uso. Grupos, fila, canais escondidos e a lista de vídeos vistos ficam no seu Mac. Fora o YouTube e o Google, o app fala com um serviço só:
 
@@ -109,14 +106,12 @@ O título original é pedido ao YouTube, sem sua conta nem cookies. Os três tê
 
 <details>
 <summary><b>Dá pra baixar vídeo?</b></summary>
-<br>
 
 Não, e não está nos planos.
 </details>
 
 <details>
 <summary><b>Algo parece quebrado. E agora?</b></summary>
-<br>
 
 O YouTube muda o site de tempos em tempos, e algumas contas recebem a mudança antes. [Abra um aviso](https://github.com/lavinialencar/unfeed/issues/new/choose) com uma foto da tela e a versão do seu macOS. Pode ser em português.
 </details>

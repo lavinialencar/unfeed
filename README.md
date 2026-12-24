@@ -81,21 +81,18 @@ If you prefer, [build it from source](CONTRIBUTING.md#build-it) with one command
 
 <details>
 <summary><b>Does it block ads?</b></summary>
-<br>
 
-No. Unfeed leaves YouTube's ads alone. Sponsor skipping is a different thing: it jumps over the paid segments that creators record inside their videos.
+No, ads inside videos play as usual. Unfeed only hides the large banner at the top of Home and YouTube's own Premium and merch promos. Sponsor skipping is a different thing: it jumps over the paid segments that creators record inside their videos.
 </details>
 
 <details>
 <summary><b>Is it safe to sign in to my Google account?</b></summary>
-<br>
 
 You sign in on Google's own page, and the session is stored on your Mac by macOS. Unfeed has no server to send it to. You can also use the app signed out. The code is all here if you want to check.
 </details>
 
 <details>
 <summary><b>What leaves my Mac?</b></summary>
-<br>
 
 Unfeed has no server and no analytics. Your groups, queue, hidden channels and watched list stay on your Mac. Besides YouTube and Google, the app talks to one service:
 
@@ -109,14 +106,12 @@ Original titles come from YouTube, asked without your account or cookies. Each o
 
 <details>
 <summary><b>Can I download videos with it?</b></summary>
-<br>
 
 No, and it is not planned.
 </details>
 
 <details>
 <summary><b>Something looks broken. What now?</b></summary>
-<br>
 
 YouTube changes its site from time to time, and some accounts get the change first. [Open an issue](https://github.com/lavinialencar/unfeed/issues/new/choose) with a screenshot and your macOS version.
 </details>
