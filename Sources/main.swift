@@ -155,7 +155,7 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
 
   static func porScript(_ uc: WKUserContentController, claro: Bool, player: Bool = false, parado: Bool = false) {
     uc.removeAllUserScripts()
-    if ProcessInfo.processInfo.environment["YT_PURO"] != nil { return }   // speed test: plain YouTube, nothing of ours
+    if chaveDeTeste("YT_PURO") != nil { return }   // speed test: plain YouTube, nothing of ours
     let semRec = UserDefaults.standard.bool(forKey: "semRecomendacoes")
     let semComent = UserDefaults.standard.bool(forKey: "semComentarios")
     let comShorts = UserDefaults.standard.bool(forKey: "comShorts")
@@ -184,7 +184,7 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
       """
     uc.addUserScript(WKUserScript(source: musica, injectionTime: .atDocumentStart, forMainFrameOnly: true))
     // test copy (YT_DEPURAR): all sound is muted, always, so it does not bother the user on Mac
-    if ProcessInfo.processInfo.environment["YT_DEPURAR"] != nil {
+    if chaveDeTeste("YT_DEPURAR") != nil {
       let mudo = """
         (function () {
           // volume locked at zero and mute locked on, so YouTube cannot bring the sound back
@@ -1009,7 +1009,7 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
   //<folder>/foto (empty file) becomes page foto.png; <folder>/ir.txt opens the address inside.
   var relogio: Timer?
   func ligarDepuracao() {
-    guard let p = ProcessInfo.processInfo.environment["YT_DEPURAR"] else { return }
+    guard let p = chaveDeTeste("YT_DEPURAR") else { return }
     let pasta = URL(fileURLWithPath: p)
     let fm = FileManager.default
     relogio = Timer.scheduledTimer(withTimeInterval: 0.2, repeats: true) { [weak self] _ in
@@ -1279,7 +1279,7 @@ final class Delegado: NSObject, NSApplicationDelegate {
   }
   // test copies only: simulates a link received while the app is closed
   func applicationWillFinishLaunching(_ n: Notification) {
-    if Janela.testando, let l = ProcessInfo.processInfo.environment["YT_LINK"].flatMap(URL.init(string:)) { application(NSApp, open: [l]) }
+    if Janela.testando, let l = chaveDeTeste("YT_LINK").flatMap(URL.init(string:)) { application(NSApp, open: [l]) }
   }
   func applicationDidFinishLaunching(_ n: Notification) {
     // opened just to pass a link along: hands it to the browser and exits without showing a window
@@ -1291,7 +1291,7 @@ final class Delegado: NSObject, NSApplicationDelegate {
     montarMenu()
     janela.showWindow(nil)
     // test mode: almost invisible window, without taking focus or mouse control
-    if ProcessInfo.processInfo.environment["YT_DEPURAR"] != nil, ProcessInfo.processInfo.environment["YT_VISIVEL"] == nil {
+    if chaveDeTeste("YT_DEPURAR") != nil, chaveDeTeste("YT_VISIVEL") == nil {
       janela.window?.alphaValue = 0.02
       janela.window?.ignoresMouseEvents = true
       janela.window?.orderBack(nil)

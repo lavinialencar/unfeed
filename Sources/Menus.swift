@@ -79,7 +79,7 @@ enum Cronometro {
   static var inicio = Date(), nome = ""
   static func comecar(_ n: String) { inicio = Date(); nome = n; anotar("click") }
   static func anotar(_ o: String) {
-    guard Janela.testando, let d = ProcessInfo.processInfo.environment["YT_DEPURAR"] else { return }
+    guard Janela.testando, let d = chaveDeTeste("YT_DEPURAR") else { return }
     let l = "\(nome) \(o) \(Int(Date().timeIntervalSince(inicio) * 1000))\n", f = URL(fileURLWithPath: d + "/tempos.txt")
     if let h = try? FileHandle(forWritingTo: f) { h.seekToEndOfFile(); h.write(l.data(using: .utf8)!); try? h.close() } else { try? l.write(to: f, atomically: true, encoding: .utf8) }
   }
@@ -94,7 +94,7 @@ extension Janela {
     typealias F = @convention(c) (AnyObject, Selector, Bool) -> Void
     unsafeBitCast(v.method(for: sel), to: F.self)(v, sel, false)
   }
-  static let testando = ProcessInfo.processInfo.environment["YT_DEPURAR"] != nil
+  static let testando = chaveDeTeste("YT_DEPURAR") != nil
 
   // in the test copy, the menu never appears on screen: kept hidden to be checked and triggered by command
   func abrirMenu(_ m: NSMenu, embaixoDe v: NSView? = nil, x: CGFloat = 0) {
@@ -406,7 +406,7 @@ extension Janela {
       guard let s = r as? String, let v = s.firstIndex(of: ","), let d = Data(base64Encoded: String(s[s.index(after: v)...])), let i = NSImage(data: d) else {
         self.avisoCurto(tr("Não deu pra copiar a foto deste vídeo")); return
       }
-      if Janela.testando { try? d.write(to: URL(fileURLWithPath: ProcessInfo.processInfo.environment["YT_DEPURAR"]! + "/foto-video.png")) }
+      if Janela.testando { try? d.write(to: URL(fileURLWithPath: chaveDeTeste("YT_DEPURAR")! + "/foto-video.png")) }
       else { NSPasteboard.general.clearContents(); NSPasteboard.general.writeObjects([i]) }
       self.avisoCurto(tr("Foto copiada"))
     }

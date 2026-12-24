@@ -74,7 +74,7 @@ enum Links {
   static func abrirNoNavegador(_ us: [URL], _ pronto: (() -> Void)? = nil) {
     if Janela.testando {
       abertosNoTeste += us.map { $0.absoluteString }
-      if let p = ProcessInfo.processInfo.environment["YT_DEPURAR"] { try? abertosNoTeste.joined(separator: "\n").write(toFile: p + "/fora.txt", atomically: true, encoding: .utf8) }
+      if let p = chaveDeTeste("YT_DEPURAR") { try? abertosNoTeste.joined(separator: "\n").write(toFile: p + "/fora.txt", atomically: true, encoding: .utf8) }
       pronto?(); return
     }
     guard !us.isEmpty, let n = navegador else { pronto?(); return }

@@ -166,7 +166,7 @@ YouTube changes its site from time to time, and some accounts get the change fir
 
 ## Help make it better
 
-I build Unfeed on my own and I want to hear from you. Pick whichever fits:
+I look after Unfeed on my own, so every suggestion, bug report and pull request helps.
 
 | You want to | Do this |
 |---|---|

@@ -1,13 +1,19 @@
 import AppKit
 import WebKit
 
+/// Test switches only exist in a copy whose bundle id ends in ".teste". In the released app they do nothing.
+func chaveDeTeste(_ nome: String) -> String? {
+  guard Bundle.main.bundleIdentifier?.hasSuffix(".teste") == true else { return nil }
+  return ProcessInfo.processInfo.environment[nome]
+}
+
 // Tabs out of view rest, so they stop costing processor and battery.
 // A transparent page still counts as visible to WebKit: it kept drawing 30 to 60 times a second,
 // seven YouTubes at once. Hidden for real, WebKit slows its timers and stops drawing it.
 extension Janela {
   /// Normal, warning or critical: how short of memory the Mac is right now (1, 2 or 4).
   static var apertoDeMemoria: Int32 {
-    if testando, let f = ProcessInfo.processInfo.environment["YT_APERTO"] { return Int32(f) ?? 1 }
+    if testando, let f = chaveDeTeste("YT_APERTO") { return Int32(f) ?? 1 }
     var n: Int32 = 1, t = MemoryLayout<Int32>.size
     return sysctlbyname("kern.memorystatus_vm_pressure_level", &n, &t, nil, 0) == 0 ? n : 1
   }
@@ -37,7 +43,7 @@ extension Janela {
 
   /// The Mac is short of memory: lets go of tabs nobody opened in a while. They load again on click.
   func ligarAlivioDeMemoria() {
-    if Janela.testando, ProcessInfo.processInfo.environment["YT_APERTO"] != nil { return }
+    if Janela.testando, chaveDeTeste("YT_APERTO") != nil { return }
     let f = DispatchSource.makeMemoryPressureSource(eventMask: [.warning, .critical], queue: .main)
     f.setEventHandler { [weak self, weak f] in self?.aliviarMemoria(critico: f?.data.contains(.critical) ?? false) }
     f.resume()
@@ -74,5 +80,5 @@ extension Janela {
     reserva = p
     p.load(URLRequest(url: URL(string: SITE + "/feed/you")!))
   }
-  static let semAdiantar = ProcessInfo.processInfo.environment["YT_SEM_ADIANTAR"] != nil
+  static let semAdiantar = chaveDeTeste("YT_SEM_ADIANTAR") != nil
 }

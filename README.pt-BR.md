@@ -166,7 +166,7 @@ O YouTube muda o site de tempos em tempos, e algumas contas recebem a mudança a
 
 ## Ajude a melhorar
 
-Faço o Unfeed sozinha e quero ouvir você. Escolha o que combina:
+Cuido do Unfeed sozinha, então toda sugestão, aviso de erro e pull request ajuda.
 
 | Você quer | Faça assim |
 |---|---|

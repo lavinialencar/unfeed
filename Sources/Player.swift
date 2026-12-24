@@ -154,7 +154,7 @@ final class MolduraMini: NSView {
   override func hitTest(_ p: NSPoint) -> NSView? {
     guard alphaValue > 0 else { return nil }   // hidden while the video is floating outside
     let local = convert(p, from: superview)
-    if ProcessInfo.processInfo.environment["YT_DEPURAR"] != nil { NSLog("unfeed: hitTest local=\(local) bounds=\(bounds)") }
+    if chaveDeTeste("YT_DEPURAR") != nil { NSLog("unfeed: hitTest local=\(local) bounds=\(bounds)") }
     for b in [fechar, tocar, aumentar] where b.frame.contains(local) { return b }
     return bounds.contains(local) ? self : nil
   }
@@ -180,7 +180,7 @@ final class MolduraMini: NSView {
       UserDefaults.standard.set([frame.minX / max(1, pai.bounds.width - frame.width), frame.minY / max(1, pai.bounds.height - frame.height)], forKey: "miniPosicao")
     } else { esperarSegundoClique(); aoClicar?() }
   }
-  @objc func clicouFechar() { if ProcessInfo.processInfo.environment["YT_DEPURAR"] != nil { NSLog("unfeed: clicou fechar, tem acao=\(aoFechar != nil)") }; aoFechar?() }
+  @objc func clicouFechar() { if chaveDeTeste("YT_DEPURAR") != nil { NSLog("unfeed: clicou fechar, tem acao=\(aoFechar != nil)") }; aoFechar?() }
   @objc func clicouTocar() { aoTocarPausar?() }
   @objc func clicouAumentar() { aoClicar?() }
 }
@@ -740,7 +740,7 @@ extension Janela {
     let preso = retomarPausado   // last session's video, closed without playing: its page is locked, so it goes
     player = nil
     if preso || p.isLoading { olhos[ObjectIdentifier(p)] = nil } else { guardarPlayer(p) }
-    if preso { DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in self?.adiantarPlayer() } }
+    if preso { DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [weak self] in self?.adiantarPlayer() } }
     playerCheio = false
     //the video is gone: without this the app thought the floating player was still open and wouldn't open another
     emPiP = false
@@ -1020,7 +1020,7 @@ extension Janela {
           fecharPlayer()
         } else {
           // window back button: app comes to the front with the large video
-          if ProcessInfo.processInfo.environment["YT_DEPURAR"] == nil {   // the test copy never jumps forward
+          if chaveDeTeste("YT_DEPURAR") == nil {   // the test copy never jumps forward
             NSApp.activate(ignoringOtherApps: true)
             window?.makeKeyAndOrderFront(nil)
           }
