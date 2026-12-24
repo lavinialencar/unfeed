@@ -505,6 +505,7 @@ extension Janela {
     case "sair": NSApp.terminate(nil)
     case "tamanho": if let w = window, let l = Double(q[1].split(separator: " ")[0]), let h = Double(q[1].split(separator: " ")[1]) { w.setContentSize(NSSize(width: l, height: h)) }
     case "notificacoes": notificacoes()
+    case "bloqueio": mudarBloqueio(q[1] == "sim"); saida = String(Bloqueio.ligado)
     case "som":   // is the Mac sound cut on? (1 = yes) and does the app still hold the video?
       let g = NSSelectorFromString("_mediaMutedState")
       if let p = player { saida = "mudo=\(p.responds(to: g) ? (p.value(forKey: "_mediaMutedState") as? Int ?? -1) : -2) segura=\(retomarPausado) tem=\(p.responds(to: NSSelectorFromString("_setPageMuted:")))" }

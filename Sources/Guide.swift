@@ -37,6 +37,7 @@ final class Guia: NSWindowController {
       ("Título original", "O YouTube traduz título sozinho. Aqui aparece o que o canal escreveu."),
       ("Sem isca", "Tira maiúsculas e emoji do título. Com o mouse parado nele, aparece o original."),
       ("Já vistos e só de membros", "Somem do Início, das Inscrições e das sugestões. O Histórico e as playlists continuam inteiros."),
+      ("Bloquear anúncios", "Vem ligado, com o uBlock Origin Lite. Pra desligar, use a chave nos Ajustes. Precisa do macOS 15.4."),
       ("Pular patrocínio", "Pula os trechos marcados pela comunidade do SponsorBlock. Clique em Voltar no aviso pra assistir."),
     ]),
     ("Teclado", Teclado.guia),

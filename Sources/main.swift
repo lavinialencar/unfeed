@@ -199,6 +199,7 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
   static func novaPagina(_ uc: WKUserContentController) -> WKWebView {
     let cfg = WKWebViewConfiguration()
     cfg.userContentController = uc
+    Bloqueio.entrar(cfg)
     cfg.websiteDataStore = .default()
     cfg.preferences.isElementFullscreenEnabled = true
     cfg.mediaTypesRequiringUserActionForPlayback = []

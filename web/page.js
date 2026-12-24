@@ -1339,6 +1339,16 @@
     };
     new MutationObserver(verPaineis).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['visibility'] });
     window.addEventListener('yt-navigate-finish', verPaineis);
+    // "Experiencing interruptions?" ("interrupções", "interrupciones"): the notice about ad blockers. Other notices stay
+    const vigiados = new WeakSet();
+    // uBlock Origin Lite replaces this property with its own, so this says if the blocker is on in this page
+    const bloqueando = () => { const d = Object.getOwnPropertyDescriptor(window, 'ytInitialPlayerResponse'); return !!d && !!(d.get || d.set); };
+    const verAvisos = () => document.querySelectorAll('snackbar-container').forEach((c) => {
+      if (vigiados.has(c)) return; vigiados.add(c);
+      const ver = () => c.toggleAttribute('tela-aviso', bloqueando() && /interrup/i.test(c.textContent));
+      new MutationObserver(ver).observe(c, { subtree: true, childList: true, characterData: true }); ver();
+    });
+    window.addEventListener('yt-navigate-finish', verAvisos); window.addEventListener('playing', verAvisos, true); verAvisos();
     // the chapter button opens it and, when clicked again, closes it
     window.addEventListener('click', (e) => {
       const b = e.target.closest && e.target.closest('.ytp-chapter-title'); if (!b) return;

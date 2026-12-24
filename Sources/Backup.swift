@@ -4,7 +4,7 @@ import AppKit
 import UniformTypeIdentifiers
 
 enum Copia {
-  static let ligas = ["pularPatrocinio", "comShorts", "comIsca", "comVistos", "comMembros", "comTraduzido", "semComentarios", "semPiPAoSair", "semRecomendacoes", "temaClaro", "semPT"]
+  static let ligas = ["pularPatrocinio", "comShorts", "comIsca", "comVistos", "comMembros", "comTraduzido", "semComentarios", "semPiPAoSair", "semRecomendacoes", "temaClaro", "semPT", "semBloqueio"]
   // key -> accepted values: the file could come from anywhere
   static var escolhas: [String: [String]] {
     let l = Janela.linguas.map { $0.0 } + ["nao"]

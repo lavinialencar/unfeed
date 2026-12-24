@@ -275,6 +275,9 @@ ytd-merch-shelf-renderer, ytd-mealbar-promo-renderer, ytd-statement-banner-rende
 ytd-banner-promo-renderer, #masthead-ad, ytd-popup-container yt-mealbar-promo-renderer,
 tp-yt-iron-overlay-backdrop + ytd-mealbar-promo-renderer { display: none !important; }
 
+/* the "View products" tag over the video, and the notice YouTube shows when it notices an ad blocker (marked in page.js) */
+#movie_player .ytp-suggested-action, snackbar-container[tela-aviso] { display: none !important; }
+
 /* ---------- search ---------- */
 ytd-search ytd-two-column-search-results-renderer {
   padding: 8px 44px 0 !important;

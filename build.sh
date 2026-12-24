@@ -12,11 +12,13 @@ VERSION=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$HERE/I
 BUNDLE_ID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$HERE/Info.plist")
 # optional and ignored by git: a local build that keeps the data of another bundle identifier
 if [[ -f "$HERE/.bundle-id" && "$*" != *--package* ]]; then BUNDLE_ID=$(<"$HERE/.bundle-id"); fi
+"$HERE/ublock.sh"
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 APP="$WORK/$NAME.app"
 RES="$APP/Contents/Resources"
 mkdir -p "$APP/Contents/MacOS" "$RES"/{en,pt-BR,es}.lproj
+ditto "$HERE/.ublock" "$RES/ublock"
 cp "$HERE/web/style.css" "$HERE/web/page.js" "$RES/"
 cp "$HERE/Info.plist" "$APP/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c "Set CFBundleIdentifier $BUNDLE_ID" "$APP/Contents/Info.plist"

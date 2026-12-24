@@ -2,6 +2,9 @@
 dist/
 *.app
 
+# uBlock Origin Lite, downloaded by ublock.sh
+.ublock/
+
 # local bundle identifier (see build.sh)
 .bundle-id
 

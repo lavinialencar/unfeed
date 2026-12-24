@@ -1101,7 +1101,9 @@ final class Ajustes: NSWindowController {
         Links.mudar(quer) { ok in d.ajustesJanela?.montar(); if !ok { d.avisoCurto(tr("O Mac não fez a troca")) } }
       }),
     ])
-    grupo("Página do vídeo", [
+    grupo("Página do vídeo", (Bloqueio.existe ? [
+      linha("Bloquear anúncios", "Com o uBlock Origin Lite. Recarrega as páginas.", chave(Bloqueio.ligado) { d.mudarBloqueio($0) }),
+    ] : []) + [
       linha("Recomendações ao lado do vídeo", nil, chave(!d.semRecomendacoes) { _ in d.alternarRecomendacoes() }),
       linha("Comentários", nil, chave(!guardado.bool(forKey: "semComentarios")) { d.mudarOpcao("semComentarios", !$0, attr: "tela-sem-comentarios") }),
     ])
