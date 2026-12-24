@@ -1,11 +1,11 @@
 <h1><img src="docs/hero.png" alt="Unfeed. YouTube, minus the noise. A native Mac app with an ad blocker built in. Free and open source."></h1>
 
 <p>
-  <a href="https://github.com/lavinialencar/unfeed/releases/latest"><b>Download</b></a> &nbsp;&nbsp;
-  <a href="#install">Install</a> &nbsp;&nbsp;
-  <a href="docs/GUIDE.md">Guide</a> &nbsp;&nbsp;
-  <a href="#questions">Questions</a> &nbsp;&nbsp;
-  <a href="README.pt-BR.md">Português</a>
+  <a href="https://github.com/lavinialencar/unfeed/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/download-en-dark.png"><img src="docs/buttons/download-en.png" height="40" alt="Download for Mac"></picture></a>&nbsp;
+  <a href="#install"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/install-en-dark.png"><img src="docs/buttons/install-en.png" height="40" alt="Install"></picture></a>&nbsp;
+  <a href="docs/GUIDE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/guide-en-dark.png"><img src="docs/buttons/guide-en.png" height="40" alt="Guide"></picture></a>&nbsp;
+  <a href="#questions"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/questions-en-dark.png"><img src="docs/buttons/questions-en.png" height="40" alt="Questions"></picture></a>&nbsp;
+  <a href="README.pt-BR.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/language-en-dark.png"><img src="docs/buttons/language-en.png" height="40" alt="Português"></picture></a>
 </p>
 
 Unfeed opens YouTube in its own Mac window, **with an ad blocker built in**, and leaves out most of what YouTube puts between you and a video. Your subscriptions, playlists and history are all there, because it is your own YouTube account.

@@ -1,11 +1,11 @@
 <h1><img src="docs/hero.png" alt="Unfeed. O YouTube sem o barulho. Um app nativo pro Mac com bloqueador de anúncios embutido, grátis e de código aberto."></h1>
 
 <p>
-  <a href="https://github.com/lavinialencar/unfeed/releases/latest"><b>Baixar</b></a> &nbsp;&nbsp;
-  <a href="#instalar">Instalar</a> &nbsp;&nbsp;
-  <a href="docs/GUIDE.pt-BR.md">Guia</a> &nbsp;&nbsp;
-  <a href="#perguntas">Perguntas</a> &nbsp;&nbsp;
-  <a href="README.md">English</a>
+  <a href="https://github.com/lavinialencar/unfeed/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/download-pt-dark.png"><img src="docs/buttons/download-pt.png" height="40" alt="Baixar pro Mac"></picture></a>&nbsp;
+  <a href="#instalar"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/install-pt-dark.png"><img src="docs/buttons/install-pt.png" height="40" alt="Instalar"></picture></a>&nbsp;
+  <a href="docs/GUIDE.pt-BR.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/guide-pt-dark.png"><img src="docs/buttons/guide-pt.png" height="40" alt="Guia"></picture></a>&nbsp;
+  <a href="#perguntas"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/questions-pt-dark.png"><img src="docs/buttons/questions-pt.png" height="40" alt="Perguntas"></picture></a>&nbsp;
+  <a href="README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/language-pt-dark.png"><img src="docs/buttons/language-pt.png" height="40" alt="English"></picture></a>
 </p>
 
 O Unfeed abre o YouTube numa janela própria do Mac, **com bloqueador de anúncios embutido**, e tira quase tudo o que o YouTube põe entre você e o vídeo. Suas inscrições, playlists e histórico estão todos lá, porque é a sua conta do YouTube.
