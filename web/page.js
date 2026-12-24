@@ -45,6 +45,10 @@
   aplicarRec();
   window.telaRecomendacoes = (mostrar) => { semRec = !mostrar; aplicarRec(); };
   // comments and Shorts can also be toggled in Settings
+  // uBlock Origin Lite replaces this property with its own, so this says if the blocker is on in this page
+  const bloqueando = () => { const d = Object.getOwnPropertyDescriptor(window, 'ytInitialPlayerResponse'); return !!d && !!(d.get || d.set); };
+  const verBloqueio = () => html.toggleAttribute('tela-sem-anuncio', bloqueando());
+  verBloqueio(); ['DOMContentLoaded', 'load', 'yt-navigate-finish'].forEach((n) => window.addEventListener(n, verBloqueio));
   html.toggleAttribute('tela-sem-comentarios', typeof TELA_SEM_COMENT !== 'undefined' && TELA_SEM_COMENT === true);
   html.toggleAttribute('tela-com-shorts', typeof TELA_COM_SHORTS !== 'undefined' && TELA_COM_SHORTS === true);
   window.telaOpcao = (nome, ligado) => html.toggleAttribute(nome, !!ligado);
@@ -1341,8 +1345,6 @@
     window.addEventListener('yt-navigate-finish', verPaineis);
     // "Experiencing interruptions?" ("interrupções", "interrupciones"): the notice about ad blockers. Other notices stay
     const vigiados = new WeakSet();
-    // uBlock Origin Lite replaces this property with its own, so this says if the blocker is on in this page
-    const bloqueando = () => { const d = Object.getOwnPropertyDescriptor(window, 'ytInitialPlayerResponse'); return !!d && !!(d.get || d.set); };
     const verAvisos = () => document.querySelectorAll('snackbar-container').forEach((c) => {
       if (vigiados.has(c)) return; vigiados.add(c);
       const ver = () => c.toggleAttribute('tela-aviso', bloqueando() && /interrup/i.test(c.textContent));

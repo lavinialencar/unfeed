@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.1
+
+- With the blocker on, also hides sponsored cards in search, on Home and beside the video
+
 ## 1.1.0
 
 - Blocks ads with uBlock Origin Lite, on from the start, with a switch in Settings (macOS 15.4 or later)
