@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.1.0
+
+- Blocks ads with uBlock Origin Lite, on from the start, with a switch in Settings (macOS 15.4 or later)
+- Hides the "View products" tag over videos
+- New images
+
 ## 1.0.1
 
 - New icon

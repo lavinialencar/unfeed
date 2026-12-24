@@ -50,10 +50,11 @@ The queue is saved when you quit.
 
 ## What gets hidden
 
-Shorts, Playables, posts, polls, Hype and the "Most relevant" shelf in Subscriptions are hidden from the start. A Shorts link opens as a regular video. These have a switch in Settings:
+Shorts, Playables, posts, polls, Hype, the "View products" tag and the "Most relevant" shelf in Subscriptions are hidden from the start. A Shorts link opens as a regular video. These have a switch in Settings:
 
 | Setting | What it does |
 |---|---|
+| Block ads | Blocks ads with uBlock Origin Lite, on from the start. Needs macOS 15.4 or later. Changing it reloads your pages, and the video goes back to the same second. While it is on, YouTube's notice about interruptions is hidden |
 | Show Shorts | Brings Shorts back, opened as regular videos |
 | Hide by word | Hides videos with those words in the title. Whole words only: `car` won't hide `cartoon` |
 | Original title | Shows the title the channel wrote, without automatic translation |

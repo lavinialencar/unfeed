@@ -10,11 +10,11 @@
 
 Unfeed opens YouTube in its own Mac window and leaves out most of what YouTube puts between you and a video. Your subscriptions, playlists and history are all there, because it is your own YouTube account.
 
-It is written in Swift and uses the web engine that already comes with macOS. The download is about 2 MB.
+It is written in Swift and uses the web engine that already comes with macOS. The download is about 11 MB, and most of that is the ad blocker.
 
 ## A queue that stays
 
-![The queue open over a Blender film, with six more films lined up](docs/queue.png)
+![The queue open over a video, with five more lined up](docs/queue.png)
 
 Click the queue button on any thumbnail and the video goes to the end of the line. Drag to reorder, click the X to remove. When one video ends, the next one starts.
 
@@ -34,10 +34,11 @@ Music has its own tab, next to your subscriptions, so you don't need a second ap
 
 ## Only the videos
 
-![A Blender film with no comments or suggestions around it, and the switches that hide them](docs/clean.png)
+![A video with no comments or suggestions around it, and the switches for ads, comments and the rest](docs/clean.png)
 
 **Gone from the start**
 
+- Ads, with [uBlock Origin Lite](https://github.com/uBlockOrigin/uBOL-home) built in. One switch turns it off
 - Shorts
 - Playables, posts, polls and the other strips YouTube puts in the middle of Home
 - The "Most relevant" shelf in Subscriptions, so you get your channels by date
@@ -52,7 +53,7 @@ Music has its own tab, next to your subscriptions, so you don't need a second ap
 
 ## Keep watching while you browse
 
-![Blender Studio's channel in Unfeed, with a film still playing in the bottom corner](docs/miniplayer.png)
+![Kurzgesagt's channel in Unfeed, with a video still playing in the bottom corner](docs/miniplayer.png)
 
 Open another page and the video moves to the corner. Leave the app and it floats above your other windows.
 
@@ -95,7 +96,13 @@ If you prefer, [build it from source](CONTRIBUTING.md#build-it) with one command
 <details>
 <summary><b>Does it block ads?</b></summary>
 
-No, ads inside videos play as usual. Unfeed only hides the large banner at the top of Home and YouTube's own Premium and merch promos. Sponsor skipping is a different thing: it jumps over the paid segments that creators record inside their videos.
+Yes. [uBlock Origin Lite](https://github.com/uBlockOrigin/uBOL-home) comes inside the app and is on from the start. It needs macOS 15.4 or later. On older versions everything else works, but ads play.
+
+To turn it off, open Settings and use the **Block ads** switch.
+
+YouTube can tell when a blocker is on and shows a notice about interruptions, which Unfeed hides. If videos start to stall one day, turn the switch off and check for an update, because the filters are updated with the app. Blocking ads goes against YouTube's terms, and creators don't earn from ads you never see.
+
+Sponsor skipping is a different thing: it jumps over the paid segments that creators record inside their videos.
 </details>
 
 <details>
@@ -137,8 +144,10 @@ Bug reports, ideas and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING
 
 Unfeed started from [Brisa](https://github.com/pinhoco/Brisa) by pinhoco, under the MIT license, and keeps its history in this repository. Sponsor segments come from [SponsorBlock](https://sponsor.ajay.app/) and community titles from [DeArrow](https://dearrow.ajay.app/), both [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
-The films in the images are by [Blender Studio](https://studio.blender.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): Project Gold, Singularity and Caminandes 3. Other thumbnails, covers and channel pictures belong to their creators.
+Ads are blocked by [uBlock Origin Lite](https://github.com/uBlockOrigin/uBOL-home), by Raymond Hill and contributors. It is a separate program, included unmodified under [GPL-3.0](https://github.com/gorhill/uBlock/blob/master/LICENSE.txt), and its source code is at [gorhill/uBlock](https://github.com/gorhill/uBlock).
+
+The videos in the images are by [Kurzgesagt, In a Nutshell](https://www.youtube.com/@kurzgesagt), who have no connection with this project. Videos, thumbnails, covers and channel pictures belong to their creators.
 
 Unfeed is an unofficial app. It is not affiliated with, endorsed by or sponsored by YouTube or Google. YouTube is a trademark of Google LLC.
 
-[MIT license](LICENSE)
+[MIT license](LICENSE), except for uBlock Origin Lite, as described above.

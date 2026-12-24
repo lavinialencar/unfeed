@@ -6,7 +6,7 @@ Open an issue with your macOS version, the Unfeed version (Unfeed menu, then Abo
 
 ## Build it
 
-You need Apple's command line tools (`xcode-select --install`). There are no dependencies and no Xcode project.
+You need Apple's command line tools (`xcode-select --install`). There is no Xcode project. The only thing the build downloads is uBlock Origin Lite, at a fixed version with its hash checked.
 
 ```bash
 git clone https://github.com/lavinialencar/unfeed.git
@@ -30,6 +30,7 @@ This builds the app, installs it in `/Applications` and opens it. An app built o
 | `Sources/Player.swift` | Player, miniplayer, queue and settings |
 | `Sources/Groups.swift` | Channel groups, per-channel memory, hidden words, sponsors |
 | `Sources/CalmTitles.swift` | Original and calmer titles, watched videos |
+| `Sources/AdBlock.swift`, `ublock.sh` | Loading uBlock Origin Lite, and which version of it |
 | `Sources/Links.swift` | YouTube links from other apps |
 | `Sources/Shortcuts.swift` | Keyboard shortcuts |
 | `Sources/Backup.swift` | Export and import |
@@ -38,6 +39,8 @@ This builds the app, installs it in `/Applications` and opens it. An app built o
 | `web/style.css`, `web/page.js` | Styles and rules applied to the YouTube page |
 
 When YouTube changes its site and something breaks, the fix is usually in `web/`.
+
+To update uBlock Origin Lite, run `./ublock.sh --update`, build, and check that ads are still blocked. It changes the version and hash in the script, so commit that file.
 
 To add a language, add a column in `Sources/Strings.swift`. The Portuguese text is the key for each line.
 
@@ -50,7 +53,7 @@ What helps a pull request get merged:
 - New text goes in `Sources/Strings.swift`, in English, Portuguese and Spanish.
 - No analytics, and no new server without a switch and a line in the README, under "What leaves my Mac?".
 
-Out of scope: downloading videos and blocking video ads.
+Out of scope: downloading videos.
 
 ## A note on the code
 

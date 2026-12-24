@@ -50,10 +50,11 @@ A fila fica guardada quando você fecha o app.
 
 ## O que some
 
-Shorts, Joguinhos, postagens, enquetes, Hype e a faixa "Mais relevantes" das Inscrições já vêm escondidos. Link de Short abre como vídeo normal. Estes têm chave nos Ajustes:
+Shorts, Joguinhos, postagens, enquetes, Hype, o selo "Ver produtos" e a faixa "Mais relevantes" das Inscrições já vêm escondidos. Link de Short abre como vídeo normal. Estes têm chave nos Ajustes:
 
 | Ajuste | O que faz |
 |---|---|
+| Bloquear anúncios | Bloqueia com o uBlock Origin Lite, já ligado. Precisa do macOS 15.4 ou mais novo. Ao trocar, as páginas recarregam e o vídeo volta no mesmo segundo. Com ele ligado, o aviso do YouTube sobre interrupções fica escondido |
 | Mostrar Shorts | Traz os Shorts de volta, abertos como vídeo normal |
 | Esconder por palavra | Esconde vídeo com aquela palavra no título. Só palavra inteira: `gol` não esconde `golfe` |
 | Título original | Mostra o título que o canal escreveu, sem tradução automática |

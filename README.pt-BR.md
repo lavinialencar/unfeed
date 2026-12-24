@@ -10,11 +10,11 @@
 
 O Unfeed abre o YouTube numa janela própria do Mac e tira quase tudo o que o YouTube põe entre você e o vídeo. Suas inscrições, playlists e histórico estão todos lá, porque é a sua conta do YouTube.
 
-Ele é escrito em Swift e usa o motor de páginas que já vem no macOS. O download tem uns 2 MB.
+Ele é escrito em Swift e usa o motor de páginas que já vem no macOS. O download tem uns 11 MB, e quase tudo isso é o bloqueador de anúncios.
 
 ## Uma fila que não some
 
-![A fila aberta por cima de um filme do Blender, com mais seis filmes esperando](docs/queue.png)
+![A fila aberta por cima de um vídeo, com mais cinco esperando](docs/queue.png)
 
 Clique no botão de fila em qualquer capa e o vídeo entra no fim da lista. Arraste pra mudar a ordem, clique no X pra tirar. Quando um vídeo acaba, o próximo começa.
 
@@ -34,10 +34,11 @@ A música tem aba própria, do lado das suas inscrições, e você não precisa 
 
 ## Só os vídeos
 
-![Um filme do Blender sem comentários nem sugestões em volta, e as chaves que escondem cada coisa](docs/clean.png)
+![Um vídeo sem comentários nem sugestões em volta, e as chaves de anúncios, comentários e do resto](docs/clean.png)
 
 **Já vem sem**
 
+- Anúncios, com o [uBlock Origin Lite](https://github.com/uBlockOrigin/uBOL-home) embutido. Uma chave desliga
 - Shorts
 - Joguinhos, postagens, enquetes e as outras faixas que o YouTube põe no meio do Início
 - A faixa "Mais relevantes" das Inscrições, então seus canais aparecem por data
@@ -52,7 +53,7 @@ A música tem aba própria, do lado das suas inscrições, e você não precisa 
 
 ## Continue vendo enquanto navega
 
-![Canal do Blender Studio no Unfeed, com um filme tocando no canto de baixo](docs/miniplayer.png)
+![Canal do Kurzgesagt no Unfeed, com um vídeo tocando no canto de baixo](docs/miniplayer.png)
 
 Abra outra página e o vídeo vai pro canto. Saia do app e ele flutua por cima das outras janelas.
 
@@ -95,7 +96,13 @@ Se preferir, [monte pelo código](CONTRIBUTING.md#build-it) com um comando.
 <details>
 <summary><b>Ele bloqueia anúncio?</b></summary>
 
-Não, os anúncios dentro dos vídeos tocam normalmente. O Unfeed só esconde o banner grande do topo do Início e as chamadas do próprio YouTube pro Premium e pra lojinha. Pular patrocínio é outra coisa: pula o trecho pago que o criador gravou dentro do vídeo.
+Sim. O [uBlock Origin Lite](https://github.com/uBlockOrigin/uBOL-home) vem dentro do app e já ligado. Ele precisa do macOS 15.4 ou mais novo. Nas versões anteriores o resto funciona, mas os anúncios tocam.
+
+Pra desligar, abra os Ajustes e use a chave **Bloquear anúncios**.
+
+O YouTube percebe quando tem bloqueador ligado e mostra um aviso sobre interrupções, que o Unfeed esconde. Se um dia os vídeos começarem a travar, desligue a chave e veja se tem versão nova, porque os filtros são atualizados junto com o app. Bloquear anúncio vai contra os termos do YouTube, e o criador não ganha pelo anúncio que você não viu.
+
+Pular patrocínio é outra coisa: pula o trecho pago que o criador gravou dentro do vídeo.
 </details>
 
 <details>
@@ -137,8 +144,10 @@ Aviso de erro, ideia e código são bem-vindos. O [CONTRIBUTING.md](CONTRIBUTING
 
 O Unfeed começou do [Brisa](https://github.com/pinhoco/Brisa) do pinhoco, com licença MIT, e guarda o histórico dele neste repositório. Os trechos de patrocínio vêm do [SponsorBlock](https://sponsor.ajay.app/) e os títulos da comunidade vêm do [DeArrow](https://dearrow.ajay.app/), os dois com licença [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
-Os filmes das imagens são do [Blender Studio](https://studio.blender.org/), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): Project Gold, Singularity e Caminandes 3. As outras capas e fotos de canal são dos seus criadores.
+Quem bloqueia os anúncios é o [uBlock Origin Lite](https://github.com/uBlockOrigin/uBOL-home), do Raymond Hill e colaboradores. É um programa separado, incluído sem mudança, com licença [GPL-3.0](https://github.com/gorhill/uBlock/blob/master/LICENSE.txt), e o código dele está em [gorhill/uBlock](https://github.com/gorhill/uBlock).
+
+Os vídeos das imagens são do [Kurzgesagt, In a Nutshell](https://www.youtube.com/@kurzgesagt), que não tem ligação com este projeto. Vídeos, capas e fotos de canal são dos seus criadores.
 
 O Unfeed é um app não oficial. Não é afiliado, apoiado nem patrocinado pelo YouTube ou pelo Google. YouTube é marca do Google LLC.
 
-[Licença MIT](LICENSE)
+[Licença MIT](LICENSE), menos o uBlock Origin Lite, como explicado acima.
