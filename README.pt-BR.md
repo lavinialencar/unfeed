@@ -1,130 +1,136 @@
-<p align="center"><img src="icon.png" width="128" alt="Ícone do Unfeed"></p>
-<h1 align="center">Unfeed</h1>
-<p align="center"><b>Um jeito calmo e nativo de ver YouTube no Mac.</b></p>
-<p align="center"><a href="README.md">English</a> · Português</p>
+<h1><img src="docs/hero.png" alt="Unfeed. O YouTube sem o barulho. Um app pequeno e nativo pro seu Mac, grátis e de código aberto."></h1>
 
-![Um vídeo tocando no Unfeed](docs/player.png)
+<p>
+  <a href="https://github.com/lavinialencar/unfeed/releases/latest"><b>Baixar</b></a> &nbsp;&nbsp;
+  <a href="#instalar">Instalar</a> &nbsp;&nbsp;
+  <a href="docs/GUIDE.pt-BR.md">Guia</a> &nbsp;&nbsp;
+  <a href="#perguntas">Perguntas</a> &nbsp;&nbsp;
+  <a href="README.md">English</a>
+</p>
 
-O Unfeed é um app pequeno de macOS, escrito em Swift. Ele abre o YouTube numa janela limpa, sem Shorts, Joguinhos nem Hype, e soma o que falta no site: fila que continua lá depois de fechar o app, grupos de canais e ajustes lembrados por canal. Ele usa o motor de páginas que já vem no macOS, sem carregar um navegador junto.
+O Unfeed abre o YouTube numa janela própria do Mac e deixa de fora Shorts, Joguinhos, postagens e Hype. Suas inscrições, playlists e histórico estão todos lá, porque é a sua conta do YouTube.
 
-> App não oficial. Não é afiliado, apoiado nem patrocinado pelo YouTube ou pelo Google. YouTube é marca do Google LLC.
+Ele é escrito em Swift e usa o motor de páginas que já vem no macOS. O download tem 2,2 MB.
 
-## O que ele faz
+## Continue vendo enquanto navega
 
-### Página mais quieta
-- Sem Shorts, Joguinhos, postagens e Hype no Início, na busca e nos canais. Link de Short abre como vídeo normal.
-- Esconde vídeo por palavra no título. Só palavra inteira: `car` não esconde `cartoon`.
-- Esconde um canal com o botão direito.
-- Comentários e recomendações podem ser desligados.
+![Página de um canal no Unfeed, com um vídeo tocando no canto de baixo](docs/miniplayer.png)
 
-### Seus canais, do seu jeito
-- **Grupos de canais.** Na página Canais, clique em Novo grupo, marque os canais e dê um nome. O grupo vira filtro ali e no topo das Inscrições. A mesma página tem busca, ordenação e botão de cancelar inscrição em cada cartão.
-- **Lembrar neste canal.** Velocidade, legenda e qualidade guardadas só pra um canal.
-- **Título original.** O YouTube traduz título de vídeo sozinho. O Unfeed mostra o que o canal escreveu.
-- **Sem isca.** O título perde maiúsculas, emoji e "!!!". Se a comunidade do [DeArrow](https://dearrow.ajay.app/) escreveu um título melhor na mesma língua, entra o dela. Com o mouse parado no título, aparece o original.
-- **Esconder o que sobra.** Vídeo já visto e vídeo só de membros somem do Início, das Inscrições e das sugestões. Cada um tem a própria chave nos Ajustes.
-- **Pular patrocínio.** Vem desligado. Pula os trechos marcados pela comunidade do SponsorBlock, com um botão Voltar pra quem quiser ver.
+Abra outra página e o vídeo vai pro canto. Saia do app e ele flutua por cima das outras janelas. Quando terminar, clique no X.
 
-### Player melhor
-- **Fila** que se arruma arrastando. Continua lá depois de fechar o app.
-- **Miniplayer** que segue tocando no canto enquanto você navega.
-- **Vídeo flutuante** ao sair do app.
-- Velocidade de 0,25 em 0,25 e 10 segundos pra trás e pra frente, do lado do tempo.
-- Qualidade, dublagem e legenda padrão. Em vídeo de outra língua, o Unfeed liga a dublagem escolhida, ou a legenda se não houver dublagem.
-- **Capítulos** abrem em lista, do lado do vídeo.
-- Copia a foto do momento, ou o link daquele ponto.
+## Separe seus canais em grupos
 
-### Em casa no Mac
-- Menus do botão direito em vídeos, canais, playlists e abas.
-- Link do YouTube clicado em outro app pode abrir aqui. Liga nos Ajustes: o macOS pede confirmação, e os outros links continuam indo pro navegador. Link clicado dentro do navegador fica nele.
-- Atalhos de teclado que dá pra trocar.
-- Exporta ajustes, grupos, fila e atalhos pra um arquivo, e importa em outro Mac.
-- YouTube Music numa aba própria.
-- Tema claro e escuro, e a barra de vidro do sistema no macOS 26.
-- Português, inglês e espanhol.
+![Criando um grupo chamado Space com quatro canais marcados](docs/groups.png)
+
+Marque os canais, dê um nome, e o grupo vira filtro no topo das suas inscrições. Na mesma página dá pra buscar, ordenar e cancelar inscrição.
+
+## Vá direto pra parte que interessa
+
+![Capítulos em lista do lado de um vídeo do Blender](docs/chapters.png)
+
+Os capítulos abrem em lista do lado do vídeo. A velocidade e os pulos de 10 segundos ficam junto do tempo, sem precisar abrir menu.
+
+## Monte a fila, esconda o que não quer
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/queue.png" alt="A fila com seis filmes do Blender, cada um com alça de arrastar e botão de tirar"></td>
+    <td width="50%"><img src="docs/settings.png" alt="Ajustes com chaves pra Shorts, títulos com isca, vídeos já vistos e só de membros"></td>
+  </tr>
+  <tr>
+    <td valign="top"><b>A fila fica.</b> Arraste pra mudar a ordem. Feche o app e amanhã ela continua lá.</td>
+    <td valign="top"><b>Você escolhe o que some.</b> Dá pra esconder vídeo por palavra, já visto ou só de membros, além de comentários e recomendações.</td>
+  </tr>
+</table>
+
+## E mais
+
+- **Ajustes por canal.** Um canal em 1,5x, outro com legenda. O Unfeed lembra.
+- **Títulos mais calmos.** Sem tradução automática, maiúsculas nem emoji. Com o mouse parado neles, aparece o original.
+- **Dublagem e legenda** na língua que você escolher, ligadas sozinhas quando o vídeo está em outra.
+- **Pular patrocínio** com o [SponsorBlock](https://sponsor.ajay.app/). Vem desligado.
+- **Links do YouTube** do Mail, do Mensagens e de outros apps podem abrir aqui.
+- **Menus do botão direito** e **atalhos de teclado** que dá pra trocar.
+- **Cópia dos ajustes.** Exporte ajustes, grupos e fila pra um arquivo e importe em outro Mac.
+- Em português, inglês e espanhol, com tema claro e escuro.
+
+O [guia](docs/GUIDE.pt-BR.md) mostra cada clique, atalho e ajuste.
 
 ## Instalar
 
-Precisa de macOS 13 ou mais novo, em Apple Silicon ou Intel.
+O Unfeed funciona no macOS 13 ou mais novo, em Apple Silicon e Intel.
 
-### Baixar
-
-1. Pegue o `Unfeed-1.0.0.zip` na [última versão](https://github.com/lavinialencar/unfeed/releases/latest), abra o zip e mova o Unfeed pra pasta Aplicativos.
-2. Abra o app. O macOS vai dizer que não consegue verificar, porque o Unfeed não tem a assinatura paga da Apple.
-3. Vá em Ajustes do Sistema, depois Privacidade e Segurança, e clique em **Abrir Mesmo Assim**. É uma vez só.
-
-### Montar no seu Mac
-
-Instale as ferramentas da Apple com `xcode-select --install` e rode:
+**Com o Homebrew**
 
 ```bash
-git clone https://github.com/lavinialencar/unfeed.git
-cd unfeed
-./build.sh
+brew tap lavinialencar/unfeed https://github.com/lavinialencar/unfeed
+brew install --cask lavinialencar/unfeed/unfeed
 ```
 
-O app é montado, instalado em `/Applications` e aberto. Montado no seu Mac, ele abre sem o aviso acima.
+**Na mão**
 
-## Cliques e atalhos
+Baixe o zip da [última versão](https://github.com/lavinialencar/unfeed/releases/latest), abra e mova o Unfeed pra pasta Aplicativos.
 
-| No vídeo | |
-|---|---|
-| 1 clique | Toca ou pausa |
-| 2 cliques | Tela cheia |
-| 1 clique direito | Menu |
-| 2 cliques direitos | Vídeo flutuante |
+**Na primeira vez que abrir**
 
-No miniplayer, 1 clique traz o vídeo de volta ao tamanho grande. Os outros três funcionam igual.
+O macOS vai dizer que não consegue verificar o Unfeed, porque ele não tem a assinatura paga da Apple. Abra os Ajustes do Sistema, depois Privacidade e Segurança, e clique em **Abrir Mesmo Assim**. É uma vez só.
 
-| Teclado | |
-|---|---|
-| ⌘1 a ⌘7 | Abre as abas |
-| ⌘F | Busca |
-| ⌘[ e ⌘] | Voltar e avançar |
-| ⌘R | Recarregar |
-| ⌘+ ⌘− ⌘0 | Tamanho da interface |
-| ⇧⌘K | Toca ou pausa |
-| ⇧⌘N, ⇧⌘L | Próximo da fila, abrir a fila |
-| ⇧⌘M, ⇧⌘P | Miniplayer, vídeo flutuante |
-| ⇧⌘W | Fecha o vídeo |
+Se preferir, [monte pelo código](CONTRIBUTING.md#build-it) com um comando.
 
-Pra trocar qualquer um, abra os Ajustes, depois Atalhos de teclado. `unfeed://watch?v=ID` abre um vídeo pelos Atalhos do Mac ou por um script.
+## Perguntas
 
-## Privacidade
+<details>
+<summary><b>Ele bloqueia anúncio?</b></summary>
+<br>
 
-- Não existe servidor do Unfeed, nem contagem de uso.
-- O login do Google é feito dentro do app e fica no seu Mac.
-- Grupos, fila, canais escondidos e ajustes por canal ficam no seu Mac.
-- O pular patrocínio vem desligado. Ligado, ele consulta `sponsor.ajay.app` sobre o vídeo aberto. Vão só os 4 primeiros caracteres de um código embaralhado do vídeo, nunca o endereço dele.
-- O título original é pedido ao próprio YouTube, sobre os vídeos da página, sem sua conta nem cookies. Dá pra desligar nos Ajustes.
-- O Sem isca vem ligado. Ele pede a `sponsor.ajay.app` os títulos do DeArrow pros vídeos da página, também só com os 4 primeiros caracteres de um código embaralhado. Maiúsculas e emoji saem no seu Mac mesmo. Dá pra desligar nos Ajustes.
-- A lista do que você já viu aqui fica no seu Mac.
+Não. O Unfeed não mexe nos anúncios do YouTube. Pular patrocínio é outra coisa: pula o trecho pago que o criador gravou dentro do vídeo.
+</details>
 
-## Como é feito
+<details>
+<summary><b>É seguro entrar com a minha conta do Google?</b></summary>
+<br>
 
-| Arquivo | O que tem |
-|---|---|
-| `Sources/main.swift` | Janela, barra e abas |
-| `Sources/Player.swift` | Player, miniplayer, fila e ajustes |
-| `Sources/Groups.swift` | Grupos, memória por canal, palavras escondidas, patrocínio |
-| `Sources/CalmTitles.swift` | Títulos originais e calmos, vídeos já vistos |
-| `Sources/Links.swift` | Links do YouTube vindos de outros apps |
-| `Sources/Shortcuts.swift` | Atalhos de teclado |
-| `Sources/Backup.swift` | Exportar e importar |
-| `Sources/Menus.swift`, `Sources/Guide.swift` | Menus do botão direito e o guia |
-| `Sources/Strings.swift` | Todos os textos, em três línguas |
-| `web/style.css`, `web/page.js` | Visual e regras aplicados na página |
+O login é feito na página do próprio Google, e a sessão fica guardada no seu Mac pelo macOS. O Unfeed não tem servidor pra onde mandar. Também dá pra usar sem entrar na conta. O código está todo aqui, se quiser conferir.
+</details>
 
-O YouTube muda o site de tempos em tempos. Quando algo quebrar, o conserto costuma estar em `web/`.
+<details>
+<summary><b>O que sai do meu Mac?</b></summary>
+<br>
 
-Pra traduzir pra outra língua, é só acrescentar uma coluna em `Sources/Strings.swift`. O texto em português é a chave de cada linha.
+O Unfeed não tem servidor nem contagem de uso. Grupos, fila, canais escondidos e a lista de vídeos vistos ficam no seu Mac. Fora o YouTube e o Google, o app fala com um serviço só:
+
+| Recurso | Consulta | Manda | De fábrica |
+|---|---|---|---|
+| Sem isca | sponsor.ajay.app | Os 4 primeiros caracteres de um código embaralhado do vídeo | Ligado |
+| Pular patrocínio | sponsor.ajay.app | Os 4 primeiros caracteres de um código embaralhado do vídeo | Desligado |
+
+O título original é pedido ao YouTube, sem sua conta nem cookies. Os três têm chave nos Ajustes.
+</details>
+
+<details>
+<summary><b>Dá pra baixar vídeo?</b></summary>
+<br>
+
+Não, e não está nos planos.
+</details>
+
+<details>
+<summary><b>Algo parece quebrado. E agora?</b></summary>
+<br>
+
+O YouTube muda o site de tempos em tempos, e algumas contas recebem a mudança antes. [Abra um aviso](https://github.com/lavinialencar/unfeed/issues/new/choose) com uma foto da tela e a versão do seu macOS. Pode ser em português.
+</details>
+
+## Contribuir
+
+Aviso de erro, ideia e código são bem-vindos. O [CONTRIBUTING.md](CONTRIBUTING.md), em inglês, mostra como montar o app e onde fica cada parte.
 
 ## Créditos
 
-- Feito em cima do [Brisa](https://github.com/pinhoco/Brisa) do pinhoco (MIT), com o histórico dele guardado neste repositório.
-- Os trechos de patrocínio vêm do [SponsorBlock](https://sponsor.ajay.app/) e os títulos da comunidade vêm do [DeArrow](https://dearrow.ajay.app/), os dois com licença [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
-- As imagens mostram [Big Buck Bunny](https://peach.blender.org/), © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), e o canal do Blender.
+O Unfeed começou do [Brisa](https://github.com/pinhoco/Brisa) do pinhoco, com licença MIT, e guarda o histórico dele neste repositório. Os trechos de patrocínio vêm do [SponsorBlock](https://sponsor.ajay.app/) e os títulos da comunidade vêm do [DeArrow](https://dearrow.ajay.app/), os dois com licença [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
-## Licença
+O filme das imagens é o [Spring](https://studio.blender.org/projects/spring/), do Blender Studio, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). As outras capas e fotos de canal são dos seus criadores.
 
-[MIT](LICENSE)
+O Unfeed é um app não oficial. Não é afiliado, apoiado nem patrocinado pelo YouTube ou pelo Google. YouTube é marca do Google LLC.
+
+[Licença MIT](LICENSE)

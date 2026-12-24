@@ -1,0 +1,100 @@
+# Unfeed guide
+
+[Português](GUIDE.pt-BR.md)
+
+Every click, shortcut and setting. A shorter version lives inside the app: open Settings, then the guide.
+
+[On the video](#on-the-video) &nbsp; [Queue](#queue) &nbsp; [Channels](#channels) &nbsp; [Right-click](#right-click) &nbsp; [What gets hidden](#what-gets-hidden) &nbsp; [Languages](#languages) &nbsp; [Keyboard](#keyboard) &nbsp; [Links from other apps](#links-from-other-apps) &nbsp; [Backup](#backup)
+
+## On the video
+
+| Click | Large video | Miniplayer |
+|---|---|---|
+| 1 click | Play or pause | Back to full size |
+| 2 clicks | Full screen | Full screen |
+| 1 right-click | Menu | Menu |
+| 2 right-clicks | Picture in Picture | Picture in Picture |
+
+- The minus and plus next to the time change the speed by 0.25. Click the number to go back to 1x.
+- The two round arrows go 10 seconds back and forward.
+- When a video has chapters, click the chapter name to open the list beside the video.
+- The right-click menu can loop the video, copy the current frame, or copy a link to that moment.
+- Switching apps while a video plays turns on Picture in Picture. You can turn this off in Settings.
+
+## Queue
+
+Hover over a thumbnail and click the queue button, or right-click a video. The queue button in the toolbar opens the list:
+
+- drag to change the order
+- click the X to remove a video
+- click a thumbnail to play it
+
+The queue is saved when you quit.
+
+## Channels
+
+**Groups.** On the Channels page, click **New group**, click the channels you want and type a name. The group shows up as a filter there and at the top of Subscriptions. The + on a channel card adds it to a group later.
+
+**Remember for this channel.** Right-click the video to save the current speed, captions or quality for that channel only.
+
+**Hide a channel.** Right-click it. To bring it back, right-click the Home icon.
+
+## Right-click
+
+| On | You can |
+|---|---|
+| A video | Play next, play in the corner, add to the queue, save, copy the link |
+| A channel | See its newest videos, add it to a group, pin it, hide it |
+| A playlist | Play it, or add all of it to the queue |
+| A toolbar icon | Open shortcuts for that tab, such as pinned channels and recent playlists |
+
+## What gets hidden
+
+Shorts, Playables, posts and Hype are hidden from the start. A Shorts link opens as a regular video. These have a switch in Settings:
+
+| Setting | What it does |
+|---|---|
+| Show Shorts | Brings Shorts back, opened as regular videos |
+| Hide by word | Hides videos with those words in the title. Whole words only: `car` won't hide `cartoon` |
+| Original title | Shows the title the channel wrote, without automatic translation |
+| No clickbait titles | Removes all caps, emoji and "!!!", and uses the [DeArrow](https://dearrow.ajay.app/) community title when there is one in the same language |
+| Hide watched videos | Hides videos you have seen at least 90% of. History and playlists stay complete |
+| Hide members-only videos | Hides them from Home, Subscriptions and suggestions |
+| Skip sponsors | Skips segments marked by [SponsorBlock](https://sponsor.ajay.app/), with a Back button if you want to watch |
+
+Comments and recommendations can be turned off too.
+
+## Languages
+
+Pick a language for dubbing and one for captions in Settings. When a video is in another language, Unfeed turns on the dub. If there is no dub, it turns on captions.
+
+The app itself is in English, Portuguese and Spanish, and follows your Mac unless you choose one.
+
+## Keyboard
+
+| Shortcut | Action |
+|---|---|
+| ⌘1 to ⌘7 | Open the tabs |
+| ⌘F | Search |
+| ⌘[ and ⌘] | Back and forward |
+| ⌘R | Reload |
+| ⌘+, ⌘−, ⌘0 | Interface size |
+| ⌃⌘F | Window in full screen |
+| ⇧⌘K | Play or pause |
+| ⇧⌘N | Next in queue |
+| ⇧⌘L | Open the queue |
+| ⇧⌘M | Miniplayer |
+| ⇧⌘P | Picture in Picture |
+| ⇧⌘W | Close the video |
+
+To change any of them, open Settings, then Keyboard shortcuts.
+
+## Links from other apps
+
+Turn this on in Settings and YouTube links you click in other apps open in Unfeed. macOS asks you to confirm, because it works by making Unfeed the default browser. Every other link goes straight to the browser you used before. Links you click inside a browser stay in it.
+
+From Shortcuts or a script, `unfeed://watch?v=VIDEO_ID` opens a video.
+
+## Backup
+
+Settings can export your preferences, groups, queue and shortcuts to a file, and import that file on another Mac. Your Google session is not included.

@@ -1,0 +1,100 @@
+# Guia do Unfeed
+
+[English](GUIDE.md)
+
+Cada clique, atalho e ajuste. Uma versão curta fica dentro do app: abra os Ajustes, depois o guia.
+
+[No vídeo](#no-vídeo) &nbsp; [Fila](#fila) &nbsp; [Canais](#canais) &nbsp; [Botão direito](#botão-direito) &nbsp; [O que some](#o-que-some) &nbsp; [Línguas](#línguas) &nbsp; [Teclado](#teclado) &nbsp; [Links de outros apps](#links-de-outros-apps) &nbsp; [Cópia dos ajustes](#cópia-dos-ajustes)
+
+## No vídeo
+
+| Clique | Vídeo grande | Miniplayer |
+|---|---|---|
+| 1 clique | Toca ou pausa | Volta pro tamanho grande |
+| 2 cliques | Tela cheia | Tela cheia |
+| 1 clique direito | Menu | Menu |
+| 2 cliques direitos | Vídeo flutuante | Vídeo flutuante |
+
+- O menos e o mais ao lado do tempo mudam a velocidade de 0,25 em 0,25. Clique no número pra voltar a 1x.
+- As duas setas redondas voltam e avançam 10 segundos.
+- Quando o vídeo tem capítulos, clique no nome do capítulo pra abrir a lista do lado.
+- O menu do botão direito repete o vídeo, copia a foto do momento ou copia o link daquele ponto.
+- Trocar de app com um vídeo tocando liga o vídeo flutuante. Dá pra desligar nos Ajustes.
+
+## Fila
+
+Passe o mouse numa capa e clique no botão da fila, ou use o botão direito num vídeo. O botão da fila, no topo, abre a lista:
+
+- arraste pra mudar a ordem
+- clique no X pra tirar um vídeo
+- clique na capa pra tocar
+
+A fila fica guardada quando você fecha o app.
+
+## Canais
+
+**Grupos.** Na página Canais, clique em **Novo grupo**, marque os canais e escreva um nome. O grupo vira filtro ali e no topo das Inscrições. O + no cartão do canal põe ele num grupo depois.
+
+**Lembrar neste canal.** Botão direito no vídeo guarda a velocidade, a legenda ou a qualidade só pra aquele canal.
+
+**Esconder um canal.** Botão direito nele. Pra trazer de volta, botão direito no ícone do Início.
+
+## Botão direito
+
+| Em | Dá pra |
+|---|---|
+| Vídeo | Tocar em seguida, tocar no canto, pôr na fila, salvar, copiar o link |
+| Canal | Ver os vídeos mais novos, pôr num grupo, fixar, esconder |
+| Playlist | Tocar, ou pôr tudo na fila |
+| Ícone do topo | Abrir atalhos daquela aba, como canais fixados e últimas playlists |
+
+## O que some
+
+Shorts, Joguinhos, postagens e Hype já vêm escondidos. Link de Short abre como vídeo normal. Estes têm chave nos Ajustes:
+
+| Ajuste | O que faz |
+|---|---|
+| Mostrar Shorts | Traz os Shorts de volta, abertos como vídeo normal |
+| Esconder por palavra | Esconde vídeo com aquela palavra no título. Só palavra inteira: `gol` não esconde `golfe` |
+| Título original | Mostra o título que o canal escreveu, sem tradução automática |
+| Sem isca | Tira maiúsculas, emoji e "!!!", e usa o título da comunidade do [DeArrow](https://dearrow.ajay.app/) quando existe um na mesma língua |
+| Já vistos | Esconde vídeo que você viu pelo menos 90%. Histórico e playlists continuam inteiros |
+| Só de membros | Some do Início, das Inscrições e das sugestões |
+| Pular patrocínio | Pula os trechos marcados pelo [SponsorBlock](https://sponsor.ajay.app/), com um botão Voltar pra quem quiser ver |
+
+Comentários e recomendações também podem ser desligados.
+
+## Línguas
+
+Escolha nos Ajustes a língua da dublagem e a da legenda. Quando o vídeo está em outra língua, o Unfeed liga a dublagem. Se não houver, liga a legenda.
+
+O app está em português, inglês e espanhol, e segue a língua do Mac se você não escolher uma.
+
+## Teclado
+
+| Atalho | O que faz |
+|---|---|
+| ⌘1 a ⌘7 | Abre as abas |
+| ⌘F | Busca |
+| ⌘[ e ⌘] | Volta e avança |
+| ⌘R | Recarrega |
+| ⌘+, ⌘−, ⌘0 | Tamanho da interface |
+| ⌃⌘F | Janela em tela cheia |
+| ⇧⌘K | Toca ou pausa |
+| ⇧⌘N | Próximo da fila |
+| ⇧⌘L | Abre a fila |
+| ⇧⌘M | Miniplayer |
+| ⇧⌘P | Vídeo flutuante |
+| ⇧⌘W | Fecha o vídeo |
+
+Pra trocar qualquer um, abra os Ajustes, depois Atalhos de teclado.
+
+## Links de outros apps
+
+Ligue nos Ajustes, e link do YouTube clicado em outro app abre no Unfeed. O macOS pede confirmação, porque isso funciona pondo o Unfeed como navegador padrão. Os outros links vão direto pro navegador que você já usava. Link clicado dentro de um navegador fica nele.
+
+Pelos Atalhos do Mac ou por um script, `unfeed://watch?v=ID_DO_VIDEO` abre um vídeo.
+
+## Cópia dos ajustes
+
+Os Ajustes exportam preferências, grupos, fila e atalhos pra um arquivo, que você importa em outro Mac. O login do Google não vai junto.

@@ -1,145 +1,136 @@
-<p align="center"><img src="icon.png" width="128" alt="Unfeed icon"></p>
-<h1 align="center">Unfeed</h1>
-<p align="center"><b>A calm, native way to watch YouTube on your Mac.</b></p>
-<p align="center">
-  <a href="https://github.com/lavinialencar/unfeed/releases/latest">Download</a> ·
-  <a href="#install">Install</a> ·
-  <a href="#privacy">Privacy</a> ·
+<h1><img src="docs/hero.png" alt="Unfeed. YouTube, minus the noise. A small native app for your Mac. Open source and free."></h1>
+
+<p>
+  <a href="https://github.com/lavinialencar/unfeed/releases/latest"><b>Download</b></a> &nbsp;&nbsp;
+  <a href="#install">Install</a> &nbsp;&nbsp;
+  <a href="docs/GUIDE.md">Guide</a> &nbsp;&nbsp;
+  <a href="#questions">Questions</a> &nbsp;&nbsp;
   <a href="README.pt-BR.md">Português</a>
 </p>
 
-![A video playing in Unfeed, with the speed and skip buttons next to the time](docs/player.png)
+Unfeed opens YouTube in its own Mac window and leaves out Shorts, Playables, posts and Hype. Your subscriptions, playlists and history are all there, because it is your own YouTube account.
 
-Unfeed is a small macOS app written in Swift. It opens YouTube in a clean window, without Shorts, Playables or Hype, and adds what the site is missing: a queue that survives a restart, channel groups, and settings remembered per channel. It uses the web engine that ships with macOS, so there is no bundled browser and the download is under 3 MB.
+It is written in Swift and uses the web engine that already comes with macOS. The download is 2.2 MB.
 
-> Unofficial app. Not affiliated with, endorsed by or sponsored by YouTube or Google. YouTube is a trademark of Google LLC.
+## Keep watching while you browse
 
-## What it does
+![A YouTube channel page in Unfeed, with a video still playing in the bottom corner](docs/miniplayer.png)
 
-### A quieter page
-- No Shorts, Playables, posts or Hype in Home, search and channels. A Shorts link opens as a regular video.
-- Hide any video by a word in its title. Whole words only: `car` won't hide `cartoon`.
-- Hide a channel with a right-click.
-- Turn comments and recommendations off.
+Open another page and the video moves to the corner. Leave the app and it floats above your other windows. Click the X when you are done with it.
 
-### Your channels, your way
-- **Channel groups.** On the Channels page, click New group, pick the channels and give it a name. The group becomes a filter there and at the top of Subscriptions. The same page has search, sorting and an unsubscribe button on every card.
-- **Remember for this channel.** Speed, captions and quality can be saved for a single channel.
-- **Original titles.** YouTube translates video titles on its own. Unfeed shows what the channel wrote.
-- **No clickbait.** Titles lose the all caps, emoji and "!!!". When the [DeArrow](https://dearrow.ajay.app/) community has written a better title in the same language, that one is used. Hover over a title to see the original.
-- **Hide what you don't need.** Videos you have watched and members-only videos disappear from Home, Subscriptions and suggestions. Each one has its own switch in Settings.
-- **Skip sponsors.** Off until you turn it on. Segments marked by the SponsorBlock community are skipped, with a Back button if you want to watch them.
+## Sort your channels into groups
 
-### A better player
+![Creating a group called Space with four channels selected](docs/groups.png)
 
-![Browsing a channel while the video keeps playing in the corner](docs/miniplayer.png)
+Pick the channels, name the group, and it becomes a filter at the top of your subscriptions. The same page lets you search, sort and unsubscribe.
 
-- **Queue** you can reorder by dragging. It is still there after you quit.
-- **Miniplayer** that keeps playing in the corner while you browse.
-- **Picture in Picture** when you leave the app.
-- Speed in steps of 0.25, plus 10 seconds back and forward, right next to the time.
-- Default quality, dubbing and captions. For a video in another language, Unfeed turns on the dub you picked, or captions if there is no dub.
-- **Chapters** open as a list beside the video.
-- Copy the current frame, or a link to the exact moment.
+## Jump to the part you want
 
-### At home on the Mac
+![Chapters listed beside a Blender video](docs/chapters.png)
 
-<img src="docs/settings.png" width="420" alt="Unfeed settings: hide by word, original titles, hide watched videos, quality, dubbing and captions">
+Chapters open as a list beside the video. Speed and 10-second skips sit next to the time, so you don't have to open a menu for them.
 
-- Right-click menus on videos, channels, playlists and tabs.
-- YouTube links clicked in other apps can open here. Turn it on in Settings: macOS asks you to confirm, and every other link still goes to your browser. Links clicked inside a browser stay in it.
-- Keyboard shortcuts you can change.
-- Export settings, groups, queue and shortcuts to a file, and import them on another Mac.
-- YouTube Music in its own tab.
-- Light and dark themes, and the system's glass toolbar on macOS 26.
-- English, Portuguese and Spanish.
+## Line up what's next, hide what you don't want
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/queue.png" alt="The queue with six Blender films, each with a drag handle and a remove button"></td>
+    <td width="50%"><img src="docs/settings.png" alt="Settings with switches for Shorts, clickbait titles, watched videos and members-only videos"></td>
+  </tr>
+  <tr>
+    <td valign="top"><b>The queue stays.</b> Drag to reorder it. Quit the app, and it is still there tomorrow.</td>
+    <td valign="top"><b>You choose what goes.</b> Hide videos by word, videos you have watched, members-only videos, comments and recommendations.</td>
+  </tr>
+</table>
+
+## And also
+
+- **Settings per channel.** Watch one channel at 1.5x and another with captions. Unfeed remembers.
+- **Calmer titles.** No automatic translation, no all caps, no emoji. Hover to see the original.
+- **Dubbing and captions** in the language you pick, turned on by themselves when a video is in another language.
+- **Sponsor skipping** with [SponsorBlock](https://sponsor.ajay.app/). Off until you turn it on.
+- **YouTube links** from Mail, Messages and other apps can open here.
+- **Right-click menus** and **keyboard shortcuts** you can change.
+- **Backup.** Export your settings, groups and queue to a file, and import them on another Mac.
+- In English, Portuguese and Spanish, with light and dark themes.
+
+The [guide](docs/GUIDE.md) covers every click, shortcut and setting.
 
 ## Install
 
-You need macOS 13 or later, on Apple Silicon or Intel.
+Unfeed runs on macOS 13 or later, on Apple Silicon and Intel.
 
-### Download
-
-1. Get `Unfeed-1.0.0.zip` from the [latest release](https://github.com/lavinialencar/unfeed/releases/latest), unzip it and move Unfeed to Applications.
-2. Open it. macOS will say it can't verify the app, because Unfeed has no paid Apple signature.
-3. Go to System Settings, then Privacy & Security, and click **Open Anyway**. You only do this once.
-
-### Build it yourself
-
-Install Apple's command line tools with `xcode-select --install`, then:
+**With Homebrew**
 
 ```bash
-git clone https://github.com/lavinialencar/unfeed.git
-cd unfeed
-./build.sh
+brew tap lavinialencar/unfeed https://github.com/lavinialencar/unfeed
+brew install --cask lavinialencar/unfeed/unfeed
 ```
 
-It builds the app, installs it in `/Applications` and opens it. An app built on your own Mac skips the warning above.
+**By hand**
 
-## Clicks and shortcuts
+Download the zip from the [latest release](https://github.com/lavinialencar/unfeed/releases/latest), unzip it and move Unfeed to Applications.
 
-| On the video | |
-|---|---|
-| 1 click | Play or pause |
-| 2 clicks | Full screen |
-| 1 right-click | Menu |
-| 2 right-clicks | Picture in Picture |
+**The first time you open it**
 
-On the miniplayer, 1 click brings the video back to full size. The other three work the same.
+macOS will say it can't verify Unfeed, because the app doesn't have Apple's paid signature. Open System Settings, then Privacy & Security, and click **Open Anyway**. You only do this once.
 
-| Keyboard | |
-|---|---|
-| ⌘1 to ⌘7 | Open the tabs |
-| ⌘F | Search |
-| ⌘[ and ⌘] | Back and forward |
-| ⌘R | Reload |
-| ⌘+ ⌘− ⌘0 | Interface size |
-| ⇧⌘K | Play or pause |
-| ⇧⌘N, ⇧⌘L | Next in queue, open queue |
-| ⇧⌘M, ⇧⌘P | Miniplayer, Picture in Picture |
-| ⇧⌘W | Close the video |
+If you prefer, [build it from source](CONTRIBUTING.md#build-it) with one command.
 
-To change any of them, open Settings, then Keyboard shortcuts. `unfeed://watch?v=ID` opens a video from Shortcuts or a script.
+## Questions
 
-## Privacy
+<details>
+<summary><b>Does it block ads?</b></summary>
+<br>
 
-- There is no Unfeed server, and no analytics.
-- You sign in to Google inside the app. The session stays on your Mac.
-- Groups, queue, hidden channels and per-channel settings stay on your Mac.
-- Skip sponsors is off by default. When on, it asks `sponsor.ajay.app` about the video you open. It sends only the first 4 characters of a hash of the video ID, never the ID itself.
-- Original titles asks YouTube itself for the title of the videos on the page, without your account or cookies. You can turn it off in Settings.
-- No clickbait is on by default. It asks `sponsor.ajay.app` for DeArrow titles for the videos on the page, also with only the first 4 characters of a hash. Capitals and emoji are cleaned up on your Mac. You can turn it off in Settings.
-- The list of videos you have watched here stays on your Mac.
+No. Unfeed leaves YouTube's ads alone. Sponsor skipping is a different thing: it jumps over the paid segments that creators record inside their videos.
+</details>
 
-## How it is built
+<details>
+<summary><b>Is it safe to sign in to my Google account?</b></summary>
+<br>
 
-| File | What is in it |
-|---|---|
-| `Sources/main.swift` | Window, toolbar and tabs |
-| `Sources/Player.swift` | Player, miniplayer, queue and settings |
-| `Sources/Groups.swift` | Channel groups, per-channel memory, hidden words, sponsors |
-| `Sources/CalmTitles.swift` | Original and calmer titles, watched videos |
-| `Sources/Links.swift` | YouTube links from other apps |
-| `Sources/Shortcuts.swift` | Keyboard shortcuts |
-| `Sources/Backup.swift` | Export and import |
-| `Sources/Menus.swift`, `Sources/Guide.swift` | Right-click menus and the guide |
-| `Sources/Strings.swift` | Every text, in three languages |
-| `web/style.css`, `web/page.js` | Styles and rules applied to the page |
+You sign in on Google's own page, and the session is stored on your Mac by macOS. Unfeed has no server to send it to. You can also use the app signed out. The code is all here if you want to check.
+</details>
 
-YouTube changes its site from time to time. When something breaks, the fix is usually in `web/`.
+<details>
+<summary><b>What leaves my Mac?</b></summary>
+<br>
 
-To add a language, add a column in `Sources/Strings.swift`. The Portuguese text is the key for each line. Code identifiers are in Portuguese too, with comments in English.
+Unfeed has no server and no analytics. Your groups, queue, hidden channels and watched list stay on your Mac. Besides YouTube and Google, the app talks to one service:
 
-## Credits
+| Feature | Asks | Sends | Default |
+|---|---|---|---|
+| No clickbait titles | sponsor.ajay.app | First 4 characters of a hash of the video ID | On |
+| Skip sponsors | sponsor.ajay.app | First 4 characters of a hash of the video ID | Off |
 
-- Unfeed started from [Brisa](https://github.com/pinhoco/Brisa) by pinhoco (MIT), and its history is kept in this repository.
-- Sponsor segments come from [SponsorBlock](https://sponsor.ajay.app/) and community titles from [DeArrow](https://dearrow.ajay.app/), both licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
-- The screenshots show [Big Buck Bunny](https://peach.blender.org/), © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), and the Blender channel.
+Original titles come from YouTube, asked without your account or cookies. Each of the three has a switch in Settings.
+</details>
+
+<details>
+<summary><b>Can I download videos with it?</b></summary>
+<br>
+
+No, and it is not planned.
+</details>
+
+<details>
+<summary><b>Something looks broken. What now?</b></summary>
+<br>
+
+YouTube changes its site from time to time, and some accounts get the change first. [Open an issue](https://github.com/lavinialencar/unfeed/issues/new/choose) with a screenshot and your macOS version.
+</details>
 
 ## Contributing
 
-Bug reports and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+Bug reports, ideas and pull requests are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) shows how to build the app and where each part of the code lives.
 
-## License
+## Credits
 
-[MIT](LICENSE)
+Unfeed started from [Brisa](https://github.com/pinhoco/Brisa) by pinhoco, under the MIT license, and keeps its history in this repository. Sponsor segments come from [SponsorBlock](https://sponsor.ajay.app/) and community titles from [DeArrow](https://dearrow.ajay.app/), both [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+
+The film in the images is [Spring](https://studio.blender.org/projects/spring/) by Blender Studio, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Other thumbnails and channel pictures belong to their creators.
+
+Unfeed is an unofficial app. It is not affiliated with, endorsed by or sponsored by YouTube or Google. YouTube is a trademark of Google LLC.
+
+[MIT license](LICENSE)

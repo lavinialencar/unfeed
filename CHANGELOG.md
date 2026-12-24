@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Homebrew install
+- New README, images and a full guide
+
 ## 1.0.0
 
 First release as Unfeed, built on Brisa 1.2.1.

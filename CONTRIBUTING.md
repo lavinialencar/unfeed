@@ -4,11 +4,44 @@
 
 Open an issue with your macOS version, the Unfeed version (Unfeed menu, then About) and the steps that cause it. If it happens on one video, include the link. YouTube tests changes on some accounts first, so a screenshot helps a lot.
 
-## Change the code
+## Build it
 
-1. Install Apple's command line tools: `xcode-select --install`.
-2. Edit the files in `Sources/` and `web/`. There are no dependencies and no Xcode project.
-3. Run `./build.sh` to build, install and open the app.
+You need Apple's command line tools (`xcode-select --install`). There are no dependencies and no Xcode project.
+
+```bash
+git clone https://github.com/lavinialencar/unfeed.git
+cd unfeed
+./build.sh
+```
+
+This builds the app, installs it in `/Applications` and opens it. An app built on your own Mac skips the macOS warning.
+
+| Option | What it does |
+|---|---|
+| `--no-open` | Installs without opening |
+| `--no-quit` | Installs without closing the Unfeed that is running |
+| `--package` | Only creates the zip in `dist/` |
+
+## Find your way around
+
+| File | What is in it |
+|---|---|
+| `Sources/main.swift` | Window, toolbar and tabs |
+| `Sources/Player.swift` | Player, miniplayer, queue and settings |
+| `Sources/Groups.swift` | Channel groups, per-channel memory, hidden words, sponsors |
+| `Sources/CalmTitles.swift` | Original and calmer titles, watched videos |
+| `Sources/Links.swift` | YouTube links from other apps |
+| `Sources/Shortcuts.swift` | Keyboard shortcuts |
+| `Sources/Backup.swift` | Export and import |
+| `Sources/Menus.swift`, `Sources/Guide.swift` | Right-click menus and the guide |
+| `Sources/Strings.swift` | Every text, in three languages |
+| `web/style.css`, `web/page.js` | Styles and rules applied to the YouTube page |
+
+When YouTube changes its site and something breaks, the fix is usually in `web/`.
+
+To add a language, add a column in `Sources/Strings.swift`. The Portuguese text is the key for each line.
+
+## Send a pull request
 
 What helps a pull request get merged:
 
