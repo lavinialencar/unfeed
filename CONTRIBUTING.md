@@ -32,6 +32,8 @@ This builds the app, installs it in `/Applications` and opens it. An app built o
 | `Sources/CalmTitles.swift` | Original and calmer titles, watched videos |
 | `Sources/AdBlock.swift`, `ublock.sh` | Loading uBlock Origin Lite, and which version of it |
 | `Sources/Downloads.swift` | Downloads through yt-dlp, the download window and its list |
+| `Sources/Transcript.swift` | Turning captions into text, timed text or SRT |
+| `Sources/Welcome.swift` | The screens of the first open |
 | `Sources/Rest.swift` | Tabs at rest, memory, and the player kept for the next video |
 | `Sources/Links.swift` | YouTube links from other apps |
 | `Sources/Shortcuts.swift` | Keyboard shortcuts |
@@ -39,6 +41,9 @@ This builds the app, installs it in `/Applications` and opens it. An app built o
 | `Sources/Menus.swift`, `Sources/Guide.swift` | Right-click menus and the guide |
 | `Sources/Strings.swift` | Every text, in three languages |
 | `web/style.css`, `web/page.js` | Styles and rules applied to the YouTube page |
+| `Resources/` | App icon and `Info.plist` |
+| `docs/` | The guide and the images |
+| `Casks/unfeed.rb` | The Homebrew cask |
 
 When YouTube changes its site and something breaks, the fix is usually in `web/`.
 

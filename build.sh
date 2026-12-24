@@ -8,8 +8,8 @@
 set -e
 HERE="$(cd "$(dirname "$0")" && pwd)"
 NAME="Unfeed"
-VERSION=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$HERE/Info.plist")
-BUNDLE_ID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$HERE/Info.plist")
+VERSION=$(/usr/libexec/PlistBuddy -c "Print CFBundleShortVersionString" "$HERE/Resources/Info.plist")
+BUNDLE_ID=$(/usr/libexec/PlistBuddy -c "Print CFBundleIdentifier" "$HERE/Resources/Info.plist")
 # optional and ignored by git: a local build that keeps the data of another bundle identifier
 if [[ -f "$HERE/.bundle-id" && "$*" != *--package* ]]; then BUNDLE_ID=$(<"$HERE/.bundle-id"); fi
 "$HERE/ublock.sh"
@@ -20,7 +20,7 @@ RES="$APP/Contents/Resources"
 mkdir -p "$APP/Contents/MacOS" "$RES"/{en,pt-BR,es}.lproj
 ditto "$HERE/.ublock" "$RES/ublock"
 cp "$HERE/web/style.css" "$HERE/web/page.js" "$RES/"
-cp "$HERE/Info.plist" "$APP/Contents/Info.plist"
+cp "$HERE/Resources/Info.plist" "$APP/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c "Set CFBundleIdentifier $BUNDLE_ID" "$APP/Contents/Info.plist"
 # one folder per language: macOS uses them to translate its own texts (Window menu, About panel)
 touch "$RES"/{en,pt-BR,es}.lproj/InfoPlist.strings
@@ -28,9 +28,9 @@ touch "$RES"/{en,pt-BR,es}.lproj/InfoPlist.strings
 # icon (the two smallest sizes use a version with a larger cube)
 SET="$WORK/icon.iconset"; mkdir -p "$SET"
 for t in 16 32 128 256 512; do
-  one="$HERE/icon.png"; two="$HERE/icon.png"
-  (( t <= 32 )) && one="$HERE/icon-small.png"
-  (( t == 16 )) && two="$HERE/icon-small.png"
+  one="$HERE/Resources/icon.png"; two="$HERE/Resources/icon.png"
+  (( t <= 32 )) && one="$HERE/Resources/icon-small.png"
+  (( t == 16 )) && two="$HERE/Resources/icon-small.png"
   sips -z $t $t "$one" --out "$SET/icon_${t}x${t}.png" >/dev/null
   sips -z $((t*2)) $((t*2)) "$two" --out "$SET/icon_${t}x${t}@2x.png" >/dev/null
 done
