@@ -594,7 +594,9 @@ extension Janela {
       }
     case "boasvindas":   // abrir, ver (step and texts), clicar <button text>
       func todas(_ v: NSView) -> [NSView] { [v] + v.subviews.flatMap(todas) }
-      if q[1] == "abrir" { abrirBoasVindas() } else if q[1].hasPrefix("clicar ") {
+      if q[1] == "abrir" { abrirBoasVindas() } else if q[1] == "ajustes" {   // the button in Settings
+        abrirAjustes(); (ajustesJanela?.window?.contentView).map(todas)?.compactMap { $0 as? BotaoComAcao }.first { $0.title == tr("Ver") }?.performClick(nil)
+      } else if q[1].hasPrefix("clicar ") {
         if let b = boasVindas.flatMap({ todas($0).compactMap { $0 as? NSButton }.last { $0.title == String(q[1].dropFirst(7)) } }) { b.performClick(nil) } else { saida = "sem botao"; break }
       }
       saida = boasVindas.map { v in "passo \(v.passo) barra=\(window?.toolbar?.isVisible ?? false) " + todas(v).compactMap { ($0 as? NSButton)?.title ?? ($0 as? NSTextField)?.stringValue }.filter { !$0.isEmpty }.joined(separator: " | ") } ?? "fechada barra=\(window?.toolbar?.isVisible ?? false) \(web.url?.host ?? "")"

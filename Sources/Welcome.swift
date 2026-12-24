@@ -146,6 +146,7 @@ extension Janela {
     guard boasVindas == nil, let w = window else { return }
     if cinema { sairCinema() }
     if abaAtual == ABA_MUSICA { abrir(SITE + "/") }
+    todasPaginas.forEach(pausarVideos)   // nothing plays behind it
     let v = BoasVindas(self)
     fundo.addSubview(v, positioned: .below, relativeTo: alca)
     boasVindas = v; w.toolbar?.isVisible = false; v.frame = fundo.bounds
