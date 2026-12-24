@@ -1,104 +1,145 @@
-# Brisa
+<p align="center"><img src="icon.png" width="128" alt="Unfeed icon"></p>
+<h1 align="center">Unfeed</h1>
+<p align="center"><b>A calm, native way to watch YouTube on your Mac.</b></p>
+<p align="center">
+  <a href="https://github.com/lavinialencar/unfeed/releases/latest">Download</a> ·
+  <a href="#install">Install</a> ·
+  <a href="#privacy">Privacy</a> ·
+  <a href="README.pt-BR.md">Português</a>
+</p>
 
-**Um feed realmente seu. Focado nos conteúdos que você se inscreveu pra assistir.**
+![A video playing in Unfeed, with the speed and skip buttons next to the time](docs/player.png)
 
-Um jeito calmo de assistir YouTube no Mac.
+Unfeed is a small macOS app written in Swift. It opens YouTube in a clean window, without Shorts, Playables or Hype, and adds what the site is missing: a queue that survives a restart, channel groups, and settings remembered per channel. It uses the web engine that ships with macOS, so there is no bundled browser and the download is under 3 MB.
 
-![O Brisa aberto nas Inscrições: grade com os vídeos mais novos dos canais assinados](docs/inscricoes.png)
+> Unofficial app. Not affiliated with, endorsed by or sponsored by YouTube or Google. YouTube is a trademark of Google LLC.
 
-O Brisa é um app nativo do macOS que abre o YouTube numa janela limpa, no estilo dos apps da Apple: a página inicial é o feed das suas inscrições, os Shorts não aparecem e o vídeo ganha espaço. No macOS 26, a barra de cima usa o Liquid Glass do sistema.
+## What it does
 
-> O Brisa não é afiliado ao YouTube nem ao Google. YouTube é marca do Google LLC. O app mostra o site do YouTube, com a sua conta, dentro de uma janela própria.
+### A quieter page
+- No Shorts, Playables, posts or Hype in Home, search and channels. A Shorts link opens as a regular video.
+- Hide any video by a word in its title. Whole words only: `car` won't hide `cartoon`.
+- Hide a channel with a right-click.
+- Turn comments and recommendations off.
 
-## O que ele faz
+### Your channels, your way
+- **Channel groups.** On the Channels page, click New group, pick the channels and give it a name. The group becomes a filter there and at the top of Subscriptions. The same page has search, sorting and an unsubscribe button on every card.
+- **Remember for this channel.** Speed, captions and quality can be saved for a single channel.
+- **Original titles.** YouTube translates video titles on its own. Unfeed shows what the channel wrote.
+- **No clickbait.** Titles lose the all caps, emoji and "!!!". When the [DeArrow](https://dearrow.ajay.app/) community has written a better title in the same language, that one is used. Hover over a title to see the original.
+- **Hide what you don't need.** Videos you have watched and members-only videos disappear from Home, Subscriptions and suggestions. Each one has its own switch in Settings.
+- **Skip sponsors.** Off until you turn it on. Segments marked by the SponsorBlock community are skipped, with a Back button if you want to watch them.
 
-- **Seu feed primeiro.** O app já abre nos vídeos dos canais que você assina, em ordem de data, do mais novo pro mais antigo, sem a seção "Mais relevantes" no meio.
-- **Sem Shorts.** Eles somem das listas, das buscas e dos canais. Link de Short abre como vídeo normal.
-- **Abas na barra de cima:** Inscrições, Assistir mais tarde, Indicações (a página inicial do YouTube), Histórico, Playlists, Canais e Música. Dá pra esconder as que você não usa.
-- **YouTube Music numa aba.** A aba Música abre o YouTube Music com a mesma conta, já logado. A música continua tocando enquanto você navega pelas outras abas, e a busca da barra procura no Music quando ele está aberto.
-- **Página do vídeo arejada:** player de borda a borda, no formato do vídeo, com descrição e comentários embaixo e as recomendações ao lado. As recomendações podem ser desligadas, pra ficar só o player e os comentários.
-- **Modo cinema** (⌘⇧C): só o vídeo na janela, com controles em vidro que somem sozinhos.
-- **Grade que se adapta à janela:** de 1 a 6 colunas, conforme a largura.
-- **Tema claro e escuro**, e **zoom da interface** com ⌘+ e ⌘−.
-- **Português, inglês e espanhol.** O app segue o idioma do Mac. Nos ajustes dá pra escolher outro, e aí os botões do YouTube e do YouTube Music mudam junto.
-- **Pré-carregamento das abas** (opcional): as abas carregam por trás e a troca fica instantânea. Cada aba carregada usa uns 400 a 650 MB de memória, por isso vem desligado.
-- **Sua conta fica no seu Mac.** O login é feito com a sua conta do Google, dentro do app, e fica salvo só no seu computador. O Brisa não coleta nem envia dado nenhum.
+### A better player
 
-## Instalar
+![Browsing a channel while the video keeps playing in the corner](docs/miniplayer.png)
 
-Precisa de macOS 13 (Ventura) ou mais novo. Funciona em Mac com chip Apple e com Intel.
+- **Queue** you can reorder by dragging. It is still there after you quit.
+- **Miniplayer** that keeps playing in the corner while you browse.
+- **Picture in Picture** when you leave the app.
+- Speed in steps of 0.25, plus 10 seconds back and forward, right next to the time.
+- Default quality, dubbing and captions. For a video in another language, Unfeed turns on the dub you picked, or captions if there is no dub.
+- **Chapters** open as a list beside the video.
+- Copy the current frame, or a link to the exact moment.
 
-### Pelo Homebrew
+### At home on the Mac
+
+<img src="docs/settings.png" width="420" alt="Unfeed settings: hide by word, original titles, hide watched videos, quality, dubbing and captions">
+
+- Right-click menus on videos, channels, playlists and tabs.
+- YouTube links clicked in other apps can open here. Turn it on in Settings: macOS asks you to confirm, and every other link still goes to your browser. Links clicked inside a browser stay in it.
+- Keyboard shortcuts you can change.
+- Export settings, groups, queue and shortcuts to a file, and import them on another Mac.
+- YouTube Music in its own tab.
+- Light and dark themes, and the system's glass toolbar on macOS 26.
+- English, Portuguese and Spanish.
+
+## Install
+
+You need macOS 13 or later, on Apple Silicon or Intel.
+
+### Download
+
+1. Get `Unfeed-1.0.0.zip` from the [latest release](https://github.com/lavinialencar/unfeed/releases/latest), unzip it and move Unfeed to Applications.
+2. Open it. macOS will say it can't verify the app, because Unfeed has no paid Apple signature.
+3. Go to System Settings, then Privacy & Security, and click **Open Anyway**. You only do this once.
+
+### Build it yourself
+
+Install Apple's command line tools with `xcode-select --install`, then:
 
 ```bash
-brew tap pinhoco/brisa
-brew trust --cask pinhoco/brisa/brisa
-brew install --cask brisa
+git clone https://github.com/lavinialencar/unfeed.git
+cd unfeed
+./build.sh
 ```
 
-O segundo comando diz ao Homebrew que você confia na receita do Brisa (o Homebrew pede isso pra receita que não é da lista oficial dele). Pra atualizar depois: `brew upgrade --cask brisa`. Na primeira abertura vale o mesmo aviso do macOS explicado abaixo.
+It builds the app, installs it in `/Applications` and opens it. An app built on your own Mac skips the warning above.
 
-### Baixar o app pronto
+## Clicks and shortcuts
 
-1. Baixe o `Brisa-<versão>.zip` na página de [versões](../../releases).
-2. Abra o zip e arraste o **Brisa** pra pasta **Aplicativos**.
-3. Na primeira vez, o macOS avisa que o app é de um desenvolvedor não identificado (o app não tem a assinatura paga da Apple). Pra liberar: tente abrir o app uma vez, depois vá em **Ajustes do Sistema > Privacidade e Segurança** e clique em **Abrir Mesmo Assim**.
-
-Se preferir pelo Terminal:
-
-```bash
-xattr -dr com.apple.quarantine /Applications/Brisa.app
-```
-
-### Montar a partir do código
-
-Precisa das ferramentas de linha de comando do Xcode (`xcode-select --install`).
-
-```bash
-git clone https://github.com/pinhoco/Brisa.git
-cd Brisa
-./montar.sh
-```
-
-O app é montado, instalado em `/Applications` e aberto. App montado no próprio Mac não passa pelo aviso do macOS.
-
-## Atalhos
-
-| Atalho | O que faz |
+| On the video | |
 |---|---|
-| ⌘1 a ⌘7 | Abre as abas, na ordem da barra |
-| ⌘F ou ⌘L | Busca |
-| ⌘[ e ⌘] | Voltar e avançar |
-| ⌘R | Recarregar |
-| ⌘⇧C | Modo cinema |
-| ⌘+ ⌘− ⌘0 | Aumentar, diminuir e voltar o tamanho da interface |
-| ⌃⌘F | Tela cheia |
+| 1 click | Play or pause |
+| 2 clicks | Full screen |
+| 1 right-click | Menu |
+| 2 right-clicks | Picture in Picture |
 
-No modo cinema: espaço pausa, ← e → pulam 10 segundos, Esc sai e clique duplo põe em tela cheia.
+On the miniplayer, 1 click brings the video back to full size. The other three work the same.
 
-## Ajustes
+| Keyboard | |
+|---|---|
+| ⌘1 to ⌘7 | Open the tabs |
+| ⌘F | Search |
+| ⌘[ and ⌘] | Back and forward |
+| ⌘R | Reload |
+| ⌘+ ⌘− ⌘0 | Interface size |
+| ⇧⌘K | Play or pause |
+| ⇧⌘N, ⇧⌘L | Next in queue, open queue |
+| ⇧⌘M, ⇧⌘P | Miniplayer, Picture in Picture |
+| ⇧⌘W | Close the video |
 
-No botão da sua foto, no canto direito da barra, ficam os **Ajustes do app**: abas na barra, tema, idioma, recomendações ao lado dos comentários, tamanho da interface e pré-carregamento das abas.
+To change any of them, open Settings, then Keyboard shortcuts. `unfeed://watch?v=ID` opens a video from Shortcuts or a script.
 
-## Como é feito (pra quem quer mexer)
+## Privacy
 
-- `fonte/main.swift`: a janela, a barra de cima, os menus, uma página por aba e o pré-carregamento.
-- `fonte/Textos.swift`: os textos do app em português, inglês e espanhol. Pra traduzir pra outro idioma, é só acrescentar uma coluna.
-- `web/estilo.css`: o visual que vai por cima do YouTube.
-- `web/tela.js`: as regras dentro da página (sem Shorts, modo teatro, modo cinema, troca de tema).
-- `montar.sh`: compila pra Intel e Apple Silicon e instala. Com `--pacote`, gera o `.zip` em `dist/`.
-- `homebrew.sh`: depois de publicar uma versão, atualiza a receita do Homebrew (repositório `homebrew-brisa`).
+- There is no Unfeed server, and no analytics.
+- You sign in to Google inside the app. The session stays on your Mac.
+- Groups, queue, hidden channels and per-channel settings stay on your Mac.
+- Skip sponsors is off by default. When on, it asks `sponsor.ajay.app` about the video you open. It sends only the first 4 characters of a hash of the video ID, never the ID itself.
+- Original titles asks YouTube itself for the title of the videos on the page, without your account or cookies. You can turn it off in Settings.
+- No clickbait is on by default. It asks `sponsor.ajay.app` for DeArrow titles for the videos on the page, also with only the first 4 characters of a hash. Capitals and emoji are cleaned up on your Mac. You can turn it off in Settings.
+- The list of videos you have watched here stays on your Mac.
 
-O YouTube muda o site de tempos em tempos. Quando algo quebrar, quase sempre o conserto é no `estilo.css` ou no `tela.js`.
+## How it is built
 
-Pra testar sem mexer na tela, abra o app com `open --env YT_DEPURAR=<pasta> /Applications/Brisa.app`. Nessa pasta, um `comando.js` roda na página e a resposta vai pra `resultado.txt`, um arquivo vazio `foto` vira `foto.png` da página, e `ir.txt` abre o endereço escrito nele.
+| File | What is in it |
+|---|---|
+| `Sources/main.swift` | Window, toolbar and tabs |
+| `Sources/Player.swift` | Player, miniplayer, queue and settings |
+| `Sources/Groups.swift` | Channel groups, per-channel memory, hidden words, sponsors |
+| `Sources/CalmTitles.swift` | Original and calmer titles, watched videos |
+| `Sources/Links.swift` | YouTube links from other apps |
+| `Sources/Shortcuts.swift` | Keyboard shortcuts |
+| `Sources/Backup.swift` | Export and import |
+| `Sources/Menus.swift`, `Sources/Guide.swift` | Right-click menus and the guide |
+| `Sources/Strings.swift` | Every text, in three languages |
+| `web/style.css`, `web/page.js` | Styles and rules applied to the page |
 
-## Licença
+YouTube changes its site from time to time. When something breaks, the fix is usually in `web/`.
 
-[MIT](LICENSE). Use, copie e modifique à vontade.
+To add a language, add a column in `Sources/Strings.swift`. The Portuguese text is the key for each line. Code identifiers are in Portuguese too, with comments in English.
 
----
+## Credits
 
-### In English
+- Unfeed started from [Brisa](https://github.com/pinhoco/Brisa) by pinhoco (MIT), and its history is kept in this repository.
+- Sponsor segments come from [SponsorBlock](https://sponsor.ajay.app/) and community titles from [DeArrow](https://dearrow.ajay.app/), both licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+- The screenshots show [Big Buck Bunny](https://peach.blender.org/), © Blender Foundation, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/), and the Blender channel.
 
-Brisa (Portuguese for "breeze") is a calm, minimal, native macOS app for watching YouTube, with a YouTube Music tab. A feed that's truly yours, focused on the channels you subscribed to: it opens on your Subscriptions feed, hides Shorts, gives videos a clean edge-to-edge player and uses the system's Liquid Glass toolbar on macOS 26. Available in English, Portuguese and Spanish: it follows your Mac's language, and you can pick another one in the app settings (YouTube's own buttons switch too). Your Google login stays on your Mac; the app collects nothing. Requires macOS 13 or later (Apple Silicon and Intel). Install it with Homebrew (`brew tap pinhoco/brisa`, `brew trust --cask pinhoco/brisa/brisa`, `brew install --cask brisa`), download the zip from Releases, or build it with `./montar.sh`. Not affiliated with YouTube or Google. MIT license.
+## Contributing
+
+Bug reports and pull requests are welcome. Start with [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE)

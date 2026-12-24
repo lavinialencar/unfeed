@@ -1,0 +1,28 @@
+name: Bug report
+description: Something broke or looks wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the steps, and the video link if it happens on one video.
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Unfeed version
+      description: Unfeed menu, then About
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+    validations:
+      required: true
+  - type: textarea
+    id: shot
+    attributes:
+      label: Screenshot

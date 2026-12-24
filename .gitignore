@@ -1,11 +1,14 @@
-# o que o montar.sh gera
+# built by build.sh
 dist/
 *.app
 
-# do macOS
+# local bundle identifier (see build.sh)
+.bundle-id
+
+# macOS
 .DS_Store
 
-# nunca subir chaves, senhas ou credenciais (proteção contra envio por engano)
+# never commit keys or credentials
 .env
 .env.*
 *.pem

@@ -1,0 +1,14 @@
+# Changelog
+
+## 1.0.0
+
+First release as Unfeed, built on Brisa 1.2.1.
+
+- One player with a miniplayer, Picture in Picture and a queue that survives a restart
+- Channel groups and a Channels page with search, sorting and unsubscribe
+- Speed, captions and quality remembered per channel
+- Original titles, calmer titles, and hiding by word, watched and members-only
+- Sponsor skipping with SponsorBlock, off by default
+- Chapter list beside the video
+- Right-click menus and keyboard shortcuts you can change
+- YouTube links from other apps, and export and import of settings
