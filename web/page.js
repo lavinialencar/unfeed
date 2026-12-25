@@ -868,7 +868,8 @@
   };
   function sairDaSelecao() {
     if (!selecao) return;
-    clearInterval(relogioSel); selecao = null; barraSel.remove(); barraSel = null;
+    clearInterval(relogioSel); selecao = null;
+    const barra = barraSel; barraSel = null; barra.classList.add('sai'); setTimeout(() => barra.remove(), 160);
     document.documentElement.removeAttribute('tela-selecionando');
     document.querySelectorAll('[tela-video]').forEach((c) => { c.removeAttribute('tela-video'); c.removeAttribute('tela-sel'); });
   }
@@ -1170,6 +1171,7 @@
     const curtos = html.hasAttribute('tela-com-shorts'), lista = todos.filter((v) => curtos || !v.curto).sort((a, b) => b.data - a.data).slice(0, 120);
     if (!lista.length) return recado(T(falhas ? 'Não deu pra buscar os vídeos agora. Tente recarregar.' : 'Nenhum vídeo novo por aqui.'));
     grade.replaceChildren(...lista.map(cartaoDoGrupo));
+    [...grade.children].slice(0, 12).forEach((c) => c.classList.add('tela-g-entra'));   // only what fits on screen
     if (falhas) window.telaAviso(T('Alguns canais não responderam agora'));
     marcarCartoes();
   }

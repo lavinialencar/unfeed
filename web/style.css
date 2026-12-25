@@ -858,8 +858,9 @@ html[tela-claro][tela-selecionando] [tela-sel] :is(yt-thumbnail-view-model, ytd-
 .tela-s-barra {
   position: fixed; z-index: 2900; left: 50%; bottom: 24px; transform: translateX(-50%); max-width: calc(100vw - 32px); box-sizing: border-box;
   display: flex; align-items: center; gap: 8px; padding: 10px; border-radius: 14px; background: #282828; color: #f1f1f1; box-shadow: 0 8px 28px rgba(0,0,0,.45);
-  font: 500 14px/20px var(--tela-fonte); animation: tela-menu .16s ease-out;
+  font: 500 14px/20px var(--tela-fonte); animation: tela-barra .2s cubic-bezier(.2,.8,.2,1); transition: opacity .14s ease, transform .14s ease;
 }
+.tela-s-barra.sai { opacity: 0; transform: translate(-50%, 12px); pointer-events: none; }
 .tela-s-barra .tela-g-filtro { height: 36px; padding: 0 14px; white-space: nowrap; }
 .tela-s-barra .tela-g-filtro:disabled { opacity: .4; cursor: default; }
 .tela-s-conta { min-width: 116px; padding: 0 8px; white-space: nowrap; font-variant-numeric: tabular-nums; }
@@ -890,12 +891,24 @@ html[tela-selecionando] .tela-aviso { bottom: 96px; }
 
 /* ---------- animations: short, opacity and transform only (lightweight) ---------- */
 @keyframes tela-surge { from { opacity: 0; transform: scale(.9); } }
+@keyframes tela-barra { from { opacity: 0; transform: translate(-50%, 12px); } }
+@keyframes tela-marca { from { transform: scale(.6); } 60% { transform: scale(1.12); } }
+@keyframes tela-entra { from { opacity: 0; transform: translateY(8px); } }
+@keyframes tela-lista { from { opacity: 0; transform: translateX(20px); } }
+html[tela-selecionando] [tela-sel] :is(yt-thumbnail-view-model, ytd-thumbnail, .tela-g-capa)::after,
+html[tela-montando] [tela-marcado] .tela-m-marca { animation: tela-marca .2s ease-out; }
+.tela-g-entra { animation: tela-entra .22s cubic-bezier(.2,.8,.2,1); }
+/* only the list moves: the video beside it takes its new size at once, because resizing it frame by frame stutters */
+@media (min-width: 1180px) {
+  html[tela-sumario]:not([tela-tela-cheia]):not([tela-mini]):not([tela-cinema]) ytd-watch-flexy #panels > [visibility="ENGAGEMENT_PANEL_VISIBILITY_EXPANDED"] { animation: tela-lista .22s cubic-bezier(.2,.8,.2,1); }
+}
 @keyframes tela-menu { from { opacity: 0; transform: translateY(-4px); } }
 ytd-page-manager { transition: opacity .2s ease; }
 html[tela-navegando] ytd-page-manager { opacity: .4; }
 tp-yt-iron-dropdown > #contentWrapper { animation: tela-menu .14s ease-out; }
 @media (prefers-reduced-motion: reduce) {
-  .tela-capa-b, .tela-aviso, ytd-page-manager, tp-yt-iron-dropdown > #contentWrapper { animation: none !important; transition: none !important; }
+  .tela-capa-b, .tela-aviso, ytd-page-manager, tp-yt-iron-dropdown > #contentWrapper, .tela-s-barra, .tela-g-entra,
+  html[tela-selecionando] [tela-sel] *::after, .tela-m-marca, ytd-watch-flexy #panels > * { animation: none !important; transition: none !important; }
 }
 
 /* performance: ambient glow behind the player redraws the blurred cover constantly */

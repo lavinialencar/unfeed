@@ -138,6 +138,7 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
   var playerCheio = false
   var fila: [ItemFila] = Fila.carregar()
   let filaBotao = NSButton()
+  var filaContada: Int?   //nil until the first count, so the button does not bounce on launch
   var popoverFila: NSPopover?
   let baixasBotao = NSButton()
   var popoverBaixas: NSPopover?

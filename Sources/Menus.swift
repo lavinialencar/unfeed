@@ -521,6 +521,7 @@ extension Janela {
     case "pref": let f = q[1].split(separator: " ").map(String.init); mudarPref(f[0], f[1])
     case "quadros":   // where the mini sits, how opaque it is, who has the keyboard
       saida = "janela=\(window?.isVisible ?? false) mini=\(moldura.superview != nil ? "\(moldura.frame)" : "-") opac=\(moldura.alphaValue) fundo=\(fundo.bounds.size) pip=\(emPiP) teclado=\(window?.firstResponder.map { $0 === web ? "pagina" : "\(type(of: $0))" } ?? "-") reserva=\(reserva?.url?.absoluteString ?? "-")"
+    case "pulo": saida = "\(filaBotao.title) \(filaBotao.layer?.animationKeys() ?? []) \(filaBotao.layer?.presentation()?.transform.m11 ?? 1)"
     case "busca": if let b = busca?.searchField { window?.makeFirstResponder(b) }
     case "puxarmini":   // "dx dy": press, move, release
       let p = q[1].split(separator: " ").compactMap { Double($0) }

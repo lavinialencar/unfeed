@@ -854,8 +854,20 @@ extension Janela {
     player?.evaluateJavaScript("window.telaAcabou ? window.telaAcabou() : false") { [weak self] r, _ in
       if (r as? Bool) == true, self?.fila.first?.id == id { self?.videoAcabou() }
     }
+  }
+  //the queue grew (one video, several at once or a playlist): the toolbar button bounces, so it is clear where they went
+  private func pularBotaoDaFila() {
+    guard !semMovimento else { return }
     filaBotao.wantsLayer = true
-    surgir(filaBotao, escala: 0.8, 0.3)
+    guard let c = filaBotao.layer else { return }
+    let x = (0.5 - c.anchorPoint.x) * filaBotao.bounds.width, y = (0.5 - c.anchorPoint.y) * filaBotao.bounds.height
+    let a = CAKeyframeAnimation(keyPath: "transform")
+    a.values = [1, 0.72, 1.12, 1].map { (e: CGFloat) in
+      NSValue(caTransform3D: CATransform3DConcat(CATransform3DMakeScale(e, e, 1), CATransform3DMakeTranslation(x * (1 - e), y * (1 - e), 0)))
+    }
+    a.keyTimes = [0, 0.25, 0.65, 1]; a.duration = 0.32
+    a.timingFunctions = Array(repeating: CAMediaTimingFunction(name: .easeInEaseOut), count: 3)
+    c.add(a, forKey: "unfeed.pulo")
   }
   func avisarNaPagina(_ texto: String, _ origem: WKWebView?) {
     origem?.evaluateJavaScript("window.telaAviso && window.telaAviso(\(textoJS(texto)))")
@@ -880,6 +892,8 @@ extension Janela {
     filaBotao.title = n == 0 ? "" : "\(n)"
     filaBotao.imagePosition = n == 0 ? .imageOnly : .imageLeading
     filaBotao.sizeToFit()
+    if let antes = filaContada, n > antes { pularBotaoDaFila() }
+    filaContada = n
     if popoverFila?.isShown == true || Janela.testando { (popoverFila?.contentViewController as? ListaFila)?.recarregar() }
     player?.evaluateJavaScript("window.telaFila && window.telaFila(\(n))")
   }

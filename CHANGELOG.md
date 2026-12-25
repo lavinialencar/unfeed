@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.5.4
+
+Small animations where the app used to change without a sign:
+
+- The queue button bounces whenever the queue grows, also when you add several videos at once
+- Videos fade in when you open a channel group
+- The mark on a selected video or channel pops when you click, and the selection bar slides in and out
+- The chapter list slides in beside the video
+
+All of them last a quarter of a second or so, and none run if Reduce motion is on in macOS.
+
 ## 1.5.3
 
 The app is much lighter when it opens. The ad blocker was rebuilding its 120,000 rules at every launch: 23 seconds of processor in our test, now 2. It blocks the same requests as before.
