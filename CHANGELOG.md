@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.6.0
+
+- **New version notice.** Unfeed asks GitHub once a day and shows a Download button when there is something newer. It never installs by itself, and Settings has a switch
+- **A screen for when the internet drops.** Pages used to stay blank or show YouTube's own error, which only came back by hand. Now the page returns when the connection does
+- **Report a problem**, in Settings, opens the form on GitHub with your app and macOS versions filled in
+- Queue and download thumbnails no longer pile up in memory ([#1](https://github.com/lavinialencar/unfeed/issues/1))
+
 ## 1.5.4
 
 Small animations where the app used to change without a sign:

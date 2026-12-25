@@ -4,7 +4,7 @@
 
 Every click, shortcut and setting. A shorter version lives inside the app: open Settings, then the guide.
 
-[Queue](#queue) &nbsp; [Selecting several](#selecting-several) &nbsp; [Downloads](#downloads) &nbsp; [Channels](#channels) &nbsp; [On the video](#on-the-video) &nbsp; [Right-click](#right-click) &nbsp; [What gets hidden](#what-gets-hidden) &nbsp; [Languages](#languages) &nbsp; [Keyboard](#keyboard) &nbsp; [Links from other apps](#links-from-other-apps) &nbsp; [Backup](#backup)
+[Queue](#queue) &nbsp; [Selecting several](#selecting-several) &nbsp; [Downloads](#downloads) &nbsp; [Channels](#channels) &nbsp; [On the video](#on-the-video) &nbsp; [Right-click](#right-click) &nbsp; [What gets hidden](#what-gets-hidden) &nbsp; [Languages](#languages) &nbsp; [Keyboard](#keyboard) &nbsp; [Links from other apps](#links-from-other-apps) &nbsp; [Backup](#backup) &nbsp; [Updates and problems](#updates-and-problems)
 
 ## Queue
 
@@ -144,3 +144,11 @@ From Shortcuts or a script, `unfeed://watch?v=VIDEO_ID` opens a video.
 ## Backup
 
 Settings can export your preferences, groups, queue and shortcuts to a file, and import that file on another Mac. Your Google session is not included.
+
+## Updates and problems
+
+Once a day, Unfeed asks GitHub which version is the latest. If yours is older, a short notice shows a Download button, and Settings keeps it at the top. The button opens the release page. Nothing installs by itself, and a switch in Settings turns the check off.
+
+With no internet, a screen says so and the page comes back when the connection does. Try again checks right away.
+
+Report a problem, in Settings, opens the form on GitHub with your app and macOS versions filled in. You need a GitHub account, and you can read everything before sending.

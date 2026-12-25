@@ -3,6 +3,7 @@
 // (home = Subscriptions, no Shorts, recommendations next to comments). Build with ./build.sh.
 // Not affiliated with YouTube or Google.
 import AppKit
+import Network
 import WebKit
 
 let SITE = "https://www.youtube.com"
@@ -100,7 +101,7 @@ extension NSToolbarItem.Identifier {
 final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNavigationDelegate, WKUIDelegate, NSWindowDelegate, NSSearchFieldDelegate {
   // one YouTube page per tab: switching tabs just changes which page is in view.
   // web is always the page of the tab in view.
-  var web: WKWebView
+  var web: WKWebView { didSet { if web !== oldValue { DispatchQueue.main.async { [weak self] in self?.atualizarSemRede() } } } }
   var paginas: [String: WKWebView] = [:]
   var abaAtual = ABA_INICIAL
   let conteudo = WKUserContentController()
@@ -113,6 +114,9 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
   var prontaEm: [ObjectIdentifier: Date] = [:], vistaEm: [String: Date] = [:]
   var reserva: WKWebView?, basePlayer = 0
   var caidas = Set<ObjectIdentifier>()
+  let semRede = NSMapTable<WKWebView, NSURL>.weakToStrongObjects()   // pages that could not be reached, and what they were opening
+  var telaSemRede: SemRede?, vigiaDeRede: NWPathMonitor?, relogioDeRede: Timer?
+  var vendoVersao = false, ultimoErroDeRede = "-"
   var filaPre: [String] = []
   weak var carregandoPre: WKWebView?
   var comecouPre = false
@@ -224,6 +228,10 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
     cfg.userContentController = uc
     Bloqueio.entrar(cfg)
     cfg.websiteDataStore = .default()
+    // test copies only: every request goes through a local door, so a test can cut the connection for real
+    if #available(macOS 14.0, *), let n = chaveDeTeste("YT_PORTA").flatMap(UInt16.init), let porta = NWEndpoint.Port(rawValue: n), cfg.websiteDataStore.proxyConfigurations.isEmpty {
+      cfg.websiteDataStore.proxyConfigurations = [ProxyConfiguration(httpCONNECTProxy: .hostPort(host: "127.0.0.1", port: porta))]
+    }
     cfg.preferences.isElementFullscreenEnabled = true
     cfg.mediaTypesRequiringUserActionForPlayback = []
     cfg.allowsAirPlayForMediaPlayback = true
@@ -346,6 +354,7 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
   func mostrar(_ v: WKWebView) {
     v.isHidden = false
     if caidas.remove(ObjectIdentifier(v)) != nil { v.reload() }   // macOS had closed its page to free memory
+    carregarDeNovo(v)
     if let c = paginas.first(where: { $0.value === v })?.key { vistaEm[c] = Date() }
     marcarDescanso()
     // moves in front of other pages, but stays below the mini player
@@ -995,12 +1004,14 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
 
   // ---------- navigation ----------
   func webView(_ w: WKWebView, didCommit n: WKNavigation!) {
+    redeVoltou(w)
     // the page that was floating is gone and could not say goodbye: the corner video comes back into view
     if w === player, emPiP { emPiP = false; saindoPiPPorNos = false; moldura.alphaValue = 1; atualizarBotaoPiP() }
     avisarAlturaDaBarra(forcar: true, em: w)
   }
   func webView(_ w: WKWebView, didFinish n: WKNavigation!) {
     prontaEm[ObjectIdentifier(w)] = Date()
+    if w === web { DispatchQueue.main.asyncAfter(deadline: .now() + 2) { [weak self] in self?.verVersao() } }
     if w !== web { marcarDescanso() }
     avisarAlturaDaBarra(forcar: true, em: w)
     if w === web {
@@ -1395,7 +1406,7 @@ final class Delegado: NSObject, NSApplicationDelegate {
   func applicationShouldTerminateAfterLastWindowClosed(_ s: NSApplication) -> Bool { false }
   // out of the app with video playing: it floats once the window is all covered; returned: it goes back to its place
   func applicationDidResignActive(_ n: Notification) { janela?.vigiarCobertura() }
-  func applicationDidBecomeActive(_ n: Notification) { janela?.pararDeVigiar(); janela?.sairPiPAoVoltar() }
+  func applicationDidBecomeActive(_ n: Notification) { janela?.pararDeVigiar(); janela?.sairPiPAoVoltar(); janela?.verVersao() }
   func applicationShouldHandleReopen(_ s: NSApplication, hasVisibleWindows: Bool) -> Bool {
     guard janela != nil else { return true }
     if !hasVisibleWindows { janela.showWindow(nil) }

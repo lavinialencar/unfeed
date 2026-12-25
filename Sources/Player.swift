@@ -199,7 +199,6 @@ final class ListaFila: NSViewController, NSTableViewDataSource, NSTableViewDeleg
   // while dragging an item, incoming covers or titles wait until release (redraws would kill the drag)
   private var pendente = false
   var arrastando = false { didSet { if !arrastando, pendente { pendente = false; tabela.reloadData() } } }
-  var capas: [String: NSImage] = [:]
 
   override func loadView() {
     let v = NSView(frame: NSRect(x: 0, y: 0, width: 380, height: 420))
@@ -272,7 +271,7 @@ final class ListaFila: NSViewController, NSTableViewDataSource, NSTableViewDeleg
     capa.wantsLayer = true
     capa.layer?.cornerRadius = 6
     capa.layer?.masksToBounds = true
-    if let img = capas[item.id] { capa.image = img } else { baixarCapa(item.id) }
+    if let img = Capas.prontas.object(forKey: item.id as NSString) { capa.image = img } else { baixarCapa(item.id) }
     let t1 = NSTextField(labelWithString: item.titulo.isEmpty ? tr("Carregando…") : item.titulo)
     t1.font = .systemFont(ofSize: 12.5, weight: .medium)
     t1.lineBreakMode = .byTruncatingTail
@@ -305,7 +304,7 @@ final class ListaFila: NSViewController, NSTableViewDataSource, NSTableViewDeleg
       guard let d = d, let img = NSImage(data: d) else { return }
       DispatchQueue.main.async {
         guard let self = self else { return }
-        self.capas[id] = img
+        Capas.prontas.setObject(img, forKey: id as NSString)
         if self.arrastando { self.pendente = true; return }
         if let i = self.dono?.fila.firstIndex(where: { $0.id == id }) { self.tabela.reloadData(forRowIndexes: [i], columnIndexes: [0]) }
       }
@@ -1077,6 +1076,9 @@ extension Janela {
     case "soltou": if origem === player { soltarVideo() }
     case "naoToca": if origem === player, moldura.superview != nil { fecharPlayer() }
     case "acabou": if origem === player { videoAcabou() }
+    case "semrede":
+      if let o = origem, let u = (d["url"] as? String).flatMap(URL.init(string:)), hostDeDentro(u.host) { faltouRede(o, u) }
+    case "versaonova": abrirVersaoNova()
     case "proximovideo": if origem === player { proximoVideo() }
     case "videoanterior": if origem === player { videoAnterior() }
     case "quantosNaFila":
@@ -1240,10 +1242,15 @@ final class Ajustes: NSWindowController {
       pilha.addArrangedSubview(Ajustes.cartao(linhas))
     }
     let guardado = UserDefaults.standard
-    grupo("Ajuda", [
+    let nova = Versao.disponivel.map { v in
+      [linha(String(format: tr("Unfeed %@ disponível"), v), String(format: tr("Você está na %@."), Versao.daqui), botao("Baixar") { d.abrirVersaoNova() })]
+    } ?? []
+    grupo("Ajuda", nova + [
       linha("Guia do Unfeed", "Cliques, atalhos e o que o app faz sozinho.", botao("Abrir guia") { d.abrirGuia() }),
       linha("Atalhos de teclado", "Troque a tecla de cada ação.", botao("Mudar") { d.abrirAtalhos() }),
       linha("Boas-vindas", "As telas da primeira vez, com o login.", botao("Ver") { d.ajustesJanela?.window?.close(); d.window?.makeKeyAndOrderFront(nil); d.abrirBoasVindas() }),
+      linha("Contar um problema", "Abre o formulário no GitHub já com a versão do app e do Mac. Pede uma conta de lá.", botao("Abrir") { Links.abrirNoNavegador([Versao.enderecoDoProblema]) }),
+      linha("Avisar de versão nova", "Pergunta ao GitHub uma vez por dia. Você escolhe quando baixar.", chave(Versao.avisa) { d.mudarAvisoVersao($0) }),
     ])
     grupo("Links", [
       linha("Links do YouTube abrem aqui", "Os clicados em outros apps. O Mac pede pra confirmar, e os outros links seguem pro seu navegador.", chave(Links.ligado) { quer in

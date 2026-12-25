@@ -504,11 +504,16 @@ final class PedidoDeBaixa: NSObject {
   var resumo: String { "\(texto ? "texto [\(lingua.itemTitles.joined(separator: " | "))]" : som ? "som" : "video") [\(qualidade.itemTitles.joined(separator: " | "))] = \(qualidade.titleOfSelectedItem ?? "-") formato [\(formato.itemTitles.joined(separator: " | "))] = \(formato.titleOfSelectedItem ?? "-") pasta=\(caminho) botao=\(baixar.title) recado=\(recado.stringValue)" }
 }
 
+// covers of the queue and of the downloads: the oldest leave when there are too many, or when the Mac needs memory
+enum Capas {
+  static let prontas: NSCache<NSString, NSImage> = { let c = NSCache<NSString, NSImage>(); c.countLimit = 200; return c }()
+}
+
 // ---------- the list of downloads (popover on the toolbar button) ----------
 final class ListaBaixas: NSViewController, NSTableViewDataSource, NSTableViewDelegate {
   weak var dono: Janela?
   let tabela = NSTableView(), titulo = NSTextField(labelWithString: ""), limpar = NSButton(title: tr("Limpar"), target: nil, action: nil)
-  private var chaves: [String] = [], capas: [String: NSImage] = [:]
+  private var chaves: [String] = []
 
   override func loadView() {
     let v = NSView(frame: NSRect(x: 0, y: 0, width: 380, height: 340))
@@ -531,10 +536,10 @@ final class ListaBaixas: NSViewController, NSTableViewDataSource, NSTableViewDel
   func tableView(_ t: NSTableView, viewFor c: NSTableColumn?, row: Int) -> NSView? {
     guard Baixas.unica.itens.indices.contains(row) else { return nil }
     let b = Baixas.unica.itens[row], l = LinhaBaixa(b)
-    if let i = capas[b.id] { l.capa.image = i } else if let u = URL(string: "https://i.ytimg.com/vi/\(b.id)/mqdefault.jpg") {
-      URLSession.shared.dataTask(with: u) { [weak self, weak l] d, _, _ in
+    if let i = Capas.prontas.object(forKey: b.id as NSString) { l.capa.image = i } else if let u = URL(string: "https://i.ytimg.com/vi/\(b.id)/mqdefault.jpg") {
+      URLSession.shared.dataTask(with: u) { [weak l] d, _, _ in
         guard let i = d.flatMap(NSImage.init(data:)) else { return }
-        DispatchQueue.main.async { self?.capas[b.id] = i; l?.capa.image = i }
+        DispatchQueue.main.async { Capas.prontas.setObject(i, forKey: b.id as NSString); l?.capa.image = i }
       }.resume()
     }
     return l

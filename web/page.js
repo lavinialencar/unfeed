@@ -623,6 +623,27 @@
     clearTimeout(sumirAviso);
     sumirAviso = setTimeout(() => aviso.classList.remove('ver'), botao ? 6000 : 2200);
   };
+  // a click inside the page with no internet: YouTube draws its own offline page, which only comes back by hand.
+  // That page is small, so looking at the first few hundred values is enough to know it by its icon, in any language
+  const semInternet = (raiz) => {
+    const vez = [raiz];
+    for (let i = 0; i < vez.length && i < 400; i++) {
+      const o = vez[i]; if (!o || typeof o !== 'object' || o instanceof Node) continue;
+      if (o.iconType === 'OFFLINE_NO_CONTENT') return true;
+      for (const k in o) vez.push(o[k]);
+    }
+    return false;
+  };
+  // in the lists it is drawn a little later, as a card
+  const cartaoSemInternet = () => [...document.querySelectorAll('ytd-background-promo-renderer')].some((c) => c.offsetHeight && c.data && c.data.icon && c.data.icon.iconType === 'OFFLINE_NO_CONTENT');
+  let olharRede = [];
+  document.addEventListener('yt-navigate-finish', (e) => {
+    const falta = () => { olharRede.forEach(clearTimeout); avisar({ acao: 'semrede', url: location.href }); };
+    olharRede.forEach(clearTimeout); olharRede = [];
+    try { if (semInternet(e.detail && e.detail.response)) return falta(); } catch (x) {}
+    olharRede = [300, 1000, 2500, 6000, 12000].map((t) => setTimeout(() => { if (cartaoSemInternet()) falta(); }, t));
+  });
+  window.telaVersao = (texto, botao) => { if (!document.body) return false; window.telaAviso(texto, botao, () => avisar({ acao: 'versaonova' })); return true; };
   // ---------- notifications: YouTube panel styled like Settings, with an X ----------
   const NOTIF = 'ytd-multi-page-menu-renderer[menu-style="multi-page-menu-style-type-notifications"]';
   const caixaNotif = () => { const p = document.querySelector('ytd-popup-container ' + NOTIF); return p && p.closest('tp-yt-iron-dropdown'); };

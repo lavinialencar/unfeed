@@ -4,7 +4,7 @@
 
 Cada clique, atalho e ajuste. Uma versão curta fica dentro do app: abra os Ajustes, depois o guia.
 
-[Fila](#fila) &nbsp; [Selecionar vários](#selecionar-vários) &nbsp; [Downloads](#downloads) &nbsp; [Canais](#canais) &nbsp; [No vídeo](#no-vídeo) &nbsp; [Botão direito](#botão-direito) &nbsp; [O que some](#o-que-some) &nbsp; [Línguas](#línguas) &nbsp; [Teclado](#teclado) &nbsp; [Links de outros apps](#links-de-outros-apps) &nbsp; [Cópia dos ajustes](#cópia-dos-ajustes)
+[Fila](#fila) &nbsp; [Selecionar vários](#selecionar-vários) &nbsp; [Downloads](#downloads) &nbsp; [Canais](#canais) &nbsp; [No vídeo](#no-vídeo) &nbsp; [Botão direito](#botão-direito) &nbsp; [O que some](#o-que-some) &nbsp; [Línguas](#línguas) &nbsp; [Teclado](#teclado) &nbsp; [Links de outros apps](#links-de-outros-apps) &nbsp; [Cópia dos ajustes](#cópia-dos-ajustes) &nbsp; [Versão nova e problemas](#versão-nova-e-problemas)
 
 ## Fila
 
@@ -144,3 +144,11 @@ Pelos Atalhos do Mac ou por um script, `unfeed://watch?v=ID_DO_VIDEO` abre um v�
 ## Cópia dos ajustes
 
 Os Ajustes exportam preferências, grupos, fila e atalhos pra um arquivo, que você importa em outro Mac. O login do Google não vai junto.
+
+## Versão nova e problemas
+
+Uma vez por dia o Unfeed pergunta ao GitHub qual é a última versão. Se a sua for mais antiga, aparece um aviso curto com o botão Baixar, e ele fica também no alto dos Ajustes. O botão abre a página da versão. Nada se instala sozinho, e uma chave nos Ajustes desliga a pergunta.
+
+Sem internet, uma tela avisa, e a página volta quando a conexão voltar. Tentar de novo confere na hora.
+
+Contar um problema, nos Ajustes, abre o formulário no GitHub já com a versão do app e do macOS. Pede uma conta do GitHub, e você lê tudo antes de enviar.

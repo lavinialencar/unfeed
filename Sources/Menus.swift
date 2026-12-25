@@ -590,6 +590,23 @@ extension Janela {
     case "som":   // is the Mac sound cut on? (1 = yes) and does the app still hold the video?
       let g = NSSelectorFromString("_mediaMutedState")
       if let p = player { saida = "mudo=\(p.responds(to: g) ? (p.value(forKey: "_mediaMutedState") as? Int ?? -1) : -2) segura=\(retomarPausado) tem=\(p.responds(to: NSSelectorFromString("_setPageMuted:")))" }
+    case "versao":   // "1.9.0": pretends to be that version and checks for real
+      Versao.deTeste = q[1]; UserDefaults.standard.removeObject(forKey: "versaoVista"); verVersao()
+    case "versaover": saida = "daqui=\(Versao.daqui) nova=\(Versao.disponivel ?? "-") avisada=\(UserDefaults.standard.string(forKey: "versaoAvisada") ?? "-") 1.10>1.9=\(Versao.maisNova("1.10.0", que: "1.9.0")) 1.9>1.10=\(Versao.maisNova("1.9.0", que: "1.10.0")) igual=\(Versao.maisNova("1.6", que: "1.6.0")) lixo=\(Versao.maisNova("abc", que: "1.0"))"
+    case "ajusteclicar":   // presses a button of Settings by its title
+      ajustesJanela = ajustesJanela ?? Ajustes(dono: self); ajustesJanela?.montar()
+      let b = ajustesJanela?.window?.contentView?.vistasDentro.compactMap { $0 as? BotaoComAcao }.filter { $0.title == q[1] } ?? []
+      b.last?.performClick(nil); saida = "\(b.count) botoes"
+    case "rede":   // "ver" tells what shows, "tentar" presses the button; the connection itself is cut outside, in the YT_PORTA proxy
+      if q[1] == "tentar" { telaSemRede?.vistasDentro.compactMap { $0 as? BotaoCheio }.first?.performClick(nil) }
+      if q[1].hasPrefix("foto"), let v = telaSemRede {   // foto or fotoclaro
+        v.appearance = NSAppearance(named: q[1] == "foto" ? .darkAqua : .aqua); v.layoutSubtreeIfNeeded()
+        if let rep = v.bitmapImageRepForCachingDisplay(in: v.bounds) {
+          v.cacheDisplay(in: v.bounds, to: rep); try? rep.representation(using: .png, properties: [:])?.write(to: pasta.appendingPathComponent("janela-rede.png"))
+        }
+        v.appearance = nil
+      }
+      saida = "tela=\(telaSemRede?.superview != nil) caidas=\(semRede.count) vigia=\(vigiaDeRede != nil) erro=\(ultimoErroDeRede)"
     case "links": saida = q[1].split(separator: " ").map { "\(Links.destino(URL(string: String($0))!))" }.joined(separator: "\n")
     case "abrirlink": abrirLinks(q[1].split(separator: " ").compactMap { URL(string: String($0)) })
     case "exportar": try? Copia.dados().write(to: URL(fileURLWithPath: q[1]))
@@ -640,3 +657,4 @@ extension Janela {
     try? saida.write(to: pasta.appendingPathComponent("menu-resposta.txt"), atomically: true, encoding: .utf8)
   }
 }
+private extension NSView { var vistasDentro: [NSView] { subviews.flatMap { [$0] + $0.vistasDentro } } }
