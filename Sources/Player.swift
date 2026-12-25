@@ -671,6 +671,7 @@ extension Janela {
   }
   func abrirPlayerGrande(surgindo: Bool = true) {
     guard let p = player else { return }
+    if caidas.remove(ObjectIdentifier(p)) != nil { recuperarPlayer(p) }   // its page had fallen too many times in a row
     if emPiP { sairPiPAoVoltar() }   // one place for the video: the big page, not a black page with the video floating outside
     if cinema { sairCinema() }
     if web !== p { pausarVideos(web) }

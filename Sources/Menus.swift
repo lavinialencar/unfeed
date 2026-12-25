@@ -505,6 +505,7 @@ extension Janela {
       }.joined(separator: " ")
     case "copiado": saida = copiadoNoTeste
     case "irpara": navegarAba(q[1])
+    case "contayoutube": configuracoes()
     case "voltar": voltar(); saida = web === player ? "player" : abaAtual
     case "alivio": aliviarMemoria(critico: q[1] == "critico"); saida = paginas.keys.sorted().joined(separator: " ") + (reserva == nil ? "" : " +reserva")
     case "atualizar": atualizarAbasPorTras()

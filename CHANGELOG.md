@@ -19,7 +19,7 @@ Tabs, menus and settings:
 - A YouTube Music link from another app opens that song even when Music is already open
 - Account pages opened from the Music tab no longer take its place
 - Importing settings replaces everything it promises to; what was missing from the file used to stay
-- Signing out or switching accounts refreshes the other tabs
+- Signing out refreshes the other tabs, which still showed the account that left
 
 Under the hood:
 

@@ -1068,6 +1068,15 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
     return nil
   }
 
+  // back to the same second, not to the start
+  func recuperarPlayer(_ w: WKWebView) {
+    let salvo = UserDefaults.standard.dictionary(forKey: "tocando")
+    guard let u = [w.url, videoPedido].compactMap({ $0 }).first(where: { idDoVideo($0) != nil }), let id = idDoVideo(u),
+          var c = URLComponents(url: u, resolvingAgainstBaseURL: false) else { w.reload(); return }
+    c.queryItems = (c.queryItems ?? []).filter { $0.name != "t" }
+    if salvo?["id"] as? String == id, let t = salvo?["t"] as? Double, t > 3 { c.queryItems?.append(URLQueryItem(name: "t", value: "\(Int(t))s")) }
+    w.load(URLRequest(url: c.url ?? u))
+  }
   //macOS terminates background page processes when memory is low (with preloading, each tab weighs
   //hundreds of MB). Reloading all at once brought the out-of-memory issue back: only the visible one reloads immediately.
   func webViewWebContentProcessDidTerminate(_ w: WKWebView) {
@@ -1079,13 +1088,7 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
     guard quedas[k]!.count < 4 else { caidas.insert(k); return }
     if w === player {
       if cinema { sairCinema() }
-      // back to the same second, not to the start
-      let salvo = UserDefaults.standard.dictionary(forKey: "tocando")
-      if let u = w.url ?? videoPedido, var c = URLComponents(url: u, resolvingAgainstBaseURL: false), let id = idDoVideo(u) {
-        c.queryItems = (c.queryItems ?? []).filter { $0.name != "t" }
-        if salvo?["id"] as? String == id, let t = salvo?["t"] as? Double, t > 3 { c.queryItems?.append(URLQueryItem(name: "t", value: "\(Int(t))s")) }
-        if let novo = c.url { w.load(URLRequest(url: novo)); return }
-      }
+      recuperarPlayer(w); return
     }
     if w.url == nil { w.load(URLRequest(url: enderecoDaAba(abaAtual))) } else { w.reload() }
   }
