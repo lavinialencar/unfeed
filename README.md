@@ -16,6 +16,14 @@ It is written in Swift and uses the web engine that already comes with macOS. Th
 
 [Watch the demo](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7), 95 seconds. It starts on the YouTube home page and ends in Unfeed.
 
+## A queue that stays
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/queue.png"><img src="docs/queue-en.gif" alt="The queue opens over a video, a video is dragged to the top, the app quits, and the queue is still there on Thursday"></picture>
+
+Click the queue button on any thumbnail and the video goes to the end of the line. Drag to reorder, click the X to remove. When one video ends, the next one starts.
+
+The queue is saved when you quit, so it is still there the next time you open the app.
+
 ## Ad blocker built in
 
 ![Ad blocker built in. The Block ads switch from the app's settings, turned on](docs/adblock.png)
@@ -23,14 +31,6 @@ It is written in Swift and uses the web engine that already comes with macOS. Th
 [uBlock Origin Lite](https://github.com/uBlockOrigin/uBOL-home) comes inside the app and is on the first time you open it, with no extension to install. It blocks video ads and the sponsored cards in search and next to the video. One switch in Settings turns it off.
 
 It needs macOS 15.4 or later. [What to know about blocking ads on YouTube](#questions).
-
-## A queue that stays
-
-![The queue open over a video, with five more lined up](docs/queue.png)
-
-Click the queue button on any thumbnail and the video goes to the end of the line. Drag to reorder, click the X to remove. When one video ends, the next one starts.
-
-The queue is saved when you quit, so it is still there the next time you open the app.
 
 ## Select a whole page
 
@@ -113,7 +113,9 @@ Download the zip from the [latest release](https://github.com/lavinialencar/unfe
 
 **The first time you open it**
 
-macOS will say it can't verify Unfeed, because the app doesn't have Apple's paid signature. Open System Settings, then Privacy & Security, and click **Open Anyway**. You only do this once.
+macOS will say it can't verify Unfeed, because the app doesn't have Apple's paid signature. Click **Done**, open System Settings, then Privacy & Security, and click **Open Anyway**. Confirm in the window that comes up. You only do this once.
+
+![Three steps: open Unfeed and click Done, click Open Anyway in Privacy & Security, then click Open Anyway again to confirm](docs/first-open-en.png)
 
 Then Unfeed asks what you want to see, and lets you sign in with Google or use it without an account.
 

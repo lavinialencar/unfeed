@@ -16,6 +16,14 @@ Ele é escrito em Swift e usa o motor de páginas que já vem no macOS. O downlo
 
 [Assista à demonstração](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7), 95 segundos, em inglês. Ela começa no Início do YouTube e termina no Unfeed.
 
+## Uma fila que não some
+
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/queue.png"><img src="docs/queue-pt.gif" alt="A fila abre por cima de um vídeo, um vídeo é arrastado pro topo, o app fecha e a fila continua lá na quinta-feira"></picture>
+
+Clique no botão de fila em qualquer capa e o vídeo entra no fim da lista. Arraste pra mudar a ordem, clique no X pra tirar. Quando um vídeo acaba, o próximo começa.
+
+A fila fica salva quando você fecha o app e continua lá quando abre de novo.
+
 ## Bloqueador de anúncios embutido
 
 ![Bloqueador de anúncios embutido. A chave Block ads dos ajustes do app, ligada](docs/adblock.png)
@@ -23,14 +31,6 @@ Ele é escrito em Swift e usa o motor de páginas que já vem no macOS. O downlo
 O [uBlock Origin Lite](https://github.com/uBlockOrigin/uBOL-home) vem dentro do app e já está ligado na primeira vez que você abre, sem extensão pra instalar. Ele bloqueia os anúncios dos vídeos e os cartões patrocinados na busca e do lado do vídeo. Uma chave nos Ajustes desliga.
 
 Precisa do macOS 15.4 ou mais novo. [O que saber sobre bloquear anúncio no YouTube](#perguntas).
-
-## Uma fila que não some
-
-![A fila aberta por cima de um vídeo, com mais cinco esperando](docs/queue.png)
-
-Clique no botão de fila em qualquer capa e o vídeo entra no fim da lista. Arraste pra mudar a ordem, clique no X pra tirar. Quando um vídeo acaba, o próximo começa.
-
-A fila fica salva quando você fecha o app e continua lá quando abre de novo.
 
 ## Selecione a página inteira
 
@@ -113,7 +113,9 @@ Baixe o zip da [última versão](https://github.com/lavinialencar/unfeed/release
 
 **Na primeira vez que abrir**
 
-O macOS vai dizer que não consegue verificar o Unfeed, porque ele não tem a assinatura paga da Apple. Abra os Ajustes do Sistema, depois Privacidade e Segurança, e clique em **Abrir Mesmo Assim**. É uma vez só.
+O macOS vai dizer que não consegue verificar o Unfeed, porque ele não tem a assinatura paga da Apple. Clique em **OK**, abra os Ajustes do Sistema, depois Privacidade e Segurança, e clique em **Abrir Mesmo Assim**. Confirme na janela que aparece. É uma vez só.
+
+![Três passos: abra o Unfeed e clique em OK, clique em Abrir Mesmo Assim em Privacidade e Segurança, depois clique em Abrir Mesmo Assim de novo pra confirmar](docs/first-open-pt.png)
 
 Depois o Unfeed pergunta o que você quer ver, e você entra com o Google ou usa sem conta.
 
