@@ -54,10 +54,11 @@ extension Janela {
     semRede.setObject(pedido as NSURL?, forKey: w)
     if w !== web, w !== player { w.isHidden = true }   // a tab behind waits for its click
     if w === carregandoPre { proximaPre() }
-    vigiarRede(); atualizarSemRede()
+    atualizarSemRede()
   }
   /// The screen follows the page in view: another tab may be fine.
   func atualizarSemRede() {
+    if semRede.object(forKey: web) != nil || player.flatMap({ semRede.object(forKey: $0) }) != nil { vigiarRede() } else { largarVigiaDeRede() }
     guard semRede.object(forKey: web) != nil else {
       if let t = telaSemRede { telaSemRede = nil; t.removeFromSuperview() }
       return
@@ -87,12 +88,13 @@ extension Janela {
     v.start(queue: .main)
     relogioDeRede = Timer.scheduledTimer(withTimeInterval: 20, repeats: true) { [weak self] _ in self?.tentarDeNovo() }
   }
-  /// The page answered: the screen goes, and the watch ends once nothing in view is waiting.
+  private func largarVigiaDeRede() {
+    vigiaDeRede?.cancel(); vigiaDeRede = nil; relogioDeRede?.invalidate(); relogioDeRede = nil
+  }
+  /// The page answered: the screen goes.
   func redeVoltou(_ w: WKWebView) {
     guard semRede.object(forKey: w) != nil else { return }
     semRede.removeObject(forKey: w); atualizarSemRede()
-    guard semRede.object(forKey: web) == nil, player.flatMap({ semRede.object(forKey: $0) }) == nil else { return }
-    vigiaDeRede?.cancel(); vigiaDeRede = nil; relogioDeRede?.invalidate(); relogioDeRede = nil
     if player == nil { adiantarPlayer() }
   }
 }

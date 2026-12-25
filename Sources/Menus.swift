@@ -591,7 +591,7 @@ extension Janela {
       let g = NSSelectorFromString("_mediaMutedState")
       if let p = player { saida = "mudo=\(p.responds(to: g) ? (p.value(forKey: "_mediaMutedState") as? Int ?? -1) : -2) segura=\(retomarPausado) tem=\(p.responds(to: NSSelectorFromString("_setPageMuted:")))" }
     case "versao":   // "1.9.0": pretends to be that version and checks for real
-      Versao.deTeste = q[1]; UserDefaults.standard.removeObject(forKey: "versaoVista"); verVersao()
+      Versao.deTeste = q[1]; UserDefaults.standard.removeObject(forKey: "versaoVista"); UserDefaults.standard.removeObject(forKey: "versaoTentada"); verVersao()
     case "versaover": saida = "daqui=\(Versao.daqui) nova=\(Versao.disponivel ?? "-") avisada=\(UserDefaults.standard.string(forKey: "versaoAvisada") ?? "-") 1.10>1.9=\(Versao.maisNova("1.10.0", que: "1.9.0")) 1.9>1.10=\(Versao.maisNova("1.9.0", que: "1.10.0")) igual=\(Versao.maisNova("1.6", que: "1.6.0")) lixo=\(Versao.maisNova("abc", que: "1.0"))"
     case "ajusteclicar":   // presses a button of Settings by its title
       ajustesJanela = ajustesJanela ?? Ajustes(dono: self); ajustesJanela?.montar()
@@ -600,11 +600,10 @@ extension Janela {
     case "rede":   // "ver" tells what shows, "tentar" presses the button; the connection itself is cut outside, in the YT_PORTA proxy
       if q[1] == "tentar" { telaSemRede?.vistasDentro.compactMap { $0 as? BotaoCheio }.first?.performClick(nil) }
       if q[1].hasPrefix("foto"), let v = telaSemRede {   // foto or fotoclaro
-        v.appearance = NSAppearance(named: q[1] == "foto" ? .darkAqua : .aqua); v.layoutSubtreeIfNeeded()
+        if q[1] == "fotoclaro" { alternarTema() }; v.layoutSubtreeIfNeeded()
         if let rep = v.bitmapImageRepForCachingDisplay(in: v.bounds) {
           v.cacheDisplay(in: v.bounds, to: rep); try? rep.representation(using: .png, properties: [:])?.write(to: pasta.appendingPathComponent("janela-rede.png"))
         }
-        v.appearance = nil
       }
       saida = "tela=\(telaSemRede?.superview != nil) caidas=\(semRede.count) vigia=\(vigiaDeRede != nil) erro=\(ultimoErroDeRede)"
     case "links": saida = q[1].split(separator: " ").map { "\(Links.destino(URL(string: String($0))!))" }.joined(separator: "\n")

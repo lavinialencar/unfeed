@@ -71,8 +71,9 @@ extension Janela {
     guard Versao.avisa, !Janela.testando || Versao.deTeste != nil else { return }
     let ultima = UserDefaults.standard.double(forKey: "versaoVista"), agora = Date().timeIntervalSince1970
     if ultima <= agora, agora - ultima < 86_400 { avisarVersao(); return }
-    guard !vendoVersao else { return }
-    vendoVersao = true
+    let tentada = UserDefaults.standard.double(forKey: "versaoTentada")   // GitHub did not answer: waits an hour
+    guard !vendoVersao, tentada > agora || agora - tentada > 3600 else { return }
+    vendoVersao = true; UserDefaults.standard.set(agora, forKey: "versaoTentada")
     Versao.procurar { [weak self] _ in self?.vendoVersao = false; self?.avisarVersao() }
   }
   /// One short notice per version. After that it stays in Settings.

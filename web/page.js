@@ -643,7 +643,7 @@
     try { if (semInternet(e.detail && e.detail.response)) return falta(); } catch (x) {}
     olharRede = [300, 1000, 2500, 6000, 12000].map((t) => setTimeout(() => { if (cartaoSemInternet()) falta(); }, t));
   });
-  window.telaVersao = (texto, botao) => { if (!document.body) return false; window.telaAviso(texto, botao, () => avisar({ acao: 'versaonova' })); return true; };
+  window.telaVersao = (texto, botao) => { if (!document.body || document.fullscreenElement || document.webkitFullscreenElement) return false; window.telaAviso(texto, botao, () => avisar({ acao: 'versaonova' })); return true; };
   // ---------- notifications: YouTube panel styled like Settings, with an X ----------
   const NOTIF = 'ytd-multi-page-menu-renderer[menu-style="multi-page-menu-style-type-notifications"]';
   const caixaNotif = () => { const p = document.querySelector('ytd-popup-container ' + NOTIF); return p && p.closest('tp-yt-iron-dropdown'); };
