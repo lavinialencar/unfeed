@@ -60,7 +60,7 @@ enum Teclado {
     set { if newValue.isEmpty { UserDefaults.standard.removeObject(forKey: "atalhos") } else { UserDefaults.standard.set(newValue, forKey: "atalhos") } }
   }
   static func tecla(_ a: Acao) -> Tecla? { let m = mudados[a.id]; return m == "" ? nil : m.flatMap(Tecla.init(texto:)) ?? Tecla(texto: a.padrao) }
-  static let doMac = Set(["cmd+q", "cmd+h", "alt+cmd+h", "cmd+m", "cmd+z", "shift+cmd+z", "cmd+x", "cmd+c", "cmd+v", "cmd+a", "cmd+,", "cmd+space", "ctrl+space", "alt+cmd+space", "shift+cmd+3", "shift+cmd+4", "shift+cmd+5"])
+  static let doMac = Set(["cmd+q", "cmd+h", "alt+cmd+h", "cmd+m", "cmd+w", "cmd+z", "shift+cmd+z", "cmd+x", "cmd+c", "cmd+v", "cmd+a", "cmd+,", "cmd+space", "ctrl+space", "alt+cmd+space", "shift+cmd+3", "shift+cmd+4", "shift+cmd+5"])
   // returns the reason when it fails
   static func mudar(_ id: String, _ t: Tecla?) -> String? {
     guard let a = todas.first(where: { $0.id == id }) else { return "?" }

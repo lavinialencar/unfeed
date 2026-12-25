@@ -164,7 +164,7 @@ ytd-browse ytd-rich-grid-renderer > #contents > ytd-rich-grid-row > #contents {
   display: contents !important;
 }
 /* "Most relevant" and other shelves in the middle of Subscriptions: out, only the date-sorted list remains */
-ytd-browse[page-subtype="subscriptions"] ytd-rich-grid-renderer > #contents > ytd-rich-section-renderer {
+ytd-browse[page-subtype="subscriptions"] ytd-rich-grid-renderer > #contents > ytd-rich-section-renderer:not(:has(ytd-rich-shelf-renderer[is-shorts])) {
   display: none !important;
 }
 ytd-browse ytd-rich-grid-renderer > #contents > ytd-rich-item-renderer,
@@ -227,7 +227,7 @@ ytd-watch-flexy[theater] #secondary {
 }
 
 /* "Up next" above recommendations, for style only */
-ytd-watch-flexy #secondary-inner::before {
+ytd-watch-flexy #secondary-inner #related::before {
   content: var(--tela-a-seguir, "A seguir");   /* the text comes in the chosen language (page.js) */
   display: block;
   font-family: var(--tela-fonte-titulo);
@@ -277,6 +277,7 @@ tp-yt-iron-overlay-backdrop + ytd-mealbar-promo-renderer { display: none !import
 
 /* the "View products" tag over the video, and the notice YouTube shows when it notices an ad blocker (marked in page.js) */
 #movie_player .ytp-suggested-action, snackbar-container[tela-aviso] { display: none !important; }
+.ytp-miniplayer-button, .tela-menu-fora { display: none !important; }
 html[tela-aba] ytd-miniplayer { display: none !important; }   /* the app has its own miniplayer */
 /* with the blocker on: sponsored cards in search, on Home and beside the video, which uBlock Origin Lite leaves in place */
 html[tela-sem-anuncio] :is(ytd-ad-slot-renderer, ytd-in-feed-ad-layout-renderer, ytd-search-pyv-renderer, ytd-promoted-sparkles-web-renderer, ytd-player-legacy-desktop-watch-ads-renderer, #player-ads, ytd-rich-item-renderer:has(ytd-ad-slot-renderer)) { display: none !important; }
@@ -741,13 +742,14 @@ ytd-browse[page-subtype="playlist"] ytd-playlist-video-renderer #menu {
 ytd-browse[page-subtype="playlist"] ytd-playlist-video-renderer ytd-thumbnail img { visibility: visible !important; }
 
 /* ---------- without the "Up next" column (app Settings): only the player and, below, description and comments ---------- */
-html[tela-sem-recomendacoes] ytd-watch-flexy #secondary { display: none !important; }
+/* a playlist or a live chat is not a suggestion: with one of them open, the column stays, just for it */
+html[tela-sem-recomendacoes] ytd-watch-flexy:where(:not(:has(#secondary :is(ytd-playlist-panel-renderer, ytd-live-chat-frame):not([hidden], [hide-chat-frame])))) #secondary { display: none !important; }
 /* in a narrow window YouTube switches to a single column and moves the "Up next" list below the description
    (outside #secondary): hides the list itself, wherever it is */
 html[tela-sem-recomendacoes] ytd-watch-flexy #related,
 html[tela-sem-recomendacoes] ytd-watch-flexy ytd-watch-next-secondary-results-renderer { display: none !important; }
-html[tela-sem-recomendacoes] ytd-watch-flexy #columns { max-width: 1040px !important; }
-html[tela-sem-recomendacoes] ytd-watch-flexy #primary { width: 100% !important; max-width: none !important; margin: 0 auto !important; }
+html[tela-sem-recomendacoes] ytd-watch-flexy:where(:not(:has(#secondary :is(ytd-playlist-panel-renderer, ytd-live-chat-frame):not([hidden], [hide-chat-frame])))) #columns { max-width: 1040px !important; }
+html[tela-sem-recomendacoes] ytd-watch-flexy:where(:not(:has(#secondary :is(ytd-playlist-panel-renderer, ytd-live-chat-frame):not([hidden], [hide-chat-frame])))) #primary { width: 100% !important; max-width: none !important; margin: 0 auto !important; }
 
 /* the video occupies exactly the player area (YouTube calculated 6 px extra and left a dark line
    at top and bottom); outside theater mode, the player background becomes transparent */
@@ -1134,7 +1136,7 @@ html[tela-claro][tela-montando][tela-canais] ytd-section-list-renderer > #conten
 
 /* ---------- chapters (and transcript) open next to the video, like a table of contents ---------- */
 #movie_player .ytp-chapter-container { margin-left: 8px !important; }
-html[tela-sumario] ytd-watch-flexy #secondary-inner::before { display: none; }
+html[tela-sumario] ytd-watch-flexy #secondary-inner #related::before { display: none; }
 /* narrow player with chapter: speed is removed (it remains in the player gear) to fit the name */
 #movie_player.tela-apertado .tela-ctl-grupo :is(.tela-vel, .tela-vel-valor) { display: none !important; }
 /* narrow window cannot fit both side by side: the list goes below the video, before the title */
@@ -1165,6 +1167,14 @@ html[tela-sumario] ytd-watch-flexy #secondary-inner::before { display: none; }
     max-height: none !important; min-height: 360px !important;
   }
 }
+
+/* ---------- live chat: beside the video, never over it (YouTube pins it to the right edge, 402 px wide) ---------- */
+html[tela-chat]:not([tela-tela-cheia]):not([tela-cinema]):not([tela-mini]) ytd-watch-flexy:not([fullscreen]) #full-bleed-container {
+  --tela-larg: min(100vw - 402px - 48px, (100vh - var(--tela-topo) - 72px) * var(--ytd-watch-flexy-width-ratio, 16) / var(--ytd-watch-flexy-height-ratio, 9));
+  width: var(--tela-larg) !important;
+  margin: 0 0 0 calc((100vw - 402px - var(--tela-larg)) / 2) !important;
+}
+html[tela-chat]:not([tela-tela-cheia]):not([tela-cinema]):not([tela-mini]) ytd-watch-flexy:not([fullscreen]) #columns { max-width: calc(100vw - 402px) !important; margin: 0 !important; }
 
 /* ---------- notifications in the Settings layout: flat background, title bar, rows in a card, X ---------- */
 :root { --tela-janela: #1e1e1e; --tela-grupo: #2a2a2a; --tela-divisa: rgba(255,255,255,.1); --tela-toque: rgba(255,255,255,.08); }

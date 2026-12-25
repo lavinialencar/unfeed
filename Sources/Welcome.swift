@@ -155,7 +155,7 @@ extension Janela {
   func fecharBoasVindas(entrar quer: Bool) {
     guard let v = boasVindas else { return }
     boasVindas = nil; UserDefaults.standard.set("vista", forKey: "boasVindas")
-    window?.toolbar?.isVisible = true; posicionarAlca()
+    window?.toolbar?.isVisible = true; posicionarAlca(); avisarAlturaDaBarra(forcar: true)
     if quer { entrar() }
     NSAnimationContext.runAnimationGroup({ $0.duration = semMovimento ? 0.01 : 0.3; v.animator().alphaValue = 0 }) { v.removeFromSuperview() }
     window?.makeFirstResponder(web)

@@ -106,7 +106,7 @@
   function caminhoInterno(url) {
     let u; try { u = new URL(url, location.href); } catch (e) { return null; }
     if (!/^(www\.)?youtube\.com$/.test(u.hostname)) return null;
-    if (u.pathname === '/watch' || u.pathname.startsWith('/signin') || u.pathname === location.pathname && u.search === location.search) return null;
+    if (u.pathname === '/watch' || u.pathname === '/redirect' || u.pathname.startsWith('/signin') || u.pathname === location.pathname && u.search === location.search) return null;
     return u.pathname + u.search;
   }
   // the clicked card or name stores the full destination; with it, switching happens internally without reloading
@@ -170,6 +170,12 @@
     return !st || st === 'OK' || st === 'LIVE_STREAM_OFFLINE';
   }
   window.telaTocavel = tocavel;
+  // "90", "90s" or "1h2m3s", as in the links people share
+  function segundosDe(t) {
+    const m = /^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/.exec(t || '');
+    return m ? (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0) : 0;
+  }
+  window.telaIrAoTempo = (t) => { const p = document.getElementById('movie_player'), s = segundosDe(t); if (s && p && p.seekTo) p.seekTo(s, true); };
   window.telaTocar = (id, caminho) => new Promise((pronto) => {
     const app = document.querySelector('ytd-app');
     if (!app || (location.pathname === '/watch' ? !tocavel() : PAPEL !== 'player')) return pronto(false);
@@ -180,6 +186,8 @@
     // playlist video: without this, switching would lose the playlist (playing only that video)
     const lista = new URLSearchParams((caminho || '').split('?')[1] || '').get('list');
     if (lista) endpoint.watchEndpoint.playlistId = lista;
+    const de = segundosDe(new URLSearchParams((caminho || '').split('?')[1] || '').get('t'));
+    if (de) endpoint.watchEndpoint.startTimeSeconds = de;
     if (window.telaQuerTocar) window.telaQuerTocar();
     telaNavegando = true;
     try { app.dispatchEvent(new CustomEvent('yt-navigate', { bubbles: true, composed: true, detail: { endpoint } })); }
@@ -221,9 +229,9 @@
   }
 
   window.telaTeatro = teatro;
-  // YouTube's T key leaves theater mode: here there is only theater
+  // YouTube's T key leaves theater mode: here there is only theater. Its I key opens YouTube's own small player
   window.addEventListener('keydown', (e) => {
-    if ((e.key === 't' || e.key === 'T') && !e.metaKey && !e.ctrlKey && !e.altKey && location.pathname === '/watch' && !(e.target.closest && e.target.closest('input, textarea, [contenteditable]'))) e.stopImmediatePropagation();
+    if (/^[ti]$/i.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey && location.pathname === '/watch' && !(e.target.closest && e.target.closest('input, textarea, [contenteditable]'))) e.stopImmediatePropagation();
   }, true);
 
   // high-res thumbnails: in Watch Later, YouTube sends the small thumbnail (built for a narrow list)
@@ -647,8 +655,11 @@
     }, 100);
     return true;
   };
+  // a playlist or a Mix: its cover links to the first video, but the card is not that video.
+  // The link alone does not tell: ordinary music videos also come with list= and start_radio=
+  const eLista = (card) => !card.matches('ytd-playlist-video-renderer') && (card.matches('ytd-radio-renderer, ytd-playlist-renderer') || !!card.querySelector('a[href*="/playlist?list="], yt-collection-thumbnail-view-model, yt-collections-stack, ytd-radio-renderer'));
   function linkDoCartao(card) {
-    return card && !card.closest('ytd-ad-slot-renderer') ? [...card.querySelectorAll('a[href*="watch?v="], a[href*="/shorts/"]')].find(idDaCapa) : null;
+    return card && !eLista(card) && !card.closest('ytd-ad-slot-renderer') ? [...card.querySelectorAll('a[href*="watch?v="], a[href*="/shorts/"]')].find(idDaCapa) : null;
   }
   function porNaFila(a) {
     const d = dadosDaCapa(a); if (!d) return false;
@@ -662,7 +673,8 @@
   const P_FILA = 'M2 2.864v6.277a.5.5 0 00.748.434L9 6.002 2.748 2.43A.5.5 0 002 2.864ZM21 5h-9a1 1 0 100 2h9a1 1 0 100-2Zm0 6H9a1 1 0 000 2h12a1 1 0 000-2Zm0 6H9a1 1 0 000 2h12a1 1 0 000-2Z';
   const P_FEITO = 'M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4Z';
   const salvos = new Set();
-  let acoes = null, bMais = null, bFila = null, cartaoAcoes = null;
+  let acoes = null, bMais = null, bFila = null, cartaoAcoes = null, videoAcoes = '';
+  const tirarAcoes = () => { if (!cartaoAcoes) return; cartaoAcoes = null; acoes.remove(); if (bMarca) bMarca.remove(); };
   function desenho(b, caminho) {
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), c = document.createElementNS('http://www.w3.org/2000/svg', 'path');
     svg.setAttribute('viewBox', '0 0 24 24'); c.setAttribute('d', caminho); svg.appendChild(c); b.replaceChildren(svg);
@@ -681,15 +693,16 @@
   }
   document.addEventListener('mouseover', (e) => {
     const card = e.target.closest && e.target.closest(CARTOES);
-    if (!card || card.closest('#movie_player')) return;
-    if (card === cartaoAcoes && acoes && card.contains(acoes)) return;
-    const a = linkDoCartao(card), capa = a && card.querySelector('yt-thumbnail-view-model, ytd-thumbnail, .tela-g-capa');
-    if (!capa) return;
+    if (!card || card.closest('#movie_player')) return tirarAcoes();
+    const a = linkDoCartao(card), id = idDaCapa(a);
+    if (card === cartaoAcoes && id === videoAcoes && card.contains(acoes)) return;   // YouTube reuses the same card for another video
+    const capa = a && card.querySelector('yt-thumbnail-view-model, ytd-thumbnail, .tela-g-capa');
+    if (!capa) return tirarAcoes();
     const largura = capa.getBoundingClientRect().width;
-    if (largura < 130) return;
+    if (largura < 130) return tirarAcoes();
     if (!acoes) montarAcoes();
-    cartaoAcoes = card;
-    pintarMais(idDaCapa(a)); desenho(bFila, P_FILA);
+    cartaoAcoes = card; videoAcoes = id;
+    pintarMais(id); desenho(bFila, P_FILA);
     bMais.hidden = location.pathname === '/playlist' && /[?&]list=WL\b/.test(location.search);   // the video is already saved there
     acoes.classList.toggle('pequeno', largura < 230);
     capa.appendChild(acoes);
@@ -697,6 +710,7 @@
     bMarca.classList.toggle('pequeno', largura < 230);
     if (!semVideos()) capa.appendChild(bMarca);
   }, { passive: true, capture: true });
+  html.addEventListener('mouseleave', tirarAcoes);
 
   // save to Watch Later: the same request the YouTube site makes, using this page's login
   async function mudarMaisTarde(id, por) {
@@ -776,7 +790,7 @@
   // the video that is open, for the 3 dots next to Like and Share
   const videoAberto = () => {
     const id = new URLSearchParams(location.search).get('v'), txt = (s) => { const e = document.querySelector(s); return e ? e.textContent.trim() : ''; };
-    return id && { id, titulo: txt('ytd-watch-metadata h1') || document.title.replace(/ - YouTube$/, ''), canal: txt('ytd-watch-metadata ytd-channel-name a') };
+    return id && { id, titulo: txt('ytd-watch-metadata h1 .tela-titulo') || txt('ytd-watch-metadata h1') || document.title.replace(/ - YouTube$/, ''), canal: txt('ytd-watch-metadata ytd-channel-name a') };
   };
   function completarMenu(doAberto = false) {
     clearInterval(vigiaMenu); let n = 0;
@@ -786,7 +800,9 @@
       if (!caixa) return;
       const itens = [...caixa.querySelectorAll(ITENS_MENU)].filter((i) => !i.classList.contains('tela-menu-item'));
       const daFila = itens.find(itemDeFila); if (doAberto ? !itens.length : !daFila) return;
-      itens.forEach((i) => { if (RE_BAIXAR.test(i.textContent || '')) i.style.display = 'none'; });
+      // YouTube reuses these items for other options: the mark follows the text
+      itens.forEach((i) => i.classList.toggle('tela-menu-fora', RE_BAIXAR.test(i.textContent || '')));
+      if (!doAberto && !linkDoCartao(cartaoDoMenu)) return;
       if (caixa.querySelector('.tela-menu-item')) return;
       const card = cartaoDoMenu, novo = (rotulo, icone, f) => {
         const i = el('button', 'tela-menu-item', [el('span', 'tela-menu-icone'), el('span', '', [rotulo])]); i.type = 'button'; desenho(i.firstChild, icone);
@@ -1237,9 +1253,11 @@
       barra = el('div', '', [painelDoGrupo(), el('div', 'tela-g-faixa'), el('p', 'tela-m-dica'), campo, el('p', 'tela-g-recado')]); barra.id = 'tela-canais'; casa.prepend(barra);
     }
     const [, faixa, dicaDoGrupo, campo, vazio] = barra.children;
-    dicaDoGrupo.textContent = T('Clique nos canais pra pôr ou tirar do grupo');
+    // only when it changes: writing the same text again counts as a change and calls this function back, forever
+    const por = (e, t) => { if (e.textContent !== t) e.textContent = t; };
+    por(dicaDoGrupo, T('Clique nos canais pra pôr ou tirar do grupo'));
     campo.placeholder = T('Buscar nos seus canais'); campo.setAttribute('aria-label', campo.placeholder);
-    vazio.textContent = T('Nenhum canal por aqui.');
+    por(vazio, T('Nenhum canal por aqui.'));
     const marca = JSON.stringify([grupos.map((g) => [g.nome, g.canais.length]), canaisNoGrupo, T('Todos')]);
     if (faixa.dataset.marca === marca) return barra;
     faixa.dataset.marca = marca;
@@ -1382,9 +1400,18 @@
 
   // YouTube's own small player ("Continue watching" opens it by itself) never shows or plays in a tab: Unfeed has its own
   if (PAPEL === 'aba') html.setAttribute('tela-aba', '');
-  if (PAPEL === 'aba') document.addEventListener('play', (e) => {
-    if (e.target.tagName === 'VIDEO' && e.target.closest('ytd-miniplayer')) e.target.pause();
-  }, true);
+  // The channel's featured video and the hover preview don't start by themselves either: only with a click on them
+  if (PAPEL === 'aba') {
+    const SOZINHO = 'ytd-channel-video-player-renderer', quis = (e) => { if (e.isTrusted && e.target.closest) pediu = e.target.closest(SOZINHO) || pediu; };
+    let pediu = null;
+    window.addEventListener('pointerdown', quis, true); window.addEventListener('keydown', quis, true);
+    window.addEventListener('yt-navigate-start', () => { pediu = null; });
+    document.addEventListener('play', (e) => {
+      if (e.target.tagName !== 'VIDEO') return;
+      const canal = e.target.closest(SOZINHO);
+      if (e.target.closest('ytd-miniplayer, ytd-video-preview') || (canal && canal !== pediu)) e.target.pause();
+    }, true);
+  }
 
   // page change within the tab: the old page fades slightly while the new one loads, then the new one lights up
   if (PAPEL === 'aba') {
@@ -1485,6 +1512,13 @@
     };
     new MutationObserver(verPaineis).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['visibility'] });
     window.addEventListener('yt-navigate-finish', verPaineis);
+    // live chat: YouTube pins it over the video in theater mode; here the video makes room for it
+    setInterval(() => {
+      const c = location.pathname === '/watch' && !html.hasAttribute('tela-sumario') && document.querySelector('ytd-watch-flexy:not([hidden]) ytd-live-chat-frame');
+      const lado = !!c && c.getClientRects().length > 0 && getComputedStyle(c).position === 'fixed';
+      if (lado === html.hasAttribute('tela-chat')) return;
+      html.toggleAttribute('tela-chat', lado); window.dispatchEvent(new Event('resize'));
+    }, 500);
     // "Experiencing interruptions?" ("interrupções", "interrupciones"): the notice about ad blockers. Other notices stay
     const vigiados = new WeakSet();
     const verAvisos = () => document.querySelectorAll('snackbar-container').forEach((c) => {
@@ -1584,6 +1618,7 @@
     document.addEventListener('timeupdate', (e) => {
       const p = player(), v = e.target, id = idAgora();
       if (!id || id === vistoAgora || v.tagName !== 'VIDEO' || !p || !p.contains(v) || p.classList.contains('ad-showing') || !(v.duration > 0 && v.duration < 1e5) || v.currentTime < v.duration * 0.9) return;
+      const d = p.getVideoData && p.getVideoData(); if (d && d.video_id !== id) return;   // the address already changed, the old video is still ending
       vistoAgora = id; avisar({ acao: 'visto', id });
     }, true);
     document.addEventListener('timeupdate', (e) => {

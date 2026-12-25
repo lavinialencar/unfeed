@@ -53,7 +53,8 @@ extension Janela {
     if critico { largarReserva() }
     let limite: Double = critico ? 60 : 600
     // Music stays once opened: it may be playing. Home stays: it is where the app opens
-    for (c, v) in paginas where v !== web && c != ABA_INICIAL && !(c == ABA_MUSICA && vistaEm[c] != nil) {
+    // the tab under a large video is still the current one
+    for (c, v) in paginas where v !== web && c != abaAtual && c != ABA_INICIAL && !(c == ABA_MUSICA && vistaEm[c] != nil) {
       if Date().timeIntervalSince(vistaEm[c] ?? prontaEm[ObjectIdentifier(v)] ?? Date()) > limite { descartarPagina(c, v) }
     }
   }
@@ -63,8 +64,11 @@ extension Janela {
   func guardarPlayer(_ p: WKWebView) {
     largarReserva()
     p.evaluateJavaScript("window.telaGuardar && window.telaGuardar(true)")
+    p.setAllMediaPlaybackSuspended(true)   // a video still loading when it was closed must not start later, with no player to stop it
     reserva = p
   }
+  /// Account or ad blocker changed: the waiting page is from before, so another one takes its place.
+  func trocarReserva() { largarReserva(); adiantarPlayer() }
   func largarReserva() {
     guard let r = reserva else { return }
     reserva = nil

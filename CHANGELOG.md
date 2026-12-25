@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.5.2
+
+A round of bug fixes. Playing videos:
+
+- Closing a video right after opening it could leave its sound playing with nothing on screen
+- Back returns to the list you came from, instead of an older video
+- After reopening the app, a video picked beside the resumed one now plays, with sound
+- The next video in the queue no longer leaves fullscreen or takes the keyboard while you type a search
+- Turning Picture in Picture off with the button returns the video to the corner, instead of opening the full page
+- Links with a time (`?t=120`) start at that time, even when the video is already open
+- A song in YouTube Music pauses when a video opens
+- Links in a description open in your browser without shrinking the video
+
+On screen:
+
+- Live chat sits beside the video, no longer on top of it
+- Playlists show up beside the video even with recommendations turned off
+- The small player can no longer get stuck under the toolbar
+- Playlists and Mixes keep their own name, and are no longer hidden or queued as if they were their first video
+- Thumbnail buttons go away when the mouse leaves
+
+Under the hood:
+
+- The Channels page used the processor nonstop while open
+- The list you left scrolled down no longer reloads while you watch a long video
+- Quality, dubbing and subtitle choices made with no video open apply to the next one
+- ⌘W closes the window
+
 ## 1.5.1
 
 - Fixed two small players on screen: YouTube's own "Continue watching" player no longer shows up next to Unfeed's

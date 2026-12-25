@@ -96,6 +96,7 @@ extension Janela {
       m.addItem(ItemAcao(tr("Novo grupo…"), "mais") {
         if let novo = novo { novo(a); return }
         self?.pedirNome(tr("Novo grupo"), "") { nome in
+          guard !Grupos.todos.contains(where: { $0.nome == nome }) else { self?.avisoCurto(tr("Já existe um grupo com esse nome")); return }
           Grupos.todos.append(Grupo(nome: nome, canais: [a])); self?.gruposMudaram()
           self?.avisoCurto(String(format: tr("Entrou em %@"), nome))
         }
@@ -114,6 +115,7 @@ extension Janela {
       return menu([[ItemAcao(tr("Renomear…"), "ajustes") { [weak self] in
         self?.pedirNome(tr("Renomear grupo"), g.nome) { n in
           var t = Grupos.todos; guard t.indices.contains(i) else { return }
+          guard !t.enumerated().contains(where: { $0.offset != i && $0.element.nome == n }) else { self?.avisoCurto(tr("Já existe um grupo com esse nome")); return }
           t[i].nome = n; Grupos.todos = t; self?.gruposMudaram() }
       }, ItemAcao(tr("Apagar grupo"), "apagar") { [weak self] in
         var t = Grupos.todos; guard t.indices.contains(i), t[i].nome == g.nome else { return }

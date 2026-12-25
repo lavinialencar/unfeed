@@ -512,10 +512,25 @@ extension Janela {
       saida = (paginas.map { ($0.key, $0.value) } + (player.map { [("player", $0)] } ?? [])).map { "\($0.0) \($0.1.value(forKey: "_webProcessIdentifier") ?? 0) \($0.1.alphaValue) \($0.1.isHidden ? "dorme" : "acordada") \($0.1.isLoading)" }.joined(separator: "\n")
     case "naaba":   // "tab|script": runs it in that page, in view or not; the answer goes to naaba.txt
       let p = q[1].split(separator: "|", maxSplits: 1).map(String.init)
-      (p[0] == "player" ? player : paginas[p[0]])?.evaluateJavaScript(p[1]) { r, e in
+      (p[0] == "player" ? player : p[0] == "reserva" ? reserva : paginas[p[0]])?.evaluateJavaScript(p[1]) { r, e in
         try? "\(r ?? e?.localizedDescription ?? "nil")".write(to: pasta.appendingPathComponent("naaba.txt"), atomically: true, encoding: .utf8)
       }
     case "nome": nomeNoTeste = q[1]
+    case "reabrir": _ = (NSApp.delegate as? Delegado)?.applicationShouldHandleReopen(NSApp, hasVisibleWindows: false)
+    case "pref": let f = q[1].split(separator: " ").map(String.init); mudarPref(f[0], f[1])
+    case "quadros":   // where the mini sits, how opaque it is, who has the keyboard
+      saida = "janela=\(window?.isVisible ?? false) mini=\(moldura.superview != nil ? "\(moldura.frame)" : "-") opac=\(moldura.alphaValue) fundo=\(fundo.bounds.size) pip=\(emPiP) teclado=\(window?.firstResponder.map { $0 === web ? "pagina" : "\(type(of: $0))" } ?? "-") reserva=\(reserva?.url?.absoluteString ?? "-")"
+    case "busca": if let b = busca?.searchField { window?.makeFirstResponder(b) }
+    case "puxarmini":   // "dx dy": press, move, release
+      let p = q[1].split(separator: " ").compactMap { Double($0) }
+      if let w = window, moldura.superview != nil {
+        let o = fundo.convert(NSPoint(x: moldura.frame.minX + 60, y: moldura.frame.minY + 60), to: nil)
+        for (t, k) in [(NSEvent.EventType.leftMouseDown, 0.0), (.leftMouseDragged, 0.5), (.leftMouseDragged, 1), (.leftMouseUp, 1)] {
+          if let e = NSEvent.mouseEvent(with: t, location: NSPoint(x: o.x + p[0] * k, y: o.y + p[1] * k), modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: w.windowNumber, context: nil, eventNumber: 0, clickCount: 1, pressure: 1) {
+            t == .leftMouseDown ? moldura.mouseDown(with: e) : t == .leftMouseUp ? moldura.mouseUp(with: e) : moldura.mouseDragged(with: e)
+          }
+        }
+      }
     case "janela":   // "fora": opaque, with only 2 points at the screen edge, to photograph animation; "volta": as before
       if let w = window, let t = NSScreen.screens.map({ $0.frame.maxX }).max() {
         if q[1] == "fora" { w.setFrameOrigin(NSPoint(x: t - 2, y: 60)); w.alphaValue = 1 } else { w.alphaValue = 0.02; w.center() }
@@ -590,7 +605,7 @@ extension Janela {
       if let mods = Tecla(texto: p[2] + "+x")?.mods, let e = NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: mods, timestamp: ProcessInfo.processInfo.systemUptime, windowNumber: window?.windowNumber ?? 0, context: nil, characters: p[1], charactersIgnoringModifiers: p[1], isARepeat: false, keyCode: UInt16(p[0])!) {
         // the test copy is never the active app, and without an active window the menu cannot find the target: the action goes straight here
         let t = Tecla(e), i = (NSApp.mainMenu?.items ?? []).flatMap { $0.submenu?.items ?? [] }.first { !$0.keyEquivalent.isEmpty && $0.keyEquivalent == t?.paraMenu && $0.keyEquivalentModifierMask == t?.mods }
-        saida = "\(i.flatMap { $0.action.map { a in NSApp.sendAction(a, to: self, from: i) } } ?? false)"
+        saida = "\(i.flatMap { $0.action.map { a in NSApp.sendAction(a, to: self.responds(to: a) ? self : self.window, from: i) } } ?? false)"
       }
     case "boasvindas":   // abrir, ver (step and texts), clicar <button text>
       func todas(_ v: NSView) -> [NSView] { [v] + v.subviews.flatMap(todas) }

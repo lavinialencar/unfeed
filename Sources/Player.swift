@@ -169,9 +169,11 @@ final class MolduraMini: NSView {
     let dx = e.locationInWindow.x - inicioArraste.x, dy = e.locationInWindow.y - inicioArraste.y
     if abs(dx) + abs(dy) > 3 { arrastou = true }
     var o = NSPoint(x: origemInicio.x + dx, y: origemInicio.y + dy)
-    o.x = min(max(8, o.x), pai.bounds.width - frame.width - 8)
-    o.y = min(max(8, o.y), pai.bounds.height - frame.height - 8)
-    setFrameOrigin(o)
+    setFrameOrigin(MolduraMini.dentro(o, frame.size, pai.bounds.size))
+  }
+  // same limits while dragging and at rest: any higher and the toolbar covers its buttons
+  static func dentro(_ o: NSPoint, _ f: NSSize, _ s: NSSize) -> NSPoint {
+    NSPoint(x: max(8, min(max(8, o.x), s.width - f.width - 20)), y: max(8, min(max(20, o.y), s.height - f.height - 60)))
   }
   override func mouseUp(with e: NSEvent) {
     if arrastou {
@@ -427,7 +429,8 @@ extension Janela {
   func mudarPref(_ chave: String, _ valor: String) {
     UserDefaults.standard.set(valor, forKey: chave)
     atualizarScripts(claro: claro)
-    player?.evaluateJavaScript("window.telaPrefs && window.telaPrefs(\(Janela.prefsJSON()))")
+    // the waiting player too: the next video opens in it
+    for p in [player, reserva] { p?.evaluateJavaScript("window.telaPrefs && window.telaPrefs(\(Janela.prefsJSON()))") }
   }
   var pipAoSair: Bool { !UserDefaults.standard.bool(forKey: "semPiPAoSair") }
 
@@ -479,7 +482,7 @@ extension Janela {
 
   //---------- single player ----------
   func caminhoDeVideo(_ u: URL) -> String? {
-    guard hostDeDentro(u.host), u.path == "/watch",
+    guard hostDeDentro(u.host), u.host?.lowercased() != "music.youtube.com", u.path == "/watch",
           let itens = URLComponents(url: u, resolvingAgainstBaseURL: false)?.queryItems,
           let v = itens.first(where: { $0.name == "v" })?.value, idDeVideoValido(v) else { return nil }
     var c = URLComponents(); c.path = "/watch"
@@ -495,6 +498,10 @@ extension Janela {
     olhos[ObjectIdentifier(p)] = [
       p.observe(\.url, options: [.new]) { [weak self, weak p] _, _ in
         guard let self = self, let p = p else { return }
+        // last session's video was waiting, muted, and the user picked another one beside it: that one plays
+        if self.retomarPausado, p === self.player, let id = idDoVideo(p.url), let antes = idDoVideo(self.videoPedido), id != antes {
+          self.soltarVideo(); p.evaluateJavaScript("window.telaQuerTocar && window.telaQuerTocar()")
+        }
         //video from the queue opened directly via the cover is removed from it to prevent replaying later
         if let id = idDoVideo(p.url) { self.anotarTroca(id) }
         if let id = idDoVideo(p.url), let i = self.fila.firstIndex(where: { $0.id == id }) { self.tirarDaFila(i) }
@@ -510,14 +517,22 @@ extension Janela {
     Cronometro.comecar(caminho)
     let p: WKWebView
     videoPedido = u
+    // a song and a video never play over each other (the last session's video opens paused, so the song goes on)
+    if !retomarPausado || player != nil, let m = paginaMusica { pausarVideos(m) }
+    // the next one of the queue changes in place: rebuilding the view would leave fullscreen and take the keyboard
+    let eraGrande = player != nil && playerCheio && web === player && !cinema
+    let eraMini = player != nil && !playerCheio && moldura.superview != nil
     // the player closed earlier is still loaded: the new video opens in it, like a click inside YouTube
     if player == nil, let r = reserva {
       reserva = nil
       player = r
+      r.setAllMediaPlaybackSuspended(false)
       basePlayer = r.backForwardList.backList.count + (idDoVideo(r.url) == idDoVideo(u) ? 0 : 1)
       ligarRelogioTocando()
       r.evaluateJavaScript("window.telaFila && window.telaFila(\(fila.count))")
     }
+    // opened from a list: Back returns to it, not to the video that was here before
+    let base = player.map { $0.backForwardList.currentItem == nil ? 0 : $0.backForwardList.backList.count + (idDoVideo($0.url) == idDoVideo(u) ? 0 : 1) } ?? 0
     if let atual = player {
       p = atual
       soltarVideo()
@@ -535,7 +550,8 @@ extension Janela {
         } }
       } else {
         //the same video was already there, paused: the user chose it, so it plays
-        p.evaluateJavaScript("window.telaGuardar && window.telaGuardar(false);" + Janela.jsTocar)
+        let t = URLComponents(url: u, resolvingAgainstBaseURL: false)?.queryItems?.first { $0.name == "t" }?.value ?? ""
+        p.evaluateJavaScript("window.telaGuardar && window.telaGuardar(false);" + (t.isEmpty ? "" : "window.telaIrAoTempo && window.telaIrAoTempo(\(textoJS(t)));") + Janela.jsTocar)
       }
     } else {
       p = novoPlayer()
@@ -548,7 +564,7 @@ extension Janela {
       vigiarAbertura(p)
       ligarRelogioTocando()
     }
-    if mini { encolherPlayer() } else { abrirPlayerGrande() }
+    if mini { if !eraMini { encolherPlayer() } } else if !eraGrande { abrirPlayerGrande(); basePlayer = base }
     atualizarBotaoPiP()
   }
   //sometimes the video page fails to load (black screen): retries up to twice without requiring the user to close and reopen
@@ -655,6 +671,7 @@ extension Janela {
     guard let p = player else { return }
     if cinema { sairCinema() }
     if web !== p { pausarVideos(web) }
+    if !playerCheio { basePlayer = p.backForwardList.backList.count }   // Back returns to the list it is covering
     moldura.removeFromSuperview()
     p.removeFromSuperview()
     p.wantsLayer = true
@@ -712,9 +729,7 @@ extension Janela {
     guard moldura.superview != nil else { return }
     let s = fundo.bounds, f = moldura.frame
     let pos = UserDefaults.standard.array(forKey: "miniPosicao") as? [Double] ?? [1, 0]
-    let x = min(max(8, CGFloat(pos[0]) * (s.width - f.width)), s.width - f.width - 20)
-    let y = min(max(20, CGFloat(pos[1]) * (s.height - f.height)), s.height - f.height - 60)
-    moldura.setFrameOrigin(NSPoint(x: max(8, x), y: max(8, y)))
+    moldura.setFrameOrigin(MolduraMini.dentro(NSPoint(x: CGFloat(pos[0]) * (s.width - f.width), y: CGFloat(pos[1]) * (s.height - f.height)), f.size, s.size))
   }
   func fecharPlayer() {
     guard let p = player else { return }
@@ -926,6 +941,7 @@ extension Janela {
   //---------- Picture in Picture ----------
   @objc func alternarPiP() {
     guard let p = player else { return }
+    if emPiP { sairPiPAoVoltar(); return }   // the button turns it off: the video goes back to where it was, not to the full page
     p.evaluateJavaScript("window.telaPiP ? window.telaPiP() : null")
   }
   // Leaving the app is not enough: with Finder or a chat in front, the video is still in sight.

@@ -59,6 +59,7 @@ extension Janela {
     let recarregarTudo = { [weak self] in
       guard let self = self else { return }
       for (_, v) in self.paginas { v.reload() }
+      self.trocarReserva()
       // the video page goes back to the same second
       self.player?.evaluateJavaScript("(()=>{const p=document.getElementById('movie_player'),u=new URL(location.href);const t=p&&p.getCurrentTime?Math.floor(p.getCurrentTime()):0;if(t>3)u.searchParams.set('t',t+'s');location.replace(u.href)})()")
     }
