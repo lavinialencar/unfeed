@@ -27,6 +27,13 @@ enum Ferramenta {
     return pastas.map { $0 + "/" + nome }.first { FileManager.default.isExecutableFile(atPath: $0) }
   }
   static var pronta: Bool { achar("yt-dlp") != nil && achar("ffmpeg") != nil }
+  // Homebrew works for minutes: closing the window does not stop it, and asking again joins the same installation
+  private static var esperando: [() -> Void] = []
+  static func instalar(_ brew: String, fim: @escaping () -> Void) {
+    esperando.append(fim)
+    guard esperando.count == 1 else { return }
+    rodar(brew, ["install", "yt-dlp", "ffmpeg"]) { _, _, _ in let l = esperando; esperando = []; l.forEach { $0() } }
+  }
   static var ambiente: [String: String] {
     var a = ProcessInfo.processInfo.environment
     a["PATH"] = pastas.joined(separator: ":"); a["PYTHONUNBUFFERED"] = "1"; a["LC_ALL"] = "en_US.UTF-8"
@@ -212,6 +219,8 @@ final class Baixas {
         fechar()
         return
       }
+      // taken off the list while running: only now, with yt-dlp gone, do its pieces really leave the disk
+      try? FileManager.default.removeItem(at: Baixas.obra(b.chave))
       self.andar()
     })
   }
@@ -243,6 +252,7 @@ final class Baixas {
       URLSession.shared.dataTask(with: u) { d, r, _ in
         let l = d.map(Transcricao.falas) ?? [], codigo = (r as? HTTPURLResponse)?.statusCode ?? 0
         DispatchQueue.main.async {
+          guard self.itens.contains(where: { $0.chave == b.chave }) else { self.atual = nil; self.processo = nil; self.andar(); return }   // cancelled
           guard codigo == 200, !l.isEmpty else { self.terminar(b, nil, tr(codigo == 0 ? "Sem conexão com o YouTube." : codigo == 200 ? "Este vídeo não tem transcrição." : "O YouTube pediu uma pausa. Tente mais tarde.")); return }
           let f = b.caixa ?? "txt", texto = Transcricao.montar(l, f, titulo: b.titulo, canal: b.canal, id: b.id)
           do { self.terminar(b, try Baixas.gravar(Data(texto.utf8), b, f == "srt" ? "srt" : "txt"), nil) } catch { self.terminar(b, nil, tr("O Unfeed não pode gravar nessa pasta.")) }
@@ -258,6 +268,7 @@ final class Baixas {
       guard !nomes.isEmpty, let u = URL(string: "https://i.ytimg.com/vi/\(b.id)/\(nomes.removeFirst()).jpg") else { acabar(nil, tr("Sem conexão com o YouTube.")); return }
       URLSession.shared.dataTask(with: u) { d, r, _ in
         DispatchQueue.main.async {
+          guard self.itens.contains(where: { $0.chave == b.chave }) else { self.atual = nil; self.andar(); return }   // cancelled
           guard let d = d, (r as? HTTPURLResponse)?.statusCode == 200, NSImage(data: d) != nil else { tentar(); return }
           do { acabar(try Baixas.gravar(d, b, "jpg"), nil) } catch { acabar(nil, tr("O Unfeed não pode gravar nessa pasta.")) }
         }
@@ -469,7 +480,7 @@ final class PedidoDeBaixa: NSObject {
     let comando = "brew install yt-dlp ffmpeg"
     guard let brew = Ferramenta.achar("brew") else { NSPasteboard.general.clearContents(); NSPasteboard.general.setString(comando, forType: .string); defer { acertarAltura() }; recado.stringValue = tr("Copiado. Cole no Terminal e, quando terminar, abra esta janela de novo.") + "\n" + comando; return }
     baixar.isEnabled = false; roda.startAnimation(nil); recado.stringValue = tr("Instalando. Leva alguns minutos."); acertarAltura()
-    Ferramenta.rodar(brew, ["install", "yt-dlp", "ffmpeg"]) { [weak self] _, _, _ in
+    Ferramenta.instalar(brew) { [weak self] in
       guard let self = self else { return }
       self.baixar.isEnabled = true; self.roda.stopAnimation(nil); self.pintar()
       if Ferramenta.pronta { self.buscarTamanhos() } else { self.recado.stringValue = tr("Não consegui instalar. No Terminal, rode:") + " " + comando; self.acertarAltura() }
@@ -613,7 +624,7 @@ extension Janela {
       if tem, onde == nil { b.insertItem(withItemIdentifier: .baixas, at: (b.items.firstIndex { $0.itemIdentifier == .fila } ?? b.items.count - 1) + 1) }
       if !tem, let i = onde { popoverBaixas?.close(); b.removeItem(at: i) }
     }
-    (popoverBaixas?.contentViewController as? ListaBaixas)?.recarregar()
+    if popoverBaixas?.isShown == true || Janela.testando { (popoverBaixas?.contentViewController as? ListaBaixas)?.recarregar() }
   }
   @objc func mostrarBaixas(_ sender: Any?) {
     if let p = popoverBaixas, p.isShown { p.close(); return }

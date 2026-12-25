@@ -128,7 +128,8 @@ final class Guia: NSWindowController {
 }
 extension Janela {
   @objc func abrirGuia() {
-    if guiaJanela == nil { guiaJanela = Guia() }
+    // rebuilt when closed: the shortcuts or the language may have changed since
+    if guiaJanela?.window?.isVisible != true { guiaJanela = Guia() }
     if Janela.testando { return }
     if guiaJanela?.window?.isVisible != true { guiaJanela?.window?.center() }
     guiaJanela?.showWindow(nil)

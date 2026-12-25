@@ -5,6 +5,7 @@ import WebKit
 enum Bloqueio {
   private static var controle: Any?
   private static var contexto: Any?
+  private static let esquema = "safari-web-extension"
   static let pasta: URL? = {
     guard #available(macOS 15.4, *), let u = Bundle.main.resourceURL?.appendingPathComponent("ublock", isDirectory: true),
           FileManager.default.fileExists(atPath: u.appendingPathComponent("manifest.json").path) else { return nil }
@@ -16,6 +17,7 @@ enum Bloqueio {
   static func entrar(_ cfg: WKWebViewConfiguration) {
     guard existe, #available(macOS 15.4, *) else { return }
     if controle == nil {
+      WKWebExtension.MatchPattern.registerCustomURLScheme(esquema)
       let c = WKWebExtensionController(configuration: .init(identifier: UUID(uuidString: "5B0F6B0A-1111-4A7E-9C55-0C1D5A2B3C4D")!))
       controle = c
       // the first page waits for the extension (about 0.1 s), at most 1.5 s
@@ -37,6 +39,10 @@ enum Bloqueio {
         let e = try await WKWebExtension(resourceBaseURL: p)
         let x = WKWebExtensionContext(for: e)
         x.uniqueIdentifier = "ublock"   // fixed, so its settings survive between launches
+        // The address of its pages in Safari, always the same. With the default one (random, another scheme) uBlock does not
+        // know it is in WebKit, adds rules that carry the address, and macOS compiles the 120,000 rules again at every launch:
+        // about 25 s of a whole core, twice
+        x.baseURL = URL(string: "\(esquema)://5b0f6b0a-1111-4a7e-9c55-0c1d5a2b3c4e/")!
         for q in e.requestedPermissions { x.setPermissionStatus(.grantedExplicitly, for: q) }
         for q in e.allRequestedMatchPatterns.union(e.optionalPermissionMatchPatterns) { x.setPermissionStatus(.grantedExplicitly, for: q) }
         contexto = x
@@ -58,7 +64,7 @@ extension Janela {
     UserDefaults.standard.set(!quer, forKey: "semBloqueio")
     let recarregarTudo = { [weak self] in
       guard let self = self else { return }
-      for (_, v) in self.paginas { v.reload() }
+      self.recarregarAbas()
       self.trocarReserva()
       // the video page goes back to the same second
       self.player?.evaluateJavaScript("(()=>{const p=document.getElementById('movie_player'),u=new URL(location.href);const t=p&&p.getCurrentTime?Math.floor(p.getCurrentTime()):0;if(t>3)u.searchParams.set('t',t+'s');location.replace(u.href)})()")

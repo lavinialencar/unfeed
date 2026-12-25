@@ -76,6 +76,7 @@ final class MolduraMini: NSView {
     olheiro = olho
     DispatchQueue.main.asyncAfter(deadline: .now() + NSEvent.doubleClickInterval + 0.05) { [weak self] in if !pegou { self?.pararDeEsperar() } }
   }
+  deinit { if let o = olheiro { NSEvent.removeMonitor(o) } }
   private func pararDeEsperar() { if let o = olheiro { NSEvent.removeMonitor(o) }; olheiro = nil }
   let cobertura = NSView()
   let fechar = BotaoMini()
@@ -503,6 +504,7 @@ extension Janela {
           self.soltarVideo(); p.evaluateJavaScript("window.telaQuerTocar && window.telaQuerTocar()")
         }
         //video from the queue opened directly via the cover is removed from it to prevent replaying later
+        guard p === self.player else { return }
         if let id = idDoVideo(p.url) { self.anotarTroca(id) }
         if let id = idDoVideo(p.url), let i = self.fila.firstIndex(where: { $0.id == id }) { self.tirarDaFila(i) }
         if p === self.web { self.marcarSecao() }
@@ -669,6 +671,7 @@ extension Janela {
   }
   func abrirPlayerGrande(surgindo: Bool = true) {
     guard let p = player else { return }
+    if emPiP { sairPiPAoVoltar() }   // one place for the video: the big page, not a black page with the video floating outside
     if cinema { sairCinema() }
     if web !== p { pausarVideos(web) }
     if !playerCheio { basePlayer = p.backForwardList.backList.count }   // Back returns to the list it is covering
@@ -713,7 +716,7 @@ extension Janela {
     moldura.aoFechar = { [weak self] in self?.fecharPlayer() }
     moldura.aoTocarPausar = { [weak self] in self?.tocarOuPausar() }
     moldura.aoClicarDireito = { [weak self] in if let s = self { s.abrirMenu(s.menuDoMini()) } }
-    moldura.aoClicarDuplo = { [weak self] in self?.telaCheiaAoCrescer(p) }
+    moldura.aoClicarDuplo = { [weak self, weak p] in if let p = p { self?.telaCheiaAoCrescer(p) } }
     moldura.aoClicarDuploDireito = { [weak self] in self?.alternarPiP() }
     fundo.addSubview(moldura, positioned: .below, relativeTo: alca)
     posicionarMini()
@@ -754,11 +757,15 @@ extension Janela {
     }
     let preso = retomarPausado   // last session's video, closed without playing: its page is locked, so it goes
     player = nil
-    if preso || p.isLoading { olhos[ObjectIdentifier(p)] = nil } else { guardarPlayer(p) }
+    if preso || p.isLoading {   // not worth keeping: it stops here, before it can start playing with no player on screen
+      olhos[ObjectIdentifier(p)] = nil
+      p.navigationDelegate = nil; p.uiDelegate = nil
+      p.stopLoading(); p.setAllMediaPlaybackSuspended(true)
+    } else { guardarPlayer(p) }
     if preso { DispatchQueue.main.asyncAfter(deadline: .now() + 0.4) { [weak self] in self?.adiantarPlayer() } }
     playerCheio = false
     //the video is gone: without this the app thought the floating player was still open and wouldn't open another
-    emPiP = false
+    emPiP = false; videoTocando = false
     saindoPiPPorNos = false
     relogioTocando?.invalidate(); relogioTocando = nil
     UserDefaults.standard.removeObject(forKey: "tocando")
@@ -794,11 +801,12 @@ extension Janela {
     relogioTocando = Timer.scheduledTimer(withTimeInterval: 5, repeats: true) { [weak self] _ in
       guard let self = self, let p = self.player else { return }
       p.evaluateJavaScript("window.telaEstado ? window.telaEstado() : null") { r, _ in
-        guard let d = r as? [String: Any], let id = d["id"] as? String, idDeVideoValido(id) else { return }
+        // closed meanwhile: writing now would bring the closed video back on the next launch
+        guard p === self.player, let d = r as? [String: Any], let id = d["id"] as? String, idDeVideoValido(id) else { return }
         //time is ignored during ads: keeps the previously saved timestamp for this video
         let antes = UserDefaults.standard.dictionary(forKey: "tocando")
         let t = (d["t"] as? Double) ?? ((antes?["id"] as? String) == id ? (antes?["t"] as? Double) ?? 0 : 0)
-        UserDefaults.standard.set(["id": id, "t": t], forKey: "tocando")
+        if (antes?["id"] as? String) != id || (antes?["t"] as? Double) != t { UserDefaults.standard.set(["id": id, "t": t], forKey: "tocando") }
         if self.moldura.superview != nil { self.moldura.mostrarTocando((d["tocando"] as? Bool) ?? false) }
       }
     }
@@ -871,7 +879,7 @@ extension Janela {
     filaBotao.title = n == 0 ? "" : "\(n)"
     filaBotao.imagePosition = n == 0 ? .imageOnly : .imageLeading
     filaBotao.sizeToFit()
-    (popoverFila?.contentViewController as? ListaFila)?.recarregar()
+    if popoverFila?.isShown == true || Janela.testando { (popoverFila?.contentViewController as? ListaFila)?.recarregar() }
     player?.evaluateJavaScript("window.telaFila && window.telaFila(\(n))")
   }
   func tirarDaFila(_ i: Int) { guard fila.indices.contains(i) else { return }; fila.remove(at: i); filaMudou() }
@@ -951,7 +959,8 @@ extension Janela {
     guard pipAoSair, player != nil else { return }
     vigiaCobertura = Timer.scheduledTimer(withTimeInterval: 0.35, repeats: true) { [weak self] t in
       guard let self = self, self.pipAoSair, self.player != nil else { t.invalidate(); return }
-      if self.emPiP { self.vezesCoberta = 0; return }
+      // paused, or floating already: asking the Mac for the list of windows three times a second would be for nothing
+      if self.emPiP || !self.videoTocando { self.vezesCoberta = 0; return }
       // two looks in a row: a window passing by in an animation does not count
       self.vezesCoberta = self.todaCoberta() ? self.vezesCoberta + 1 : 0
       if self.vezesCoberta == 2 { self.entrarPiP() }
@@ -1041,7 +1050,12 @@ extension Janela {
     case "montargrupo": montarGrupo(d["nome"] as? String ?? "")
     case "visita": anotarVisita(d)
     // saved or removed from Watch Later: if the user's tab is already open in the background, updates it
-    case "mudouMaisTarde": if let v = paginas["/playlist?list=WL"], v !== web, v !== origem { v.reload() }
+    case "mudouMaisTarde": 
+      maisTarde?.cancel()
+      let t = DispatchWorkItem { [weak self, weak origem] in
+        if let s = self, let v = s.paginas["/playlist?list=WL"], v !== s.web, v !== origem { v.reload() }
+      }
+      maisTarde = t; DispatchQueue.main.asyncAfter(deadline: .now() + 4, execute: t)
     // unplayable video (member-only, removed, private) returned from "continue watching": disappears
     case "tocaAqui":
       if origem === player, !retomarPausado { origem?.evaluateJavaScript(Janela.jsTocar) }
@@ -1054,7 +1068,10 @@ extension Janela {
       origem?.evaluateJavaScript("window.telaFila && window.telaFila(\(fila.count))")
       if origem === player { avisarAnterior() }
     case "tocou":
-      if origem === player { moldura.mostrarTocando((d["tocando"] as? Bool) ?? false) }
+      let tocando = (d["tocando"] as? Bool) ?? false
+      // a song and a video never play over each other, whoever starts
+      if origem != nil, origem === paginaMusica { if tocando, videoTocando, let p = player { pausarVideos(p) }; break }
+      if origem === player { videoTocando = tocando; moldura.mostrarTocando(tocando); if tocando, let m = paginaMusica { pausarVideos(m) } }
       if origem === player, d["tocando"] as? Bool == true { Cronometro.anotar("play") }
     case "pip":
       guard origem === player else { break }   // delayed notice for an already closed video

@@ -26,12 +26,12 @@ enum SemIsca {
     return ok
   }
   private static let siglas: Set<String> = ["NASA", "EUA", "USA", "UK", "UFC", "TV", "PC", "IA", "AI", "CEO", "FBI", "CIA", "NBA", "NFL", "GTA", "STF", "PT", "PL", "PF", "SP", "RJ", "DJ", "MC", "DIY", "CLT", "PIB", "ONU", "SUS", "FIFA", "CBF"]
+  private static let regex = try! NSRegularExpression(pattern: "[\\p{L}\\p{N}][\\p{L}\\p{N}\\p{M}'’]*")
   static func semGrito(_ original: String) -> String {
     var s = String(String.UnicodeScalarView(original.unicodeScalars.filter { !($0.properties.isEmojiPresentation || $0.value == 0xFE0F || $0.value == 0x200D || (0x1F3FB...0x1F3FF).contains($0.value)) }))
     s = s.replacingOccurrences(of: "([!?])[!?]+", with: "$1", options: .regularExpression)
       .replacingOccurrences(of: "\\s{2,}", with: " ", options: .regularExpression).trimmingCharacters(in: .whitespaces)
     guard !s.isEmpty else { return original }
-    let regex = try! NSRegularExpression(pattern: "[\\p{L}\\p{N}][\\p{L}\\p{N}\\p{M}'’]*")
     let ns = s as NSString
     let palavras = regex.matches(in: s, range: NSRange(location: 0, length: ns.length)).map { $0.range }
     let texto = palavras.map { ns.substring(with: $0) }
@@ -88,16 +88,19 @@ enum SemIsca {
 
   // ---------- original title ----------
   // YouTube translates many video titles on its own; its oEmbed returns what the channel wrote. Runs without account and without cookie.
-  private static var originais: [String: String] = [:]
+  private static var originais: [String: String] = [:], semOriginal = Set<String>()
   private static var pedindo: [String: [(String?) -> Void]] = [:]
   static func original(_ id: String, _ pronto: @escaping (String?) -> Void) {
     if let t = originais[id] { pronto(t); return }
+    if semOriginal.contains(id) { pronto(nil); return }   // private or not embeddable: the answer would be the same no
     if pedindo[id] != nil { pedindo[id]!.append(pronto); return }
     pedindo[id] = [pronto]
     guard let u = URL(string: "https://www.youtube.com/oembed?format=json&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3D" + id) else { return }
-    rede.dataTask(with: u) { d, _, _ in
+    rede.dataTask(with: u) { d, r, _ in
       let t = d.flatMap { try? JSONSerialization.jsonObject(with: $0) as? [String: Any] }?["title"] as? String
+      let nega = [400, 401, 403, 404].contains((r as? HTTPURLResponse)?.statusCode ?? 0)
       DispatchQueue.main.async {
+        if nega { semOriginal.insert(id) }
         if let t = t, !t.isEmpty { originais[id] = t }
         (pedindo.removeValue(forKey: id) ?? []).forEach { $0(t?.isEmpty == false ? t : nil) }
       }
@@ -173,11 +176,12 @@ extension Janela {
       return l(a) == l(b)
     }
     // one title at a time, letting the app breathe between them: 30 at once would freeze the screen for up to half a second
-    var fila: [(String, String)] = [], agora: [[String: Any]] = []
+    var fila: [(String, String)] = [], agora: [[String: Any]] = [], jaFoi = Set<String>()
     func proximo(_ i: Int) {
       if i < fila.count {
-        let (id, t) = fila[i], calmo = SemIsca.semGrito(t)
-        if calmo != t { agora.append(["id": id, "de": t, "para": calmo]) }
+        // a better title already went: the calm version of the translated one would land over it
+        let (id, t) = fila[i], calmo = jaFoi.contains(id) ? t : SemIsca.semGrito(t)
+        if calmo != t, Janela.filtroLigado("isca") == calma { agora.append(["id": id, "de": t, "para": calmo]) }
       }
       if i + 1 >= fila.count || agora.count >= 5 { mandar(agora); agora = [] }
       if i + 1 < fila.count { DispatchQueue.main.async { proximo(i + 1) } }
@@ -187,9 +191,9 @@ extension Janela {
       var base = t, melhor: String?, ultimo = ""
       let refazer = {
         var novo = base
-        if calma { if let m = melhor, SemIsca.lingua(m) == SemIsca.lingua(base) { novo = m } else { novo = SemIsca.semGrito(base) } }
+        if calma { if let m = melhor, let l = SemIsca.lingua(m), l == SemIsca.lingua(base) { novo = m } else { novo = SemIsca.semGrito(base) } }
         guard novo != ultimo, Janela.filtroLigado("isca") == calma, Janela.filtroLigado("original") == querOriginal else { return }
-        ultimo = novo; mandar([["id": id, "de": t, "para": novo]])
+        ultimo = novo; jaFoi.insert(id); mandar([["id": id, "de": t, "para": novo]])
       }
       if calma {
         fila.append((id, t))

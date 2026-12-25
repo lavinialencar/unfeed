@@ -106,11 +106,11 @@ final class BoasVindas: NSView {
       por(texto("O que você quer ver?", 36, .bold, largura: 700), 8)
       por(texto("Dá pra mudar depois, nos Ajustes.", 14, .regular, .secondaryLabelColor), 24)
       let g = UserDefaults.standard
-      por(Ajustes.cartao((Bloqueio.existe ? [Ajustes.linha("Bloquear anúncios", nil, chave(Bloqueio.ligado) { d.mudarBloqueio($0) })] : []) + [
-        Ajustes.linha("Mostrar Shorts", "Abrem como vídeo normal.", chave(g.bool(forKey: "comShorts")) { d.mudarOpcao("comShorts", $0, attr: "tela-com-shorts") }),
-        Ajustes.linha("Comentários", nil, chave(!g.bool(forKey: "semComentarios")) { d.mudarOpcao("semComentarios", !$0, attr: "tela-sem-comentarios") }),
-        Ajustes.linha("Recomendações ao lado do vídeo", nil, chave(!d.semRecomendacoes) { quer in if quer == d.semRecomendacoes { d.alternarRecomendacoes() } }),
-        Ajustes.linha("Esconder vídeos já vistos", "A partir de 90% assistido.", chave(Janela.filtroLigado("vistos")) { d.mudarFiltro("vistos", $0) }),
+      por(Ajustes.cartao((Bloqueio.existe ? [Ajustes.linha("Bloquear anúncios", nil, chave(Bloqueio.ligado) { [weak d] in d?.mudarBloqueio($0) })] : []) + [
+        Ajustes.linha("Mostrar Shorts", "Abrem como vídeo normal.", chave(g.bool(forKey: "comShorts")) { [weak d] in d?.mudarOpcao("comShorts", $0, attr: "tela-com-shorts") }),
+        Ajustes.linha("Comentários", nil, chave(!g.bool(forKey: "semComentarios")) { [weak d] in d?.mudarOpcao("semComentarios", !$0, attr: "tela-sem-comentarios") }),
+        Ajustes.linha("Recomendações ao lado do vídeo", nil, chave(!d.semRecomendacoes) { [weak d] quer in if let d = d, quer == d.semRecomendacoes { d.alternarRecomendacoes() } }),
+        Ajustes.linha("Esconder vídeos já vistos", "A partir de 90% assistido.", chave(Janela.filtroLigado("vistos")) { [weak d] in d?.mudarFiltro("vistos", $0) }),
       ]), 28)
       por(BotaoCheio(tr("Continuar")) { [weak self] in self?.ir(2) }, 8)
       por(leve("Voltar") { [weak self] in self?.ir(0) }, 0)

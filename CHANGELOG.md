@@ -1,5 +1,33 @@
 # Changelog
 
+## 1.5.3
+
+The app is much lighter when it opens. The ad blocker was rebuilding its 120,000 rules at every launch: 23 seconds of processor in our test, now 2. It blocks the same requests as before.
+
+Playing videos:
+
+- A preview ending in the side column no longer skips the main video to the next in the queue
+- Opening the large page while the video floats no longer leaves a black page or an invisible small player
+- Starting a song pauses the video
+- Going back to automatic quality works after picking a fixed one
+- If macOS closes the video page to free memory, it comes back at the same second
+
+Tabs, menus and settings:
+
+- The Channels tab works in full when it is the first page to load in its tab
+- Playlists have Play again in the right-click menu
+- A YouTube Music link from another app opens that song even when Music is already open
+- Account pages opened from the Music tab no longer take its place
+- Importing settings replaces everything it promises to; what was missing from the file used to stay
+- Signing out or switching accounts refreshes the other tabs
+
+Under the hood:
+
+- Cancelling a download cleans up its unfinished pieces, and a cancelled cover or transcript is no longer saved
+- Hidden tabs are released from memory, and nothing reloads while the window is closed
+- Turning the blocker on or off, or changing the language, reloads the tabs one by one
+- Ads and other sites embedded in a page can no longer send commands to the app
+
 ## 1.5.2
 
 A round of bug fixes. Playing videos:

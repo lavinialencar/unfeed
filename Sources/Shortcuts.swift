@@ -151,6 +151,7 @@ final class BotaoDeTecla: NSButton {
 final class JanelaDeAtalhos: NSWindowController {
   weak var dono: Janela?
   private(set) var recado = NSTextField(wrappingLabelWithString: "")
+  private var botoes: [BotaoDeTecla] = []
   static let largura: CGFloat = 460
   convenience init(dono: Janela) {
     let w = NSPanel(contentRect: NSRect(x: 0, y: 0, width: JanelaDeAtalhos.largura, height: 560), styleMask: [.titled, .closable], backing: .buffered, defer: false)
@@ -166,7 +167,7 @@ final class JanelaDeAtalhos: NSWindowController {
     recado = NSTextField(wrappingLabelWithString: ""); recado.font = .systemFont(ofSize: 12); recado.isSelectable = false
     recado.preferredMaxLayoutWidth = dentro
     avisar(nil); pilha.addArrangedSubview(recado)
-    var botoes: [BotaoDeTecla] = []
+    botoes = []
     for (titulo, acoes) in [("Vídeo", Teclado.video), ("Navegar", Teclado.navegar), ("Abas", Teclado.abas)] {
       if let u = pilha.arrangedSubviews.last { pilha.setCustomSpacing(20, after: u) }
       let t = NSTextField(labelWithString: tr(titulo)); t.font = .systemFont(ofSize: 13, weight: .semibold); pilha.addArrangedSubview(t)
@@ -177,7 +178,7 @@ final class JanelaDeAtalhos: NSWindowController {
       for a in acoes {
         let nome = NSTextField(labelWithString: tr(a.nome)); nome.font = .systemFont(ofSize: 13)
         let b = BotaoDeTecla(a) { [weak self] erro in
-          self?.avisar(erro); botoes.forEach { $0.mostrar() }
+          self?.avisar(erro); self?.botoes.forEach { $0.mostrar() }
           if erro == nil { self?.dono?.atalhosMudaram() }
         }
         botoes.append(b)
@@ -193,7 +194,7 @@ final class JanelaDeAtalhos: NSWindowController {
     }
     if let u = pilha.arrangedSubviews.last { pilha.setCustomSpacing(20, after: u) }
     let volta = BotaoComAcao(title: tr("Voltar ao padrão"), target: nil, action: nil); volta.bezelStyle = .rounded; volta.target = volta; volta.action = #selector(BotaoComAcao.clicou)
-    volta.aoClicar = { [weak self] in Teclado.mudados = [:]; botoes.forEach { $0.parar() }; self?.avisar(nil); self?.dono?.atalhosMudaram() }
+    volta.aoClicar = { [weak self] in Teclado.mudados = [:]; self?.botoes.forEach { $0.parar() }; self?.avisar(nil); self?.dono?.atalhosMudaram() }
     pilha.addArrangedSubview(volta)
     let fundo = Guia.FundoVirado(), rolagem = NSScrollView(); rolagem.hasVerticalScroller = true; rolagem.drawsBackground = false
     for v in [pilha, fundo] as [NSView] { v.translatesAutoresizingMaskIntoConstraints = false }

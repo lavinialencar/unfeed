@@ -28,15 +28,17 @@ enum Copia {
   // validate everything before touching anything; nil = not an Unfeed file
   static func ler(_ d: Data) -> [String: Any?]? {
     guard d.count < 10_000_000, let j = (try? JSONSerialization.jsonObject(with: d)) as? [String: Any], j["app"] as? String == "Unfeed", (j["formato"] as? Int ?? 99) <= 1, let a = j["ajustes"] as? [String: Any] else { return nil }
+    // what the file does not have is stored as nil, so importing clears it here too (o[k] = nil would drop the key)
     var o: [String: Any?] = [:]
-    func dado<T: Codable>(_ k: String, _ t: T.Type, _ filtro: (T) -> T) { o[k] = a[k].flatMap { try? JSONSerialization.data(withJSONObject: $0) }.flatMap { try? JSONDecoder().decode(t, from: $0) }.flatMap { try? JSONEncoder().encode(filtro($0)) } }
-    for k in ligas { o[k] = a[k] as? Bool }
-    for (k, v) in escolhas { o[k] = (a[k] as? String).flatMap { v.contains($0) ? $0 : nil } }
-    o["palavras"] = (a["palavras"] as? String).map { String($0.prefix(2000)) }
-    o["zoom"] = (a["zoom"] as? Double).flatMap { (0.5...3).contains($0) ? $0 : nil }
-    o["abasOcultas"] = (a["abasOcultas"] as? [String]).map { $0.filter { x in SECOES.contains { $0.caminho == x } } }
-    o["vistos"] = (a["vistos"] as? [String]).map { Array($0.filter(idDeVideoValido).suffix(1500)) }
-    o["atalhos"] = (a["atalhos"] as? [String: String]).map { $0.filter { k, v in Teclado.todas.contains { $0.id == k } && (v.isEmpty || Tecla(texto: v) != nil) } }
+    func por(_ k: String, _ v: Any?) { o.updateValue(v, forKey: k) }
+    func dado<T: Codable>(_ k: String, _ t: T.Type, _ filtro: (T) -> T) { por(k, a[k].flatMap { try? JSONSerialization.data(withJSONObject: $0) }.flatMap { try? JSONDecoder().decode(t, from: $0) }.flatMap { try? JSONEncoder().encode(filtro($0)) }) }
+    for k in ligas { por(k, a[k] as? Bool) }
+    for (k, v) in escolhas { por(k, (a[k] as? String).flatMap { v.contains($0) ? $0 : nil }) }
+    por("palavras", (a["palavras"] as? String).map { String($0.prefix(2000)) })
+    por("zoom", (a["zoom"] as? Double).flatMap { (0.5...3).contains($0) ? $0 : nil })
+    por("abasOcultas", (a["abasOcultas"] as? [String]).map { $0.filter { x in SECOES.contains { $0.caminho == x } } })
+    por("vistos", (a["vistos"] as? [String]).map { Array($0.filter(idDeVideoValido).suffix(1500)) })
+    por("atalhos", (a["atalhos"] as? [String: String]).map { $0.filter { k, v in Teclado.todas.contains { $0.id == k } && (v.isEmpty || Tecla(texto: v) != nil) } })
     let certos = { (l: [Atalho]) in l.filter { $0.chave.hasPrefix("/") && !$0.chave.hasPrefix("//") } }
     dado("grupos", [Grupo].self) { $0.map { Grupo(nome: String($0.nome.prefix(40)), canais: certos($0.canais)) } }
     dado("memoriaCanais", [String: MemoriaCanal].self) { $0.filter { $0.key.hasPrefix("UC") } }
@@ -79,6 +81,9 @@ extension Janela {
   }
   private func reabrir() {
     let c = NSWorkspace.OpenConfiguration(); c.createsNewApplicationInstance = true
-    NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: c) { _, _ in DispatchQueue.main.async { NSApp.terminate(nil) } }
+    NSWorkspace.shared.openApplication(at: Bundle.main.bundleURL, configuration: c) { app, erro in
+      // moved or renamed since it was opened: closing now would leave the user with nothing
+      DispatchQueue.main.async { if app != nil { NSApp.terminate(nil) } else if let e = erro { NSAlert(error: e).runModal() } }
+    }
   }
 }

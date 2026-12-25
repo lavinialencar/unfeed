@@ -72,7 +72,7 @@ final class Alca: NSView {
   }
   override func updateTrackingAreas() {
     trackingAreas.forEach(removeTrackingArea)
-    addTrackingArea(NSTrackingArea(rect: bounds, options: [.mouseMoved, .mouseEnteredAndExited, .activeAlways, .inVisibleRect], owner: self))
+    addTrackingArea(NSTrackingArea(rect: bounds, options: [.mouseMoved, .mouseEnteredAndExited, .activeInActiveApp, .inVisibleRect], owner: self))
   }
   override func mouseMoved(with e: NSEvent) { aoMexer?() }
   override func mouseEntered(with e: NSEvent) { aoMexer?() }
@@ -80,7 +80,12 @@ final class Alca: NSView {
 
 final class Ponte: NSObject, WKScriptMessageHandler {
   weak var dono: Janela?
-  func userContentController(_ uc: WKUserContentController, didReceive m: WKScriptMessage) { dono?.recebeu(m.body, de: m.webView) }
+  func userContentController(_ uc: WKUserContentController, didReceive m: WKScriptMessage) {
+    // only the YouTube page itself gives orders to the app, never a frame inside it (ads, embeds) or another site
+    let casa = m.frameInfo.securityOrigin.host.lowercased()
+    guard m.frameInfo.isMainFrame, casa == "youtube.com" || casa.hasSuffix(".youtube.com") else { return }
+    dono?.recebeu(m.body, de: m.webView)
+  }
 }
 
 extension NSToolbarItem.Identifier {
@@ -141,6 +146,10 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
   var relogioTocando: Timer?
   var retomarPausado = false
   var emPiP = false
+  var videoTocando = false   // the player says when it plays and when it pauses
+  var maisTarde: DispatchWorkItem?
+  var trocouConta = Date.distantPast, vezDoGrupo = 0
+  var quedas: [ObjectIdentifier: [Date]] = [:]
   var vigiaCobertura: Timer?, vezesCoberta = 0
   var olhoDireito: Any?
   var janelaLista: NSPanel?   // these three, only in test mode
@@ -182,6 +191,9 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
           try { p.setPlaybackQualityRange(alvo, alvo); ultimo = chave; } catch (e) {}
         };
         document.addEventListener('playing', () => setTimeout(melhor, 400), true);
+        ['play', 'pause'].forEach((t) => document.addEventListener(t, (e) => {
+          if (/^(VIDEO|AUDIO)$/.test(e.target.tagName)) try { window.webkit.messageHandlers.tela.postMessage({ acao: 'tocou', tocando: t === 'play' }); } catch (x) {}
+        }, true));
       }
       """
     uc.addUserScript(WKUserScript(source: musica, injectionTime: .atDocumentStart, forMainFrameOnly: true))
@@ -285,6 +297,7 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
     avisarIdiomaAoYouTube { if inicio.url == nil, !inicio.isLoading { inicio.load(URLRequest(url: INICIO)) } }
     // every 10 min, preloaded tabs sitting on their home page refresh in the background
     relogioAtualizar = Timer.scheduledTimer(withTimeInterval: 600, repeats: true) { [weak self] _ in self?.atualizarAbasPorTras() }
+    relogioAtualizar?.tolerance = 60
     filaBotao.bezelStyle = .texturedRounded
     filaBotao.image = icone("fila", tr("Fila"))
     filaBotao.target = self
@@ -393,7 +406,11 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
     comecarPreCarregamento()
   }
   func descartarPagina(_ caminho: String, _ v: WKWebView) {
+    v.navigationDelegate = nil; v.uiDelegate = nil
+    v.stopLoading(); v.setAllMediaPlaybackSuspended(true)
     v.removeFromSuperview()
+    vistaEm[caminho] = nil
+    if carregandoPre === v { carregandoPre = nil; DispatchQueue.main.async { [weak self] in self?.proximaPre() } }
     olhos[ObjectIdentifier(v)] = nil
     prontaEm[ObjectIdentifier(v)] = nil
     caidas.remove(ObjectIdentifier(v))
@@ -401,7 +418,7 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
   }
   func atualizarAbasPorTras() {
     // one tab per turn, the oldest: reloading all of them at once froze the Mac for a while
-    guard Janela.apertoDeMemoria == 1, NSApp.isActive || Janela.testando else { return }
+    guard Janela.apertoDeMemoria == 1, (NSApp.isActive && window?.isVisible == true) || Janela.testando else { return }   // window closed: nobody is waiting for news
     let velhas = paginas.filter { c, v in v !== web && c != abaAtual && caminhoDe(v) == c && !v.isLoading && !caidas.contains(ObjectIdentifier(v)) && c != ABA_MUSICA }
     guard let v = velhas.values.min(by: { (prontaEm[ObjectIdentifier($0)] ?? .distantPast) < (prontaEm[ObjectIdentifier($1)] ?? .distantPast) }) else { return }
     v.isHidden = false
@@ -646,8 +663,7 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
     (NSApp.delegate as? Delegado)?.montarMenu()
     avisarIdiomaAoYouTube { [weak self] in
       guard let self = self else { return }
-      // the Music tab only reloads if in view, to avoid cutting music playing in the background
-      for (c, v) in self.paginas where c != ABA_MUSICA || v === self.web { v.reload() }
+      self.recarregarAbas()
     }
   }
   @objc func escolherTema(_ m: NSMenuItem) { if (m.tag == 1) != claro { alternarTema() } }
@@ -672,8 +688,10 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
     web.evaluateJavaScript(js) { [weak self] r, _ in
       guard let self = self, var url = r as? String, !url.isEmpty else { return }
       if url == "SAIU" {   // no account: reverts to the default icon
+        let tinha = UserDefaults.standard.data(forKey: "fotoConta") != nil
         self.fotoContaURL = ""
         UserDefaults.standard.removeObject(forKey: "fotoConta")
+        if tinha { self.recarregarAbasSemConta() }   // signed out: the other tabs still showed the account that left
         self.botaoConta?.image = icone("conta", "Conta")
         return
       }
@@ -684,7 +702,10 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
         guard let d = d, (resp as? HTTPURLResponse)?.statusCode == 200, let img = NSImage(data: d) else { return }
         DispatchQueue.main.async {
           guard let self = self else { return }
-          if UserDefaults.standard.data(forKey: "fotoConta") == nil { self.recarregarAbasSemConta() }
+          // same photo in another size is the same account
+          let foto = { (s: String) in s.components(separatedBy: "=s")[0] }
+          let outra = !self.fotoContaURL.isEmpty && foto(self.fotoContaURL) != foto(url) && Date().timeIntervalSince(self.trocouConta) > 60
+          if UserDefaults.standard.data(forKey: "fotoConta") == nil || outra { self.trocouConta = Date(); self.recarregarAbasSemConta() }
           self.fotoContaURL = url
           self.botaoConta?.image = Janela.redonda(img)
           UserDefaults.standard.set(d, forKey: "fotoConta")
@@ -780,9 +801,10 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
   }
 
   func marcarSecao() {
-    guard let u = web.url else { return }
-    botaoCinema?.isEnabled = u.path == "/watch"
-    if cinema && u.path != "/watch" { sairCinema() }
+    if let u = web.url {   // a tab opened just now has no address yet, but it is already the current one
+      botaoCinema?.isEnabled = u.path == "/watch"
+      if cinema && u.path != "/watch" { sairCinema() }
+    }
     secoes.selectedSegment = (player != nil && web === player) ? -1 : (abasVisiveis.firstIndex(where: { $0.caminho == abaAtual }) ?? -1)
     //like YouTube: the active tab has a filled icon, the others are outlined
     if estiloDasAbas != "texto" {
@@ -869,6 +891,8 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
     if let i = ocultas.firstIndex(of: caminho) { ocultas.remove(at: i) } else { ocultas.append(caminho) }
     UserDefaults.standard.set(ocultas, forKey: "abasOcultas")
     if ocultas.contains(abaAtual) { navegarAba(ABA_INICIAL) }   //hid the active tab: goes to Subscriptions
+    // a hidden tab has no reason to keep hundreds of MB alive and reload every now and then
+    if ocultas.contains(caminho), let v = paginas[caminho], v !== web { descartarPagina(caminho, v) }
     montarAbas()
     if comecouPre { comecarPreCarregamento() }
   }
@@ -895,6 +919,8 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
     guard let u = URL(string: endereco) else { return }
     // Google and Music pages never open over the video
     if player != nil, web === player, !["www.youtube.com", "youtube.com"].contains(u.host?.lowercased() ?? "") { encolherPlayer() }
+    // the Music tab is another site: YouTube pages open on Home and the song goes on
+    if web !== player, abaAtual == ABA_MUSICA, u.host?.lowercased() != "music.youtube.com" { navegarAba(ABA_INICIAL) }
     web.load(URLRequest(url: u))
   }
   @objc func buscou(_ campo: NSSearchField) {
@@ -917,7 +943,19 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
   // just signed in: the tabs loaded without the account load again, one after the other
   func recarregarAbasSemConta() {
     trocarReserva()
-    for (i, v) in paginas.values.filter({ $0 !== web }).enumerated() { DispatchQueue.main.asyncAfter(deadline: .now() + Double(i) * 1.5) { [weak v] in v?.reload() } }
+    recarregarAbas(menosAFrente: true)
+  }
+  // The one in view now, the others one by one: all together they froze the Mac for a while.
+  // Music only reloads if in view, to avoid cutting what is playing in the background
+  func recarregarAbas(menosAFrente: Bool = false) {
+    if !menosAFrente, web !== player { web.reload() }   // the video in view is never cut
+    let resto = paginas.filter { c, v in v !== web && c != ABA_MUSICA }.values.sorted { a, _ in a === paginas[abaAtual] }
+    for (i, v) in resto.enumerated() {
+      DispatchQueue.main.asyncAfter(deadline: .now() + Double(i) * 1.5 + (menosAFrente ? 0 : 1)) { [weak self, weak v] in
+        guard let self = self, let v = v, self.paginas.values.contains(where: { $0 === v }) else { return }
+        self.caidas.remove(ObjectIdentifier(v)); v.isHidden = false; v.reload()
+      }
+    }
   }
   @objc func trocarConta() { abrir(SITE + "/channel_switcher") }
   //for the large video, the panel opens on its page, which is the one in view
@@ -980,6 +1018,7 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
   func webView(_ w: WKWebView, decidePolicyFor acao: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
     guard let u = acao.request.url, acao.targetFrame?.isMainFrame ?? true else { decisionHandler(.allow); return }
     if u.scheme == "about" || u.scheme == "blob" || u.scheme == "data" { decisionHandler(.allow); return }
+    if u.scheme == "mailto" { if acao.navigationType == .linkActivated { abrirForaDoApp(u) }; decisionHandler(.cancel); return }
     //external link that goes through YouTube's /redirect: opens the destination directly in the browser
     if hostDeDentro(u.host), u.path == "/redirect",
        let q = URLComponents(url: u, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "q" })?.value,
@@ -996,6 +1035,12 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
     }
     if !hostDeDentro(u.host), u.scheme == "http" || u.scheme == "https" {
       abrirForaDoApp(u); decisionHandler(.cancel); return
+    }
+    // Music or Studio link in a description: opens in its place, not over the video
+    if w === player, acao.navigationType == .linkActivated, let h = u.host?.lowercased(), h.hasSuffix(".youtube.com"), h != "www.youtube.com" {
+      decisionHandler(.cancel)
+      if h == "music.youtube.com" { abrirLinks([u]) } else { if web === player { encolherPlayer() }; abrir(u.absoluteString) }
+      return
     }
     //video opened in a tab goes to the player; in the player, a non-video page goes to a tab
     if w !== player, let c = caminhoDeVideo(u) {
@@ -1026,7 +1071,23 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
   //macOS terminates background page processes when memory is low (with preloading, each tab weighs
   //hundreds of MB). Reloading all at once brought the out-of-memory issue back: only the visible one reloads immediately.
   func webViewWebContentProcessDidTerminate(_ w: WKWebView) {
-    if w === reserva { largarReserva() } else if w === web || w === player { w.reload() } else { caidas.insert(ObjectIdentifier(w)) }
+    let k = ObjectIdentifier(w)
+    if w === reserva { largarReserva(); return }
+    guard w === web || w === player else { caidas.insert(k); return }
+    // three falls in a minute: insisting would only heat the Mac. It loads again on the next click
+    quedas[k] = (quedas[k] ?? []).filter { Date().timeIntervalSince($0) < 60 } + [Date()]
+    guard quedas[k]!.count < 4 else { caidas.insert(k); return }
+    if w === player {
+      if cinema { sairCinema() }
+      // back to the same second, not to the start
+      let salvo = UserDefaults.standard.dictionary(forKey: "tocando")
+      if let u = w.url ?? videoPedido, var c = URLComponents(url: u, resolvingAgainstBaseURL: false), let id = idDoVideo(u) {
+        c.queryItems = (c.queryItems ?? []).filter { $0.name != "t" }
+        if salvo?["id"] as? String == id, let t = salvo?["t"] as? Double, t > 3 { c.queryItems?.append(URLQueryItem(name: "t", value: "\(Int(t))s")) }
+        if let novo = c.url { w.load(URLRequest(url: novo)); return }
+      }
+    }
+    if w.url == nil { w.load(URLRequest(url: enderecoDaAba(abaAtual))) } else { w.reload() }
   }
 
   // ---------- test mode: only enables with YT_DEPURAR=<folder> in the environment ----------

@@ -17,8 +17,8 @@ enum Lembrar: String {
     return (try? JSONDecoder().decode([Atalho].self, from: d)) ?? []
   }
   func guardar(_ a: [Atalho]) { UserDefaults.standard.set(try? JSONEncoder().encode(a), forKey: rawValue) }
-  func porNaFrente(_ a: Atalho, max: Int = 12) { guardar(Array(([a] + itens.filter { $0.chave != a.chave }).prefix(max))) }
-  func tirar(_ chave: String) { guardar(itens.filter { $0.chave != chave }) }
+  func porNaFrente(_ a: Atalho, max: Int = 12) { guardar(Array(([a] + itens.filter { x in Set([x.chave] + (x.outros ?? [])).isDisjoint(with: [a.chave] + (a.outros ?? [])) }).prefix(max))) }
+  func tirar(_ chave: String) { guardar(itens.filter { $0.chave != chave && !($0.outros ?? []).contains(chave) }) }
   func tem(_ chave: String) -> Bool { itens.contains { $0.chave == chave || ($0.outros ?? []).contains(chave) } }
 }
 
@@ -359,7 +359,7 @@ extension Janela {
   func vigiarCliqueDireito() {
     olhoDireito = NSEvent.addLocalMonitorForEvents(matching: [.rightMouseDown, .leftMouseDown]) { [weak self] e in
       guard let self = self, e.type == .rightMouseDown || e.modifierFlags.contains(.control),
-            let w = self.secoes.window, e.window === w else { return e }
+            let w = self.secoes.window, e.window === w, w.attachedSheet == nil else { return e }
       if let i = self.secoes.segmento(em: self.secoes.convert(e.locationInWindow, from: nil)) { self.clicouDireitoNaAba(i); return nil }
       return e
     }

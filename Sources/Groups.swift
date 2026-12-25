@@ -33,8 +33,10 @@ extension Janela {
     esconderAteChegar(v, caminho)
     // navigating inside the site is much faster; only works with the full channel URL from the clicked link
     guard let p = ponto, v.url?.host == "www.youtube.com", !v.isLoading else { v.load(URLRequest(url: u)); return }
-    v.callAsyncJavaScript("return window.telaIr ? await window.telaIr(c, p) : false", arguments: ["c": caminho, "p": p], in: nil, in: .page) { [weak v] r in
+    let vez = vezDaEspera
+    v.callAsyncJavaScript("return window.telaIr ? await window.telaIr(c, p) : false", arguments: ["c": caminho, "p": p], in: nil, in: .page) { [weak self, weak v] r in
       if case .success(let ok) = r, (ok as? Bool) == true { return }
+      guard vez == self?.vezDaEspera else { return }   // another page was asked for meanwhile
       v?.load(URLRequest(url: u))
     }
   }
@@ -86,7 +88,7 @@ extension Janela {
       for (i, g) in Grupos.todos.enumerated() {
         let dentro = Grupos.tem(g, caminhos)
         m.addItem(ItemAcao(g.nome, marcado: dentro) {
-          var t = Grupos.todos; guard t.indices.contains(i) else { return }
+          var t = Grupos.todos; guard t.indices.contains(i), t[i].nome == g.nome else { return }
           if dentro { t[i].canais.removeAll { c in !Set([c.chave] + (c.outros ?? [])).isDisjoint(with: caminhos) } } else { t[i].canais.append(a) }
           Grupos.todos = t; self?.gruposMudaram()
           self?.avisoCurto(String(format: tr(dentro ? "Saiu de %@" : "Entrou em %@"), g.nome))
@@ -114,7 +116,7 @@ extension Janela {
       let g = Grupos.todos[i]
       return menu([[ItemAcao(tr("Renomear…"), "ajustes") { [weak self] in
         self?.pedirNome(tr("Renomear grupo"), g.nome) { n in
-          var t = Grupos.todos; guard t.indices.contains(i) else { return }
+          var t = Grupos.todos; guard t.indices.contains(i), t[i].nome == g.nome else { return }
           guard !t.enumerated().contains(where: { $0.offset != i && $0.element.nome == n }) else { self?.avisoCurto(tr("Já existe um grupo com esse nome")); return }
           t[i].nome = n; Grupos.todos = t; self?.gruposMudaram() }
       }, ItemAcao(tr("Apagar grupo"), "apagar") { [weak self] in
@@ -122,7 +124,7 @@ extension Janela {
         t.remove(at: i); Grupos.todos = t; self?.gruposMudaram(); self?.avisoCurto(tr("Grupo apagado"))
       }], g.canais.isEmpty ? [] : [titulo(tr("Clique pra tirar do grupo"))] + g.canais.map { c in
         ItemAcao(c.nome, "fechar") { [weak self] in
-          var t = Grupos.todos; guard t.indices.contains(i) else { return }
+          var t = Grupos.todos; guard t.indices.contains(i), t[i].nome == g.nome else { return }
           t[i].canais.removeAll { $0.chave == c.chave }; Grupos.todos = t; self?.gruposMudaram() }
       }])
   }
@@ -137,7 +139,9 @@ extension Janela {
     let canais = (d["canais"] as? [[String: Any]] ?? []).compactMap { c -> Atalho? in
       guard let k = c["caminho"] as? String, k.hasPrefix("/") else { return nil }
       let outros = c["outros"] as? [String] ?? []
-      return antes.first { !Set([$0.chave] + ($0.outros ?? [])).isDisjoint(with: [k] + outros) } ?? Atalho(chave: k, nome: c["nome"] as? String ?? "", outros: outros)
+      guard var a = antes.first(where: { !Set([$0.chave] + ($0.outros ?? [])).isDisjoint(with: [k] + outros) }) else { return Atalho(chave: k, nome: c["nome"] as? String ?? "", outros: outros) }
+      a.outros = Array(Set((a.outros ?? []) + [k] + outros)).sorted()   // the other addresses of the same channel, learned now
+      return a
     }
     if let i = i { t[i] = Grupo(nome: nome, canais: canais) } else { t.append(Grupo(nome: nome, canais: canais)) }
     Grupos.todos = t; gruposMudaram(); avisoCurto(tr(i == nil ? "Grupo criado" : "Grupo salvo"))
@@ -152,11 +156,13 @@ extension Janela {
   private func irEChamar(_ aba: String, _ funcao: String, _ nome: String) {
     if player != nil && web === player { encolherPlayer() }
     if abaAtual != aba { navegarAba(aba) }
+    vezDoGrupo += 1
+    let vez = vezDoGrupo
     let v = web, js = "return !!(window.\(funcao) && await window.\(funcao)(n))"
-    if v.url?.path != aba, !v.isLoading { v.load(URLRequest(url: enderecoDaAba(aba))) }
+    if let u = v.url, u.path != aba { v.load(URLRequest(url: enderecoDaAba(aba))) }
     // the page might still be loading: retry until it responds
     func tentar(_ n: Int) {
-      guard n < 40, web === v else { return }
+      guard n < 40, web === v, vez == vezDoGrupo else { return }   // another group was chosen meanwhile
       v.callAsyncJavaScript(js, arguments: ["n": nome], in: nil, in: .page) { r in
         if case .success(let ok) = r, (ok as? Bool) == true { return }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.25) { tentar(n + 1) }
@@ -241,7 +247,7 @@ extension Janela {
         return [t[0], t[1], x["videoDuration"] as? Double ?? 0]
       }
       guard !trechos.isEmpty else { return }
-      DispatchQueue.main.async { self?.player?.evaluateJavaScript("window.telaTrechos && window.telaTrechos('\(id)', \(jsonDe(trechos)))") }
+      DispatchQueue.main.async { if Janela.pulaPatrocinio { self?.player?.evaluateJavaScript("window.telaTrechos && window.telaTrechos('\(id)', \(jsonDe(trechos)))") } }
     }.resume()
   }
 }

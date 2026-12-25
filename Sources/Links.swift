@@ -96,7 +96,8 @@ extension Janela {
       case .pagina(let c): abrirNaAba(c); dentro = true
       case .musica(let x):
         if player != nil && web === player { encolherPlayer() }
-        navegarAba(ABA_MUSICA); web.load(URLRequest(url: x)); dentro = true
+        if abaAtual != ABA_MUSICA { navegarAba(ABA_MUSICA) }   // already there, this would go back to its home, over the link
+        web.load(URLRequest(url: x)); dentro = true
       }
     }
     if !fora.isEmpty { Links.abrirNoNavegador(fora) }
