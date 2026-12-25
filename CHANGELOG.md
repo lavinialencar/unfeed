@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.6.1
+
+Scrolling a video page is smoother while the comments load. Some of Unfeed's own style rules made every new comment cost about a third more to draw. The hitch in that moment fell from 0.47 to 0.26 seconds in our test, about the same as plain YouTube on the same engine. Nothing changes in how the pages look.
+
 ## 1.6.0
 
 - **New version notice.** Unfeed asks GitHub once a day and shows a Download button when there is something newer. It never installs by itself, and Settings has a switch

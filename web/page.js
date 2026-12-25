@@ -70,8 +70,12 @@
       window.__telaRegras = regras;
       css = regras.slice(+faixa[1], +faixa[2]).join('\n');
     }
-    s.textContent = css;
+    const [geral, lista, canais] = css.split(/\/\*@(?:lista|canais)\b/).map((x, i) => i ? '/*' + x : x);
+    s.textContent = geral;
     (document.head || html).appendChild(s);
+    const outra = (id, texto) => { if (!texto) return; const f = document.createElement('style'); f.id = id; f.textContent = texto; s.after(f); return f; };
+    const c = outra('tela-estilo-canais', canais); if (c) c.media = html.hasAttribute('tela-canais') ? 'all' : 'not all';
+    if (typeof TELA_PLAYER === 'undefined' || !TELA_PLAYER) outra('tela-estilo-lista', lista);
   }
   porEstilo();
   document.addEventListener('DOMContentLoaded', porEstilo);
@@ -1107,7 +1111,7 @@
   const algumFiltro = () => !!(rePalavras || filtros.isca || filtros.original || filtros.vistos || filtros.membros);
   const marcarCartoes = () => { if (algumFiltro() && !pedidoCartoes) pedidoCartoes = requestAnimationFrame(() => { pedidoCartoes = 0; olharCartoes(); }); };
   function religarOlheiro() {
-    if (algumFiltro() && !olheiro && document.documentElement) { olheiro = new MutationObserver((ms) => { const p = document.getElementById('movie_player'); if (!p || ms.some((m) => !p.contains(m.target))) marcarCartoes(); }); olheiro.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['src', 'href', 'aria-selected'] }); }
+    if (algumFiltro() && !olheiro && document.documentElement) { olheiro = new MutationObserver((ms) => { const fora = [document.getElementById('movie_player'), document.querySelector('ytd-watch-flexy:not([hidden]) ytd-comments')].filter(Boolean); if (ms.some((m) => !fora.some((f) => f.contains(m.target)))) marcarCartoes(); }); olheiro.observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['src', 'href', 'aria-selected'] }); }
     if (!algumFiltro() && olheiro) { olheiro.disconnect(); olheiro = null; }
     olharCartoes();
   }
@@ -1366,6 +1370,7 @@
     if (PAPEL !== 'aba') return;
     const casa = casaDosCanais();
     if (location.pathname !== '/feed/channels') montagem = null;
+    const folha = document.getElementById('tela-estilo-canais'), media = casa ? 'all' : 'not all'; if (folha && folha.media !== media) folha.media = media;
     html.toggleAttribute('tela-canais', !!casa); html.toggleAttribute('tela-montando', !!casa && !!montagem);
     if (!casa) return;
     if (canaisNoGrupo && canaisNoGrupo !== SEM_GRUPO && !grupos.some((g) => g.nome === canaisNoGrupo)) canaisNoGrupo = '';
@@ -1542,6 +1547,18 @@
       }
       [30, 300].forEach((ms) => setTimeout(() => window.dispatchEvent(new Event('resize')), ms));
     };
+    // the side column stays for a playlist or a live chat (see style.css)
+    const LATERAL = 'ytd-watch-flexy:not([hidden]) #secondary :is(ytd-playlist-panel-renderer, ytd-live-chat-frame):not([hidden], [hide-chat-frame])';
+    let colunaVista = null;
+    const olhoLateral = new MutationObserver(() => verLateral());
+    const verLateral = () => {
+      const c = document.querySelector('ytd-watch-flexy:not([hidden]) #secondary');
+      if (c && c !== colunaVista) { colunaVista = c; olhoLateral.disconnect(); olhoLateral.observe(c, { subtree: true, childList: true, attributes: true, attributeFilter: ['hidden', 'hide-chat-frame'] }); }
+      const tem = location.pathname === '/watch' && !!document.querySelector(LATERAL);
+      if (tem !== html.hasAttribute('tela-lateral')) html.toggleAttribute('tela-lateral', tem);
+    };
+    ['yt-navigate-finish', 'yt-page-data-updated'].forEach((e) => window.addEventListener(e, verLateral));
+    setInterval(verLateral, 1000); verLateral();
     new MutationObserver(verPaineis).observe(document.documentElement, { subtree: true, attributes: true, attributeFilter: ['visibility'] });
     window.addEventListener('yt-navigate-finish', verPaineis);
     // live chat: YouTube pins it over the video in theater mode; here the video makes room for it

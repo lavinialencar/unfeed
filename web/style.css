@@ -743,14 +743,15 @@ ytd-browse[page-subtype="playlist"] ytd-playlist-video-renderer #menu {
 ytd-browse[page-subtype="playlist"] ytd-playlist-video-renderer ytd-thumbnail img { visibility: visible !important; }
 
 /* ---------- without the "Up next" column (app Settings): only the player and, below, description and comments ---------- */
-/* a playlist or a live chat is not a suggestion: with one of them open, the column stays, just for it */
-html[tela-sem-recomendacoes] ytd-watch-flexy:where(:not(:has(#secondary :is(ytd-playlist-panel-renderer, ytd-live-chat-frame):not([hidden], [hide-chat-frame])))) #secondary { display: none !important; }
+/* a playlist or a live chat is not a suggestion: with one of them open, the column stays, just for it.
+   page.js marks html with tela-lateral: asking with :has() here made every new comment cost a third more */
+html[tela-sem-recomendacoes]:where(:not([tela-lateral])) ytd-watch-flexy #secondary { display: none !important; }
 /* in a narrow window YouTube switches to a single column and moves the "Up next" list below the description
    (outside #secondary): hides the list itself, wherever it is */
 html[tela-sem-recomendacoes] ytd-watch-flexy #related,
 html[tela-sem-recomendacoes] ytd-watch-flexy ytd-watch-next-secondary-results-renderer { display: none !important; }
-html[tela-sem-recomendacoes] ytd-watch-flexy:where(:not(:has(#secondary :is(ytd-playlist-panel-renderer, ytd-live-chat-frame):not([hidden], [hide-chat-frame])))) #columns { max-width: 1040px !important; }
-html[tela-sem-recomendacoes] ytd-watch-flexy:where(:not(:has(#secondary :is(ytd-playlist-panel-renderer, ytd-live-chat-frame):not([hidden], [hide-chat-frame])))) #primary { width: 100% !important; max-width: none !important; margin: 0 auto !important; }
+html[tela-sem-recomendacoes]:where(:not([tela-lateral])) ytd-watch-flexy #columns { max-width: 1040px !important; }
+html[tela-sem-recomendacoes]:where(:not([tela-lateral])) ytd-watch-flexy #primary { width: 100% !important; max-width: none !important; margin: 0 auto !important; }
 
 /* the video occupies exactly the player area (YouTube calculated 6 px extra and left a dark line
    at top and bottom); outside theater mode, the player background becomes transparent */
@@ -1023,8 +1024,6 @@ html:not([tela-em-grupo]) .tela-g-grade { display: none; }
 .tela-g-dados span { flex: none; }
 .tela-g-recado { grid-column: 1 / -1; margin: 40px 0; font: 400 15px/22px "Roboto", "Arial", sans-serif; color: var(--tela-texto-2); }
 .tela-palavra, .tela-visto, .tela-membro { display: none !important; }
-/* shelf left with only member videos disappears entirely, along with its title */
-ytd-shelf-renderer:has(.tela-membro):not(:has(yt-lockup-view-model:not(.tela-membro), ytd-grid-video-renderer:not(.tela-membro), ytd-video-renderer:not(.tela-membro))) { display: none !important; }
 /* without clickbait: the calm title appears next to the original, which remains hidden */
 :has(+ .tela-titulo) { display: none !important; }
 /* toast with button ("Sponsored skipped", Back) */
@@ -1052,8 +1051,6 @@ html[tela-claro] .tela-c-busca:focus { outline-color: rgba(0,0,0,.35); }
 html[tela-canais] ytd-browse:not([hidden]) ytd-section-list-renderer > #contents {
   display: grid !important; grid-template-columns: repeat(var(--tela-colunas, 3), minmax(0, 1fr)); gap: 16px; padding: 0 56px 40px !important; box-sizing: border-box; width: 100%; max-width: none !important; margin: 0 !important;
 }
-html[tela-canais] ytd-section-list-renderer > #contents :has(ytd-channel-renderer) { display: contents !important; }
-html[tela-canais] ytd-section-list-renderer > #contents :not(:has(ytd-channel-renderer), ytd-channel-renderer *) { grid-column: 1 / -1; }
 html[tela-canais] ytd-section-list-renderer > #contents ytd-channel-renderer {
   grid-column: auto; display: flex !important; align-items: center; min-width: 0; margin: 0 !important; padding: 16px !important; min-height: 88px; border-radius: 12px; box-sizing: border-box;
   background: rgba(255,255,255,.06) !important; transition: background .15s ease;
@@ -1071,7 +1068,6 @@ html[tela-canais] .tela-c-cartao { flex: 1; min-width: 0; display: grid; grid-te
 .tela-c-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .tela-c-nome { align-self: end; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; overflow-wrap: anywhere; font: 500 14px/19px "Roboto", "Arial", sans-serif; color: var(--tela-texto); }
 .tela-c-sub { align-self: start; font: 400 12px/18px "Roboto", "Arial", sans-serif; color: var(--tela-texto-2); }
-.tela-c-nome:has(+ .tela-c-sub:empty) { grid-row: 1 / 3; align-self: center; }
 html[tela-canais] .tela-c-mais {
   appearance: none; flex: none; display: grid; place-items: center; width: 36px; height: 36px; margin-left: 4px; padding: 0; border: 0; border-radius: 50%; cursor: pointer; background: none; color: var(--tela-texto); transition: background .15s ease;
 }
@@ -1081,16 +1077,9 @@ html[tela-canais] ytd-channel-renderer #buttons { flex: none; display: flex; ali
 html[tela-canais] ytd-channel-renderer #buttons * { margin-top: 0 !important; margin-bottom: 0 !important; }
 html[tela-canais] ytd-channel-renderer #buttons > * { margin: 0 !important; padding: 0; }
 /* the YouTube bell button keeps only the bell: clicking it opens the same menu, with unsubscribe */
-html[tela-canais] ytd-section-list-renderer > #contents ytd-channel-renderer #buttons button:has(.ytSpecButtonShapeNextIcon) { width: 36px; min-width: 0; padding: 0; justify-content: center; height: 36px; border-radius: 50% !important; background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-html[tela-canais] ytd-section-list-renderer > #contents ytd-channel-renderer #buttons button:has(.ytSpecButtonShapeNextIcon):hover { background: rgba(128,128,128,.3) !important; }
-html[tela-canais] ytd-section-list-renderer > #contents ytd-channel-renderer #buttons button:has(.ytSpecButtonShapeNextIcon) :is(.ytSpecButtonShapeNextButtonTextContent, .ytSpecButtonShapeNextSecondaryIcon) { display: none !important; }
 html[tela-canais] ytd-channel-renderer #buttons .ytSpecButtonShapeNextIcon { margin: 0 !important; }
 /* Subscribed: hovering turns it into Unsubscribe; only appears on channels that have the bell */
 .tela-c-inscrito { display: none; }
-html[tela-canais] ytd-channel-renderer:has(#buttons .ytSpecButtonShapeNextIcon) > .tela-c-inscrito {
-  appearance: none; flex: none; display: grid; place-items: center; order: 2; height: 32px; margin-left: 8px; padding: 0 12px; border: 0; border-radius: 8px; cursor: pointer;
-  font: 500 14px/32px "Roboto", "Arial", sans-serif; color: var(--tela-texto); background: rgba(255,255,255,.1); transition: background .15s ease;
-}
 .tela-c-inscrito span { grid-area: 1 / 1; }
 .tela-c-inscrito span + span, .tela-c-inscrito:is(:hover, :focus-visible) span:first-child { visibility: hidden; }
 .tela-c-inscrito:is(:hover, :focus-visible) span + span { visibility: visible; }
@@ -1099,7 +1088,6 @@ html[tela-claro][tela-canais] ytd-channel-renderer > .tela-c-inscrito { backgrou
 html[tela-claro][tela-canais] ytd-channel-renderer > .tela-c-inscrito:hover { background: rgba(0,0,0,.12) !important; }
 /* YouTube's order (A-Z) is placed in our bar next to search */
 #tela-canais[com-ordem] .tela-g-faixa { padding-right: 180px; }
-html[tela-canais] ytd-browse:not([hidden]):has(> #tela-canais) { position: relative; }
 html[tela-canais] .tela-c-caminho { position: static !important; transform: none !important; contain: none !important; margin-top: 0 !important; padding-top: 0 !important; }
 html[tela-canais] .tela-c-nada { display: none !important; }
 html[tela-canais] .tela-c-ordem { position: absolute !important; z-index: 2; top: var(--tela-c-topo, 8px); right: 332px; left: auto; width: max-content !important; min-width: 0 !important; height: 32px !important; margin: 0 !important; padding: 0 !important; display: flex !important; align-items: center; }
@@ -1115,7 +1103,6 @@ html[tela-claro][tela-canais] .tela-c-ordenar:hover { background: rgba(0,0,0,.1)
 #tela-canais .tela-g-filtro[data-n]::after { content: attr(data-n); margin-left: 8px; opacity: .6; }
 /* build or edit a group: panel with name and chosen ones; the entire card becomes a selectable button */
 .tela-m-painel, .tela-m-dica, .tela-m-marca { display: none; }
-html[tela-montando] ytd-browse:not([hidden]):has(> #tela-canais) { overflow: visible !important; }
 html[tela-montando] #tela-canais { position: sticky; top: var(--tela-topo, 52px); z-index: 5; background: var(--tela-fundo-canais, #0a0a0b); }
 html[tela-montando] #tela-canais::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 60px; background: inherit; }
 html[tela-claro] { --tela-fundo-canais: #f5f5f7; }
@@ -1254,3 +1241,23 @@ ytd-multi-page-menu-renderer[menu-style="multi-page-menu-style-type-notification
 
 /* closed player waiting for the next video (Rest.swift) */
 html[tela-guardado] ytd-app { visibility: hidden !important; }
+
+/* ---------- rules that only some pages need ----------
+   A :has() makes WebKit look around every time something enters the page, even where it can never match.
+   page.js turns each part below into a sheet of its own, on only where it is used. Keep the markers. */
+/*@lista: never in the video page */
+/* shelf left with only member videos disappears entirely, along with its title */
+ytd-shelf-renderer:has(.tela-membro):not(:has(yt-lockup-view-model:not(.tela-membro), ytd-grid-video-renderer:not(.tela-membro), ytd-video-renderer:not(.tela-membro))) { display: none !important; }
+/*@canais: only with the Channels page open */
+html[tela-canais] ytd-section-list-renderer > #contents :has(ytd-channel-renderer) { display: contents !important; }
+html[tela-canais] ytd-section-list-renderer > #contents :not(:has(ytd-channel-renderer), ytd-channel-renderer, ytd-channel-renderer *) { grid-column: 1 / -1; }
+.tela-c-nome:has(+ .tela-c-sub:empty) { grid-row: 1 / 3; align-self: center; }
+html[tela-canais] ytd-section-list-renderer > #contents ytd-channel-renderer #buttons button:has(.ytSpecButtonShapeNextIcon) { width: 36px; min-width: 0; padding: 0; justify-content: center; height: 36px; border-radius: 50% !important; background: none !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+html[tela-canais] ytd-section-list-renderer > #contents ytd-channel-renderer #buttons button:has(.ytSpecButtonShapeNextIcon):hover { background: rgba(128,128,128,.3) !important; }
+html[tela-canais] ytd-section-list-renderer > #contents ytd-channel-renderer #buttons button:has(.ytSpecButtonShapeNextIcon) :is(.ytSpecButtonShapeNextButtonTextContent, .ytSpecButtonShapeNextSecondaryIcon) { display: none !important; }
+html[tela-canais] ytd-channel-renderer:has(#buttons .ytSpecButtonShapeNextIcon) > .tela-c-inscrito {
+  appearance: none; flex: none; display: grid; place-items: center; order: 2; height: 32px; margin-left: 8px; padding: 0 12px; border: 0; border-radius: 8px; cursor: pointer;
+  font: 500 14px/32px "Roboto", "Arial", sans-serif; color: var(--tela-texto); background: rgba(255,255,255,.1); transition: background .15s ease;
+}
+html[tela-canais] ytd-browse:not([hidden]):has(> #tela-canais) { position: relative; }
+html[tela-montando] ytd-browse:not([hidden]):has(> #tela-canais) { overflow: visible !important; }
