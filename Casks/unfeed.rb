@@ -1,6 +1,6 @@
 cask "unfeed" do
-  version "1.6.1"
-  sha256 "239f4c4a5146e3d2a3605d37ac128b11ec2a73557d02d87aca3f8c6da4369acb"
+  version "1.6.2"
+  sha256 "e5c7d8ddb53a2316ff2557b8482dbecd89cd83b80f31a5acaac15492f1006c5f"
 
   url "https://github.com/lavinialencar/unfeed/releases/download/v#{version}/Unfeed-#{version}.zip"
   name "Unfeed"
