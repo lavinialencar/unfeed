@@ -518,6 +518,7 @@ extension Janela {
       }
     case "nome": nomeNoTeste = q[1]
     case "reabrir": _ = (NSApp.delegate as? Delegado)?.applicationShouldHandleReopen(NSApp, hasVisibleWindows: false)
+    case "pre": let i = NSMenuItem(); i.representedObject = q[1]; escolherPre(i)   // "desligado", "principais", "todas"
     case "pref": let f = q[1].split(separator: " ").map(String.init); mudarPref(f[0], f[1])
     case "quadros":   // where the mini sits, how opaque it is, who has the keyboard
       saida = "janela=\(window?.isVisible ?? false) mini=\(moldura.superview != nil ? "\(moldura.frame)" : "-") opac=\(moldura.alphaValue) fundo=\(fundo.bounds.size) pip=\(emPiP) teclado=\(window?.firstResponder.map { $0 === web ? "pagina" : "\(type(of: $0))" } ?? "-") reserva=\(reserva?.url?.absoluteString ?? "-")"
@@ -586,7 +587,8 @@ extension Janela {
           try? rep.representation(using: .png, properties: [:])?.write(to: pasta.appendingPathComponent("baixa-\(q[1]).png"))
         }
       } else { saida = "sem vista" }
-    case "bloqueio": mudarBloqueio(q[1] == "sim"); saida = String(Bloqueio.ligado)
+    case "bloqueio":   // "sim", "nao", or several in a row ("sim nao"); "ver" only tells
+      q[1].split(separator: " ").filter { $0 != "ver" }.forEach { mudarBloqueio($0 == "sim") }; saida = "\(Bloqueio.ligado) \(Bloqueio.carregado)"
     case "som":   // is the Mac sound cut on? (1 = yes) and does the app still hold the video?
       let g = NSSelectorFromString("_mediaMutedState")
       if let p = player { saida = "mudo=\(p.responds(to: g) ? (p.value(forKey: "_mediaMutedState") as? Int ?? -1) : -2) segura=\(retomarPausado) tem=\(p.responds(to: NSSelectorFromString("_setPageMuted:")))" }

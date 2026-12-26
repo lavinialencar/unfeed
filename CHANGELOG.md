@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.6.2
+
+Six fixes from another review of the code:
+
+- Turning the ad blocker off while it was still loading left it running with the switch off
+- Clicking the Music tab again goes to its home without stopping the song
+- Changing the preload setting no longer closes the Music tab while something is playing
+- youtu.be links in descriptions open inside Unfeed, no longer in your browser
+- Google links clicked on a video page open in your browser, no longer on top of the video
+- Switching accounts quickly could leave the previous account's photo in the corner
+
 ## 1.6.1
 
 Scrolling a video page is smoother while the comments load. Some of Unfeed's own style rules made every new comment cost about a third more to draw. The hitch in that moment fell from 0.47 to 0.26 seconds in our test, about the same as plain YouTube on the same engine. Nothing changes in how the pages look.

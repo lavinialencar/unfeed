@@ -132,6 +132,7 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
   var botaoConta: NSMenuToolbarItem?
   let menuConta = NSMenu()
   var fotoContaURL = ""
+  var fotoContaPedida = ""
   var cinema = false
   let ponte = Ponte()
   let alca = Alca()
@@ -412,7 +413,12 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
     UserDefaults.standard.set(modo, forKey: "preCarregar")
     // frees the memory of tabs that left the list (except the one in view)
     let manter = Set(abasParaPreCarregar + [abaAtual, ABA_INICIAL])
-    for (c, v) in paginas where !manter.contains(c) { descartarPagina(c, v) }
+    for (c, v) in paginas where !manter.contains(c) {
+      guard c == ABA_MUSICA else { descartarPagina(c, v); continue }
+      v.evaluateJavaScript("[...document.querySelectorAll('video,audio')].some(m => !m.paused)") { [weak self, weak v] r, _ in   // a song playing is not idle memory
+        if let self = self, let v = v, (r as? Bool) != true, v !== self.web, self.paginas[c] === v { self.descartarPagina(c, v) }
+      }
+    }
     comecarPreCarregamento()
   }
   func descartarPagina(_ caminho: String, _ v: WKWebView) {
@@ -699,7 +705,7 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
       guard let self = self, var url = r as? String, !url.isEmpty else { return }
       if url == "SAIU" {   // no account: reverts to the default icon
         let tinha = UserDefaults.standard.data(forKey: "fotoConta") != nil
-        self.fotoContaURL = ""
+        self.fotoContaURL = ""; self.fotoContaPedida = ""
         UserDefaults.standard.removeObject(forKey: "fotoConta")
         if tinha { self.recarregarAbasSemConta() }   // signed out: the other tabs still showed the account that left
         self.botaoConta?.image = icone("conta", "Conta")
@@ -707,11 +713,12 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
       }
       if url.hasPrefix("//") { url = "https:" + url }
       guard url != self.fotoContaURL, let u = URL(string: url) else { return }
+      self.fotoContaPedida = url
       // the photo is only marked as downloaded after it arrives: if the network fails, the next page tries again
       URLSession.shared.dataTask(with: u) { [weak self] d, resp, _ in
         guard let d = d, (resp as? HTTPURLResponse)?.statusCode == 200, let img = NSImage(data: d) else { return }
         DispatchQueue.main.async {
-          guard let self = self else { return }
+          guard let self = self, self.fotoContaPedida == url else { return }   // the account changed while this one was on its way
           // same photo in another size is the same account
           let foto = { (s: String) in s.components(separatedBy: "=s")[0] }
           let outra = !self.fotoContaURL.isEmpty && foto(self.fotoContaURL) != foto(url) && Date().timeIntervalSince(self.trocouConta) > 60
@@ -869,8 +876,11 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
     guard let host = v.url?.host?.lowercased(), host == "youtube.com" || host.hasSuffix(".youtube.com") else {
       v.load(URLRequest(url: enderecoDaAba(caminho))); return
     }
-    v.callAsyncJavaScript("return window.telaNavegar ? await window.telaNavegar(c) : false",
-                          arguments: ["c": caminho], in: nil, in: .page) { [weak v] r in
+    // YouTube Music has no script of ours: its own Home button changes the page without stopping the song
+    let js = caminho == ABA_MUSICA
+      ? "const b = document.querySelector('ytmusic-guide-entry-renderer a[href=\"/\"], ytmusic-pivot-bar-item-renderer[tab-id=\"FEmusic_home\"], ytmusic-nav-bar a[href=\"/\"]'); if (!b) return false; b.click(); return true"
+      : "return window.telaNavegar ? await window.telaNavegar(c) : false"
+    v.callAsyncJavaScript(js, arguments: ["c": caminho], in: nil, in: .page) { [weak v] r in
       if case .success(let ok) = r, (ok as? Bool) == true { return }
       v?.load(URLRequest(url: enderecoDaAba(caminho)))
     }
@@ -1035,7 +1045,7 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
     if hostDeDentro(u.host), u.path == "/redirect",
        let q = URLComponents(url: u, resolvingAgainstBaseURL: false)?.queryItems?.first(where: { $0.name == "q" })?.value,
        let fora = URL(string: q) {
-      abrirForaDoApp(fora); decisionHandler(.cancel); return
+      abrirDestino(fora); decisionHandler(.cancel); return
     }
     //Shorts opens as a normal video
     if hostDeDentro(u.host), u.path.hasPrefix("/shorts/") {
@@ -1046,6 +1056,10 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
       return
     }
     if !hostDeDentro(u.host), u.scheme == "http" || u.scheme == "https" {
+      abrirDestino(u); decisionHandler(.cancel); return
+    }
+    // Google link in the video page (the "Learn more" notes, for example): would open over the video
+    if w === player, acao.navigationType == .linkActivated, soDoGoogle(u) {
       abrirForaDoApp(u); decisionHandler(.cancel); return
     }
     // Music or Studio link in a description: opens in its place, not over the video
@@ -1072,10 +1086,25 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
     decisionHandler(.allow)
   }
 
+  // a youtu.be or YouTube address behind an outside link is still ours; the rest goes to the browser
+  func abrirDestino(_ u: URL) {
+    switch Links.destino(u) {
+    case .video, .pagina, .musica: abrirLinks([u])
+    case .fora, .nada: abrirForaDoApp(u)
+    }
+  }
+  // Google, minus the sign-in screen, which has to stay in the app
+  func soDoGoogle(_ u: URL) -> Bool {
+    guard let h = u.host?.lowercased(), h != "accounts.google.com" else { return false }
+    return ["google.com", "google.com.br"].contains { h == $0 || h.hasSuffix("." + $0) }
+  }
+
   //new windows (target=_blank): YouTube and Google stay here, the rest go to the browser
   func webView(_ w: WKWebView, createWebViewWith c: WKWebViewConfiguration, for acao: WKNavigationAction, windowFeatures: WKWindowFeatures) -> WKWebView? {
     if let u = acao.request.url {
-      if let c = caminhoDeVideo(u) { abrirVideo(c) } else if hostDeDentro(u.host) { w.load(URLRequest(url: u)) } else { abrirForaDoApp(u) }
+      if let c = caminhoDeVideo(u) { abrirVideo(c) }
+      else if w === player, soDoGoogle(u) { abrirForaDoApp(u) }
+      else if hostDeDentro(u.host) { w.load(URLRequest(url: u)) } else { abrirDestino(u) }
     }
     return nil
   }

@@ -5,6 +5,8 @@ import WebKit
 enum Bloqueio {
   private static var controle: Any?
   private static var contexto: Any?
+  private static var vez = 0   // switched off (or on again) while loading: the older load gives up
+  static var carregado: Bool { contexto != nil }
   private static let esquema = "safari-web-extension"
   static let pasta: URL? = {
     guard #available(macOS 15.4, *), let u = Bundle.main.resourceURL?.appendingPathComponent("ublock", isDirectory: true),
@@ -34,9 +36,11 @@ enum Bloqueio {
   static func carregar(_ fim: @escaping (Bool) -> Void) {
     guard #available(macOS 15.4, *), let p = pasta, let c = controle as? WKWebExtensionController else { return fim(false) }
     if contexto != nil { return fim(true) }
+    vez += 1; let minha = vez
     Task { @MainActor in
       do {
         let e = try await WKWebExtension(resourceBaseURL: p)
+        guard minha == vez else { return }
         let x = WKWebExtensionContext(for: e)
         x.uniqueIdentifier = "ublock"   // fixed, so its settings survive between launches
         // The address of its pages in Safari, always the same. With the default one (random, another scheme) uBlock does not
@@ -48,12 +52,16 @@ enum Bloqueio {
         contexto = x
         try c.load(x)
         try await x.loadBackgroundContent()
+        guard minha == vez else { return }
         NSLog("unfeed: uBlock Origin Lite \(e.version ?? "") ligado")
         fim(true)
-      } catch { NSLog("unfeed: uBlock Origin Lite falhou: \(error)"); contexto = nil; fim(false) }
+      } catch {
+        guard minha == vez else { return }
+        NSLog("unfeed: uBlock Origin Lite falhou: \(error)"); contexto = nil; fim(false) }
     }
   }
   static func descarregar() {
+    vez += 1
     guard #available(macOS 15.4, *), let c = controle as? WKWebExtensionController, let x = contexto as? WKWebExtensionContext else { return }
     try? c.unload(x); contexto = nil
   }
