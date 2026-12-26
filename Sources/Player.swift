@@ -1260,7 +1260,7 @@ final class Ajustes: NSWindowController {
     grupo("Página do vídeo", (Bloqueio.existe ? [
       linha("Bloquear anúncios", "Com o uBlock Origin Lite. Recarrega as páginas.", chave(Bloqueio.ligado) { d.mudarBloqueio($0) }),
     ] : []) + [
-      linha("Recomendações ao lado do vídeo", nil, chave(!d.semRecomendacoes) { _ in d.alternarRecomendacoes() }),
+      linha("Recomendações ao lado do vídeo", nil, chave(!d.semRecomendacoes) { if $0 == d.semRecomendacoes { d.alternarRecomendacoes() } }),
       linha("Comentários", nil, chave(!guardado.bool(forKey: "semComentarios")) { d.mudarOpcao("semComentarios", !$0, attr: "tela-sem-comentarios") }),
     ])
     grupo("Início e Inscrições", [
@@ -1276,7 +1276,7 @@ final class Ajustes: NSWindowController {
       linha("Dublagem", "Entra sozinha em vídeo de outra língua.", lista([("nao", "Áudio original")] + Janela.linguas, Janela.pref("dublagem").isEmpty ? "nao" : Janela.pref("dublagem")) { d.mudarPref("dublagem", $0) }),
       linha("Legenda", "Entra quando não existe a dublagem.", lista([("nao", "Sem legenda")] + Janela.linguas, Janela.pref("legenda").isEmpty ? "nao" : Janela.pref("legenda")) { d.mudarPref("legenda", $0) }),
       linha("Pular patrocínio", "Trechos marcados pela comunidade do SponsorBlock.", chave(Janela.pulaPatrocinio) { d.mudarPatrocinio($0) }),
-      linha("Vídeo flutuante sozinho", "Quando outra janela cobre o Unfeed por inteiro.", chave(d.pipAoSair) { _ in d.alternarPiPAoSair() }),
+      linha("Vídeo flutuante sozinho", "Quando outra janela cobre o Unfeed por inteiro.", chave(d.pipAoSair) { if $0 != d.pipAoSair { d.alternarPiPAoSair() } }),
     ])
     let zoom = Int((d.web.pageZoom * 100).rounded())
     let tamanhos = Set([80, 90, 100, 110, 120, 130, 150, zoom]).sorted().map { (String($0), "\($0)%") }

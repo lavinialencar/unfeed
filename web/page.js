@@ -432,13 +432,14 @@
     const f = fracao != null ? fracao : (dur ? agora / dur : 0);
     painel.querySelector('.tc-feito').style.width = (f * 100) + '%';
     painel.querySelector('.tc-bola').style.left = (f * 100) + '%';
-    painel.querySelector('.tc-agora').textContent = relogioTexto(fracao != null ? f * dur : agora);
-    painel.querySelector('.tc-resta').textContent = '-' + relogioTexto(dur - (fracao != null ? f * dur : agora));
+    const por = (c, x) => { const e = painel.querySelector(c); if (e.textContent !== x) e.textContent = x; };   // runs 4 times a second: only touches the page when it changes
+    por('.tc-agora', relogioTexto(fracao != null ? f * dur : agora));
+    por('.tc-resta', '-' + relogioTexto(dur - (fracao != null ? f * dur : agora)));
     const play = painel.querySelector('.tc-play');
     const est = tocando() ? 'pausar' : 'tocar';
     if (play.dataset.est !== est) { play.dataset.est = est; play.replaceChildren(icone(est)); }
     const titulo = (document.querySelector('ytd-watch-metadata h1 .tela-titulo') || document.querySelector('ytd-watch-metadata h1') || {}).textContent || document.title.replace(/ - YouTube$/, '');
-    painel.querySelector('.tc-titulo').textContent = titulo.trim();
+    por('.tc-titulo', titulo.trim());
   }
   function mostrarControles() {
     if (!cinema) return;
@@ -1412,7 +1413,13 @@
     const q = new URLSearchParams(location.search), lista = q.get('list');
     let m = null;
     if (location.pathname === '/playlist' && contaNaVisita(lista)) m = { tipo: 'lista', lista, nome: nomeDaPagina() };
-    else if (raizCanal(location.pathname)) m = { tipo: 'canal', caminho: raizCanal(location.pathname), nome: nomeDaPagina() };
+    else if (raizCanal(location.pathname)) {
+      const c = raizCanal(location.pathname); m = { tipo: 'canal', caminho: c, nome: nomeDaPagina() };
+      // the same channel answers by /@name and by /channel/UC...: both go along, or it would show up twice among the visited
+      const b = document.querySelector('ytd-browse[page-subtype="channels"]:not([hidden])'), d = b && b.data && b.data.metadata && b.data.metadata.channelMetadataRenderer;
+      const dois = d ? ['/channel/' + d.externalId, decodeURIComponent((d.vanityChannelUrl || '').replace(/^https?:\/\/[^/]+/, ''))].filter((x) => x.length > 9 || x.startsWith('/@')) : [];
+      if (dois.some((x) => x.toLowerCase() === decodeURIComponent(c).toLowerCase())) m.outros = dois;
+    }
     else if (location.pathname === '/watch' && PAPEL === 'player') {
       const p = player(), r = p && p.getPlayerResponse && p.getPlayerResponse(), v = r && r.videoDetails;
       if (!v || v.videoId !== q.get('v') || !p.getPlayerState || p.getPlayerState() !== 1) return;
@@ -1643,7 +1650,7 @@
       const p = player(); if (!p) return false;
       if (temLegendaLigada()) { vezLegenda++; p.setOption('captions', 'track', {}); mexeuNaLegenda = idAgora(); return false; }
       mexeuNaLegenda = idAgora();
-      return ligarLegenda(p, prefs.leg || 'pt');
+      return ligarLegenda(p, prefs.leg || T('pt'));
     };
     // repeat: applies only to the currently playing video
     let loopDe = '';
@@ -1677,7 +1684,7 @@
       const s = trechos.find(([a, b, dur], i) => !deixados.has(i) && v.currentTime >= a && v.currentTime < Math.min(a + 2.5, b - 0.3) && (!dur || Math.abs(dur - v.duration) < 3));
       if (!s) return;   // who skips alone to the middle of the segment wants to watch: only skips who arrives from the beginning
       p.seekTo(Math.min(s[1], v.duration - 0.2), true);
-      window.telaAviso(T('Patrocínio pulado'), T('Voltar'), () => { deixados.add(trechos.indexOf(s)); p.seekTo(s[0], true); });
+      window.telaAviso(T('Patrocínio pulado'), T('Voltar'), () => { if (trechosDe !== idAgora()) return; deixados.add(trechos.indexOf(s)); p.seekTo(s[0], true); });   // another video by now: nothing to go back to
     }, true);
     // screenshot of the frame on screen, at the original video size
     window.telaFoto = () => {

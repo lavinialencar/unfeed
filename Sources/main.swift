@@ -704,7 +704,7 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
     web.evaluateJavaScript(js) { [weak self] r, _ in
       guard let self = self, var url = r as? String, !url.isEmpty else { return }
       if url == "SAIU" {   // no account: reverts to the default icon
-        let tinha = UserDefaults.standard.data(forKey: "fotoConta") != nil
+        let tinha = UserDefaults.standard.data(forKey: "fotoConta") != nil || !self.fotoContaPedida.isEmpty   // its photo may never have arrived
         self.fotoContaURL = ""; self.fotoContaPedida = ""
         UserDefaults.standard.removeObject(forKey: "fotoConta")
         if tinha { self.recarregarAbasSemConta() }   // signed out: the other tabs still showed the account that left

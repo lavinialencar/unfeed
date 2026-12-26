@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.6.3
+
+Six fixes from reading the last part of the code that had not been reviewed:
+
+- With captions set to off, turning them on for one video brought Portuguese captions, even with the app in English or Spanish
+- A channel hidden right after opening its menu could keep showing part of its videos
+- The same channel could appear twice among the recently visited
+- "Go back" on the skipped sponsor notice, clicked after changing videos, moved the new video
+- Signing out reloads the other tabs even when the account photo had never loaded
+- Two switches in Settings could end up reversed when the same option was changed from a menu
+
 ## 1.6.2
 
 Six fixes from another review of the code:

@@ -227,11 +227,13 @@ extension Janela {
     for i in [abrir, listas, .separator(), titulo(tr("Mais novos")), espera, .separator(), grupos, fixar, esconder, .separator()] { m.addItem(i) }
     linkECompanhia(SITE + caminho).forEach(m.addItem)
     perguntar("return await window.telaCanal(c)", ["c": caminho]) { [weak self, weak m] r in
-      guard let self = self, let m = m else { return }
-      let onde = m.index(of: espera); guard onde >= 0 else { return }
+      guard let self = self else { return }
       let d = r as? [String: Any], v = (d?["videos"] as? [[String: Any]]) ?? []
       if let n = d?["nome"] as? String, !n.isEmpty { nome = n }
       outros = Array(Set([caminho, d?["arroba"] as? String ?? "", (d?["id"] as? String).map { $0.isEmpty ? "" : "/channel/" + $0 } ?? ""].filter { !$0.isEmpty })).sorted()
+      self.completarCanal(Atalho(chave: caminho, nome: nome, outros: outros))
+      guard let m = m else { return }
+      let onde = m.index(of: espera); guard onde >= 0 else { return }
       guard !v.isEmpty else { espera.title = tr("Nenhum vídeo encontrado agora"); return }
       m.removeItem(at: onde)
       var novos: [NSMenuItem] = v.prefix(6).map { x in
@@ -241,6 +243,15 @@ extension Janela {
       let cinco = v.prefix(5).map { x -> [String: Any] in var y = x; y["canal"] = nome; return y }
       if cinco.count > 1 { novos.append(ItemAcao(String(format: tr("Pôr os %d mais novos na fila"), cinco.count), "fila") { [weak self] in self?.porVariosNaFila(cinco) }) }
       for (k, i) in novos.enumerated() { m.insertItem(i, at: onde + k) }
+    }
+  }
+  // hidden or pinned before the menu knew the channel's other address: it is filled in now, or half of its videos would stay
+  func completarCanal(_ a: Atalho) {
+    for l in [Lembrar.canaisEscondidos, .canaisFixados] {
+      var t = l.itens
+      guard let i = t.firstIndex(where: { $0.chave == a.chave }), !Set(a.outros ?? []).isSubset(of: [a.chave] + (t[i].outros ?? [])) else { continue }
+      t[i].outros = a.outros; if t[i].nome.isEmpty { t[i].nome = a.nome }
+      l.guardar(t); if l == .canaisEscondidos { aplicarEscondidos() }
     }
   }
   func aplicarEscondidos() {
@@ -454,7 +465,7 @@ extension Janela {
   func anotarVisita(_ d: [String: Any]) {
     let nome = d["nome"] as? String ?? ""
     switch d["tipo"] as? String {
-    case "canal": if let c = d["caminho"] as? String { Lembrar.canaisVistos.porNaFrente(Atalho(chave: c, nome: nome)) }
+    case "canal": if let c = d["caminho"] as? String { Lembrar.canaisVistos.porNaFrente(Atalho(chave: c, nome: nome, outros: d["outros"] as? [String])) }
     case "lista": if let l = d["lista"] as? String { Lembrar.listasAbertas.porNaFrente(Atalho(chave: l, nome: nome)) }
     case "video":
       guard let id = d["id"] as? String, idDeVideoValido(id) else { return }
