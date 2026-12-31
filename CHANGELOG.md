@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.8.1
+
+- The Shorts filter above search results is hidden again. YouTube had changed how it is built
+- A daily check on GitHub opens YouTube in Unfeed and tells us when something it hides comes back
+
 ## 1.8.0
 
 Unfeed updates itself with one click, and the ad blocker works from the first open in every language.

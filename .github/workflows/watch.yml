@@ -1,0 +1,55 @@
+# Every day: opens YouTube in the published app, signed out, and checks that what Unfeed hides is still hidden.
+# If YouTube changed something, an issue is opened here. Every Monday the app is also opened on other Macs.
+# To stop it: Actions, "YouTube watch", "Disable workflow".
+name: YouTube watch
+on:
+  schedule:
+    - cron: "43 10 * * *"
+    - cron: "17 11 * * 1"
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  youtube:
+    if: github.event.schedule != '17 11 * * 1'
+    runs-on: macos-26
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: gh release download --pattern 'Unfeed-*.zip' --dir package
+      - name: Walk through YouTube
+        id: walk
+        run: |
+          # a slow page is not a change: only what fails twice counts
+          for turn in 1 2; do
+            code=0; python3 -u scripts/check-youtube.py package/Unfeed-*.zip > walk.txt 2>&1 || code=$?
+            cat walk.txt; [ $code = 0 ] && exit 0
+          done
+          echo "code=$code" >> "$GITHUB_OUTPUT"; exit 1
+      - name: Tell us
+        if: failure() && steps.walk.outputs.code == '1'
+        run: |
+          { echo "The daily check found something different on YouTube, twice in a row:"; echo; echo '```'; grep '^CHANGED' walk.txt; echo '```'; echo
+            echo "[Full run]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)"; } > note.md
+          open=$(gh issue list --state open --search 'in:title "YouTube changed something"' --json number --jq '.[0].number // empty')
+          if [ -n "$open" ]; then gh issue comment "$open" --body-file note.md
+          else gh issue create --title "YouTube changed something" --body-file note.md; fi
+  macs:
+    if: github.event_name == 'workflow_dispatch' || github.event.schedule == '17 11 * * 1'
+    strategy:
+      fail-fast: false
+      matrix:
+        mac: [macos-15, macos-15-intel, macos-26, macos-26-intel]
+    runs-on: ${{ matrix.mac }}
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: sw_vers; uname -m
+      - run: gh release download --pattern 'Unfeed-*.zip' --dir package
+      - name: Open the app and check that it blocks ads
+        run: python3 -u scripts/check-package.py package/Unfeed-*.zip

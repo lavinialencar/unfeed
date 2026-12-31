@@ -1886,7 +1886,10 @@
     return m.__telaRotulos;
   }
   function limpar() {
-    if (document.hidden || location.pathname !== '/watch') return;
+    if (document.hidden) return;
+    // the Shorts filter above the search: the new chip has no title for the style to find
+    if (location.pathname === '/results') return somePorTexto('ytd-search yt-chip-cloud-chip-renderer', /^(\s*(Shorts|ショート))+\s*$/);
+    if (location.pathname !== '/watch') return;
     const daIA = rotulosDoPerguntar().map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
     somePorTexto('ytd-watch-metadata #actions button-view-model, ytd-watch-metadata #actions ytd-button-renderer, ytd-watch-metadata #actions yt-button-view-model', new RegExp('^\\s*(?:(?:hype|pergunt\\w*|fa[çc]a (?:uma )?pergunta\\w*|ask|pregunt\\w*|gemini|frage\\w*|poser (?:une )?question\\w*|(?:fai|fare) (?:una )?domand\\w*|chiedi)\\b|質問する|질문하기|ハイプ|提问|提問' + (daIA ? '|(?:' + daIA + ')' : '') + ')', 'i'));
     somePorTexto('ytd-watch-metadata #info span, ytd-watch-metadata #info-container span, ytd-watch-metadata #info a', /pontos de hype|hype points|puntos de hype/i);
@@ -1935,9 +1938,10 @@
   let relogioLimpar = null;
   function ligarLimpeza() {
     clearInterval(relogioLimpar);
-    if (location.pathname !== '/watch') return;
+    const busca = location.pathname === '/results';
+    if (!busca && location.pathname !== '/watch') return;
     limpar();
-    relogioLimpar = setInterval(limpar, 1200);
+    relogioLimpar = setInterval(limpar, busca ? 300 : 1200);
   }
   window.addEventListener('yt-navigate-finish', ligarLimpeza);
   document.addEventListener('DOMContentLoaded', ligarLimpeza);
