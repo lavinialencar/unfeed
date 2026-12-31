@@ -141,7 +141,7 @@ Yes. [uBlock Origin Lite](https://github.com/uBlockOrigin/uBOL-home) comes insid
 
 To turn it off, open Settings and use the **Block ads** switch.
 
-YouTube can tell when a blocker is on and shows a notice about interruptions, which Unfeed hides. If videos start to stall one day, turn the switch off and check for an update, because the filters are updated with the app. Blocking ads goes against YouTube's terms, and creators don't earn from ads you never see.
+YouTube can tell when a blocker is on and shows a notice about interruptions, which Unfeed hides. If videos start to stall one day, turn the switch off and check for an update. The filters come with the app, and a new version comes out every Monday if uBlock has newer ones. Blocking ads goes against YouTube's terms, and creators don't earn from ads you never see.
 
 Sponsor skipping is a different thing: it jumps over the paid segments that creators record inside their videos.
 </details>

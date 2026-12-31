@@ -147,7 +147,9 @@ Settings can export your preferences, groups, queue and shortcuts to a file, and
 
 ## Updates and problems
 
-Once a day, Unfeed asks GitHub which version is the latest. If yours is older, a short notice shows a Download button, and Settings keeps it at the top. The button opens the release page. Nothing installs by itself, and a switch in Settings turns the check off.
+Once a day, Unfeed asks GitHub which version is the latest. If yours is older, a short notice shows an Update button, and Settings keeps it at the top. Clicking it downloads the new version from GitHub, checks it against the hash published there, and swaps the app, which closes and opens again. If a check fails, your version stays as it was and the release page opens. Nothing installs without your click, and a switch in Settings turns the daily check off.
+
+The filters of the ad blocker come with the app. Every Monday, a new version comes out if uBlock Origin Lite has a newer one.
 
 With no internet, a screen says so and the page comes back when the connection does. Try again checks right away.
 

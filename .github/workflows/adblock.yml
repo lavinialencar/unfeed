@@ -1,0 +1,52 @@
+# Every Monday: if there is a newer uBlock Origin Lite, builds the app with it, checks that it blocks, and publishes a release.
+# If any step fails, nothing is published. To stop it: Actions, "Ad blocker", "Disable workflow".
+name: Ad blocker
+on:
+  schedule:
+    - cron: "17 9 * * 1"
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the release (off only builds and checks)
+        type: boolean
+        default: false
+concurrency: adblock
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Look for a newer uBlock Origin Lite
+        id: new
+        run: |
+          version=$(python3 scripts/new-blocker-version.py)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          echo "New version: ${version:-none}"
+      - name: Build
+        if: steps.new.outputs.version != ''
+        run: ./build.sh --package
+      - name: Check that it blocks ads
+        if: steps.new.outputs.version != ''
+        run: python3 scripts/check-package.py "dist/Unfeed-${{ steps.new.outputs.version }}.zip"
+      - name: Publish
+        if: steps.new.outputs.version != '' && (github.event_name == 'schedule' || inputs.publish)
+        env:
+          V: ${{ steps.new.outputs.version }}
+        run: |
+          sha=$(shasum -a 256 "dist/Unfeed-$V.zip" | cut -d' ' -f1)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ublock.sh Resources/Info.plist CHANGELOG.md
+          git commit -m "$V: newer uBlock Origin Lite"
+          git push origin HEAD:main
+          gh release create "v$V" "dist/Unfeed-$V.zip" --title "Unfeed $V" --notes-file dist/notes.md --target "$(git rev-parse HEAD)"
+          sed -i '' -E "s/version \"[0-9.]+\"/version \"$V\"/; s/sha256 \"[0-9a-f]+\"/sha256 \"$sha\"/" Casks/unfeed.rb
+          git commit -am "Homebrew: $V"
+          git push origin HEAD:main

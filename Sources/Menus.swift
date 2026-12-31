@@ -605,6 +605,8 @@ extension Janela {
       if let p = player { saida = "mudo=\(p.responds(to: g) ? (p.value(forKey: "_mediaMutedState") as? Int ?? -1) : -2) segura=\(retomarPausado) tem=\(p.responds(to: NSSelectorFromString("_setPageMuted:")))" }
     case "versao":   // "1.9.0": pretends to be that version and checks for real
       Versao.deTeste = q[1]; UserDefaults.standard.removeObject(forKey: "versaoVista"); UserDefaults.standard.removeObject(forKey: "versaoTentada"); verVersao()
+    case "ublockjs": Bloqueio.porDentro(q[1]) { r in try? r.write(to: pasta.appendingPathComponent("ublock.txt"), atomically: true, encoding: .utf8) }; saida = "asked"
+    case "atualizarapp": atualizarApp(); saida = "andando=\(Atualizador.andando) serve=\(Atualizador.lugarServe)"
     case "versaover": saida = "daqui=\(Versao.daqui) nova=\(Versao.disponivel ?? "-") avisada=\(UserDefaults.standard.string(forKey: "versaoAvisada") ?? "-") 1.10>1.9=\(Versao.maisNova("1.10.0", que: "1.9.0")) 1.9>1.10=\(Versao.maisNova("1.9.0", que: "1.10.0")) igual=\(Versao.maisNova("1.6", que: "1.6.0")) lixo=\(Versao.maisNova("abc", que: "1.0"))"
     case "ajusteclicar":   // presses a button of Settings by its title
       ajustesJanela = ajustesJanela ?? Ajustes(dono: self); ajustesJanela?.montar()

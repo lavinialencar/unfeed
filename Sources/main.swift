@@ -1423,6 +1423,7 @@ final class Delegado: NSObject, NSApplicationDelegate {
     Janela.semRetomar = esperando.contains { if case .video = Links.destino($0) { return true }; return false }
     defer { if !esperando.isEmpty { janela.abrirLinks(esperando); esperando = [] } }
     janela = Janela()
+    Bloqueio.aoFicarPronto = { [weak self] in self?.janela.recarregarSemBloqueio() }
     montarMenu()
     janela.showWindow(nil)
     // test mode: almost invisible window, without taking focus or mouse control

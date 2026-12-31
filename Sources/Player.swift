@@ -1079,7 +1079,7 @@ extension Janela {
     case "acabou": if origem === player { videoAcabou() }
     case "semrede":
       if let o = origem, let u = (d["url"] as? String).flatMap(URL.init(string:)), hostDeDentro(u.host) { faltouRede(o, u) }
-    case "versaonova": abrirVersaoNova()
+    case "versaonova": atualizarApp()
     case "proximovideo": if origem === player { proximoVideo() }
     case "videoanterior": if origem === player { videoAnterior() }
     case "quantosNaFila":
@@ -1244,7 +1244,8 @@ final class Ajustes: NSWindowController {
     }
     let guardado = UserDefaults.standard
     let nova = Versao.disponivel.map { v in
-      [linha(String(format: tr("Unfeed %@ disponível"), v), String(format: tr("Você está na %@."), Versao.daqui), botao("Baixar") { d.abrirVersaoNova() })]
+      [linha(String(format: tr("Unfeed %@ disponível"), v), Atualizador.andando ? tr("Atualizando…") : String(format: tr("Você está na %@."), Versao.daqui) + " " + tr("O app fecha e abre de novo sozinho."),
+             Atualizador.andando ? NSView() : botao("Atualizar o app") { d.atualizarApp() })]
     } ?? []
     grupo("Ajuda", nova + [
       linha("Guia do Unfeed", "Cliques, atalhos e o que o app faz sozinho.", botao("Abrir guia") { d.abrirGuia() }),

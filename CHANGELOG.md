@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.8.0
+
+Unfeed updates itself with one click, and the ad blocker works from the first open in every language.
+
+- **Update** in the notice and in Settings downloads the new version, checks it against the hash GitHub publishes, swaps the app and opens it again. If any check fails, the app stays as it was and the release page opens
+- Fixed: on a Mac in any language but English, a new install could leave video ads playing. uBlock turned on an extra list for that language, macOS never answered one of its requests, and it stopped before finishing. If you had this problem, updating fixes it
+- A page opened before the ad blocker is ready for the first time loads again by itself
+- uBlock Origin Lite 2026.1228.1533
+- Every Monday, a job on GitHub looks for a newer uBlock Origin Lite. It builds the app, checks that ads are still blocked, and only then publishes a version
+
 ## 1.7.0
 
 Unfeed now speaks 10 languages. New ones: German, French, Italian, Japanese, Korean, and Simplified and Traditional Chinese.

@@ -141,7 +141,7 @@ Sim. O [uBlock Origin Lite](https://github.com/uBlockOrigin/uBOL-home) vem dentr
 
 Pra desligar, abra os Ajustes e use a chave **Bloquear anúncios**.
 
-O YouTube percebe quando tem bloqueador ligado e mostra um aviso sobre interrupções, que o Unfeed esconde. Se um dia os vídeos começarem a travar, desligue a chave e veja se tem versão nova, porque os filtros são atualizados junto com o app. Bloquear anúncio vai contra os termos do YouTube, e o criador não ganha pelo anúncio que você não viu.
+O YouTube percebe quando tem bloqueador ligado e mostra um aviso sobre interrupções, que o Unfeed esconde. Se um dia os vídeos começarem a travar, desligue a chave e veja se tem versão nova. Os filtros vêm junto com o app, e toda segunda sai uma versão nova se o uBlock tiver filtros mais recentes. Bloquear anúncio vai contra os termos do YouTube, e o criador não ganha pelo anúncio que você não viu.
 
 Pular patrocínio é outra coisa: pula o trecho pago que o criador gravou dentro do vídeo.
 </details>

@@ -7,6 +7,7 @@ cask "unfeed" do
   desc "Quiet native YouTube app"
   homepage "https://github.com/lavinialencar/unfeed"
 
+  auto_updates true
   depends_on macos: :ventura
 
   app "Unfeed.app"

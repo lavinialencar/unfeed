@@ -1,5 +1,5 @@
 // New version notice and "report a problem". The app only asks GitHub which release is the latest, at most once a day.
-// Nothing about the person or the Mac goes along, and nothing is installed by itself: the button opens the release page.
+// Nothing about the person or the Mac goes along, and nothing is installed by itself: Updater.swift does it when the person clicks.
 import AppKit
 import WebKit
 
@@ -81,7 +81,7 @@ extension Janela {
     guard let v = Versao.disponivel, UserDefaults.standard.string(forKey: "versaoAvisada") != v,
           boasVindas == nil, prontaEm[ObjectIdentifier(web)] != nil, NSApp.isActive || Janela.testando else { return }
     let texto = String(format: tr("Saiu o Unfeed %@"), v)
-    web.evaluateJavaScript("window.telaVersao ? window.telaVersao(\(textoJS(texto)), \(textoJS(tr("Baixar")))) : false") { r, _ in
+    web.evaluateJavaScript("window.telaVersao ? window.telaVersao(\(textoJS(texto)), \(textoJS(tr("Atualizar o app")))) : false") { r, _ in
       if (r as? Bool) == true { UserDefaults.standard.set(v, forKey: "versaoAvisada") }
     }
   }

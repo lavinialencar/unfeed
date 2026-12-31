@@ -31,6 +31,7 @@ This builds the app, installs it in `/Applications` and opens it. An app built o
 | `Sources/Groups.swift` | Channel groups, per-channel memory, hidden words, sponsors |
 | `Sources/CalmTitles.swift` | Original and calmer titles, watched videos |
 | `Sources/AdBlock.swift`, `ublock.sh` | Loading uBlock Origin Lite, and which version of it |
+| `Sources/Updates.swift`, `Sources/Updater.swift` | The daily check for a new version, and the button that installs it |
 | `Sources/Downloads.swift` | Downloads through yt-dlp, the download window and its list |
 | `Sources/Transcript.swift` | Turning captions into text, timed text or SRT |
 | `Sources/Welcome.swift` | The screens of the first open |
@@ -44,10 +45,11 @@ This builds the app, installs it in `/Applications` and opens it. An app built o
 | `Resources/` | App icon and `Info.plist` |
 | `docs/` | The guide and the images |
 | `Casks/unfeed.rb` | The Homebrew cask |
+| `scripts/`, `.github/workflows/adblock.yml` | The Monday job that brings a newer uBlock Origin Lite |
 
 When YouTube changes its site and something breaks, the fix is usually in `web/`.
 
-To update uBlock Origin Lite, run `./ublock.sh --update`, build, and check that ads are still blocked. It changes the version and hash in the script, so commit that file.
+uBlock Origin Lite is updated by the "Ad blocker" job every Monday. To do it by hand, run `./ublock.sh --update`, then `./build.sh --package` and `python3 scripts/check-package.py dist/Unfeed-X.zip`, which opens a separate copy of the app and checks that ads are blocked. The version and hash are in `ublock.sh`, so commit that file.
 
 To add a language, copy `Sources/Strings-en.swift`, translate the right side and add the language in `Sources/Strings.swift`. The Portuguese text is the key for each line.
 

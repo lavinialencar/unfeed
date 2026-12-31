@@ -147,7 +147,9 @@ Os Ajustes exportam preferências, grupos, fila e atalhos pra um arquivo, que vo
 
 ## Versão nova e problemas
 
-Uma vez por dia o Unfeed pergunta ao GitHub qual é a última versão. Se a sua for mais antiga, aparece um aviso curto com o botão Baixar, e ele fica também no alto dos Ajustes. O botão abre a página da versão. Nada se instala sozinho, e uma chave nos Ajustes desliga a pergunta.
+Uma vez por dia o Unfeed pergunta ao GitHub qual é a última versão. Se a sua for mais antiga, aparece um aviso curto com o botão Atualizar o app, que fica também no alto dos Ajustes. Ao clicar, ele baixa a versão nova do GitHub, confere com o código de verificação publicado lá e troca o app, que fecha e abre de novo. Se algo não bater, a sua versão fica como estava e a página da versão abre. Nada se instala sem o seu clique, e uma chave nos Ajustes desliga a pergunta diária.
+
+Os filtros do bloqueador vêm junto com o app. Toda segunda sai uma versão nova, se o uBlock Origin Lite tiver uma mais recente.
 
 Sem internet, uma tela avisa, e a página volta quando a conexão voltar. Tentar de novo confere na hora.
 

@@ -1,16 +1,18 @@
 #!/bin/zsh
 # Downloads the official uBlock Origin Lite for Safari into .ublock (ignored by git). build.sh copies it into the app.
 #   ./ublock.sh            gets the version pinned below and checks its hash
-#   ./ublock.sh --update   pins the latest release
+#   ./ublock.sh --update [version]   pins the latest release, or the one given
 set -e
-VERSION="2026.1223.54"
-SHA256="53a276b05d2e1201ba235427c2ebbf4a0b55f6c15e63b390407fe751a00a075f"
+VERSION="2026.1228.1533"
+SHA256="12d656e88777a71b850a0ba3b06ea8f41be9f21d8a071ee8869a2cd1b3162a9b"
 REPO="uBlockOrigin/uBOL-home"
 cd "$(dirname "$0")"
 WORK="$(mktemp -d)"; trap 'rm -rf "$WORK"' EXIT
 
 if [[ "$1" == --update ]]; then
-  curl -fsSL "https://api.github.com/repos/$REPO/releases/latest" -o "$WORK/latest.json"
+  what="latest"; [[ -n "$2" ]] && what="tags/$2"
+  auth=(); [[ -n "$GH_TOKEN" ]] && auth=(-H "Authorization: Bearer $GH_TOKEN")
+  curl -fsSL "${auth[@]}" "https://api.github.com/repos/$REPO/releases/$what" -o "$WORK/latest.json"
   new=$(plutil -extract tag_name raw -o - "$WORK/latest.json")
   [[ "$new" =~ '^[0-9.]+$' ]] || { echo "Unexpected version: $new"; exit 1; }
   if [[ "$new" != "$VERSION" ]]; then
