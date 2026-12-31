@@ -9,9 +9,9 @@ import WebKit
 enum SemIsca {
   static func lingua(_ s: String) -> String? {
     let r = NLLanguageRecognizer()
-    r.languageConstraints = [.portuguese, .english, .spanish, .french, .italian, .german]
+    r.languageConstraints = [.portuguese, .english, .spanish, .french, .italian, .german, .japanese, .korean, .simplifiedChinese, .traditionalChinese]
     r.processString(s.lowercased())
-    guard let (l, certeza) = r.languageHypotheses(withMaximum: 1).first, certeza > 0.5 else { return nil }
+    guard let (l, certeza) = r.languageHypotheses(withMaximum: 1).first, certeza > 0.5, ![.japanese, .korean, .simplifiedChinese, .traditionalChinese].contains(l) else { return nil }   // no uppercase in these
     return l.rawValue
   }
   private static var conhecidas: [String: Bool] = [:]

@@ -631,7 +631,7 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
     } else {
       UserDefaults.standard.set(escolha, forKey: "idioma")
       // text from macOS itself (Window menu, About panel) updates on the next app launch
-      UserDefaults.standard.set([escolha == "pt" ? "pt-BR" : escolha], forKey: "AppleLanguages")
+      UserDefaults.standard.set([["pt": "pt-BR", "zh": "zh-Hans"][escolha] ?? escolha], forKey: "AppleLanguages")
     }
     aplicarIdioma()
   }
@@ -645,6 +645,11 @@ final class Janela: NSWindowController, NSMenuDelegate, NSToolbarDelegate, WKNav
     case .pt: return "pt"
     case .en: return Locale.current.region?.identifier == "GB" ? "en-GB" : "en"
     case .es: return Locale.current.region?.identifier == "ES" ? "es" : "es-419"
+    case .ja: return "ja"
+    case .zh: return "zh-CN"
+    case .zhHant: return "zh-TW"
+    case .fr: return Locale.current.region?.identifier == "CA" ? "fr-CA" : "fr"
+    case .de, .it, .ko: return escolhido.rawValue
     }
   }
   func avisarIdiomaAoYouTube(_ depois: @escaping () -> Void) {

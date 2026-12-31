@@ -39,7 +39,7 @@ This builds the app, installs it in `/Applications` and opens it. An app built o
 | `Sources/Shortcuts.swift` | Keyboard shortcuts |
 | `Sources/Backup.swift` | Export and import |
 | `Sources/Menus.swift`, `Sources/Guide.swift` | Right-click menus and the guide |
-| `Sources/Strings.swift` | Every text, in three languages |
+| `Sources/Strings-*.swift` | Every text, one file per language. `Strings.swift` decides which one to use |
 | `web/style.css`, `web/page.js` | Styles and rules applied to the YouTube page |
 | `Resources/` | App icon and `Info.plist` |
 | `docs/` | The guide and the images |
@@ -49,13 +49,13 @@ When YouTube changes its site and something breaks, the fix is usually in `web/`
 
 To update uBlock Origin Lite, run `./ublock.sh --update`, build, and check that ads are still blocked. It changes the version and hash in the script, so commit that file.
 
-To add a language, add a column in `Sources/Strings.swift`. The Portuguese text is the key for each line.
+To add a language, copy `Sources/Strings-en.swift`, translate the right side and add the language in `Sources/Strings.swift`. The Portuguese text is the key for each line.
 
 ## Where help is wanted
 
 - **Speed.** Anything that makes a page open sooner or a tab in the background cost less. Include what you measured, before and after.
 - **Accounts that look different.** YouTube tests layouts on some accounts first. If a button or strip shows up for you, a screenshot and a rule in `web/` fix it for everyone.
-- **Languages.** The app speaks English, Portuguese and Spanish.
+- **Languages.** The app speaks English, German, Spanish, French, Italian, Portuguese, Japanese, Korean, and Simplified and Traditional Chinese. Corrections from native speakers are welcome.
 - **Intel Macs and older macOS.** I test on Apple silicon with the current macOS.
 - **Accessibility.** VoiceOver labels and keyboard paths.
 
@@ -72,7 +72,7 @@ What helps a pull request get merged:
 
 - One change per pull request.
 - Anything that hides or changes what people see gets a switch in Settings.
-- New text goes in `Sources/Strings.swift`, in English, Portuguese and Spanish.
+- New text goes in `Sources/Strings-en.swift`, and in the other languages you speak. What is missing in a language shows up in English.
 - No analytics, and no new server without a switch and a line in the README, under "What leaves my Mac?".
 
 Not sure if something fits? Open an [idea](https://github.com/lavinialencar/unfeed/issues/new?template=idea.yml) first and we talk it over there.

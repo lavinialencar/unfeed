@@ -90,9 +90,9 @@ ytd-rich-item-renderer:has(a[href^="/shorts/"]),
 ytd-video-renderer:has(a#thumbnail[href^="/shorts/"]),
 yt-lockup-view-model:has(> div > a[href^="/shorts/"])) { display: none !important; }
 /* dedicated Shorts page never */
-yt-tab-shape[tab-title="Shorts"],
-tp-yt-paper-tab:has(> .tab-content[title="Shorts"]),
-yt-chip-cloud-chip-renderer:has(yt-formatted-string[title="Shorts"]) {
+yt-tab-shape:is([tab-title="Shorts"], [tab-title="ショート"]),
+tp-yt-paper-tab:has(> .tab-content:is([title="Shorts"], [title="ショート"])),
+yt-chip-cloud-chip-renderer:has(yt-formatted-string:is([title="Shorts"], [title="ショート"])) {
   display: none !important;
 }
 

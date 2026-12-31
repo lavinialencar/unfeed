@@ -17,13 +17,13 @@ WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 APP="$WORK/$NAME.app"
 RES="$APP/Contents/Resources"
-mkdir -p "$APP/Contents/MacOS" "$RES"/{en,pt-BR,es}.lproj
+mkdir -p "$APP/Contents/MacOS" "$RES"/{en,de,es,fr,it,pt-BR,ja,ko,zh-Hans,zh-Hant}.lproj
 ditto "$HERE/.ublock" "$RES/ublock"
 cp "$HERE/web/style.css" "$HERE/web/page.js" "$RES/"
 cp "$HERE/Resources/Info.plist" "$APP/Contents/Info.plist"
 /usr/libexec/PlistBuddy -c "Set CFBundleIdentifier $BUNDLE_ID" "$APP/Contents/Info.plist"
 # one folder per language: macOS uses them to translate its own texts (Window menu, About panel)
-touch "$RES"/{en,pt-BR,es}.lproj/InfoPlist.strings
+touch "$RES"/{en,de,es,fr,it,pt-BR,ja,ko,zh-Hans,zh-Hant}.lproj/InfoPlist.strings
 
 # icon (the two smallest sizes use a version with a larger cube)
 SET="$WORK/icon.iconset"; mkdir -p "$SET"

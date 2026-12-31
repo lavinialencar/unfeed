@@ -4,8 +4,19 @@
   <a href="https://github.com/lavinialencar/unfeed/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/download-pt-dark.png"><img src="docs/buttons/download-pt.png" height="40" alt="Baixar pro Mac"></picture></a>&nbsp;
   <a href="#instalar"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/install-pt-dark.png"><img src="docs/buttons/install-pt.png" height="40" alt="Instalar"></picture></a>&nbsp;
   <a href="docs/GUIDE.pt-BR.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/guide-pt-dark.png"><img src="docs/buttons/guide-pt.png" height="40" alt="Guia"></picture></a>&nbsp;
-  <a href="#perguntas"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/questions-pt-dark.png"><img src="docs/buttons/questions-pt.png" height="40" alt="Perguntas"></picture></a>&nbsp;
-  <a href="README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/language-pt-dark.png"><img src="docs/buttons/language-pt.png" height="40" alt="English"></picture></a>
+  <a href="#perguntas"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/questions-pt-dark.png"><img src="docs/buttons/questions-pt.png" height="40" alt="Perguntas"></picture></a>
+</p>
+
+<p align="center">
+  <a href="README.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/language-en-dark.png"><img src="docs/buttons/language-en.png" height="32" alt="English"></picture></a>
+  <a href="README.de.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/language-de-dark.png"><img src="docs/buttons/language-de.png" height="32" alt="Deutsch"></picture></a>
+  <a href="README.es.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/language-es-dark.png"><img src="docs/buttons/language-es.png" height="32" alt="Español"></picture></a>
+  <a href="README.fr.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/language-fr-dark.png"><img src="docs/buttons/language-fr.png" height="32" alt="Français"></picture></a>
+  <a href="README.it.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/language-it-dark.png"><img src="docs/buttons/language-it.png" height="32" alt="Italiano"></picture></a>
+  <a href="README.ja.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/language-ja-dark.png"><img src="docs/buttons/language-ja.png" height="32" alt="日本語"></picture></a>
+  <a href="README.ko.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/language-ko-dark.png"><img src="docs/buttons/language-ko.png" height="32" alt="한국어"></picture></a>
+  <a href="README.zh-CN.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/language-zh-dark.png"><img src="docs/buttons/language-zh.png" height="32" alt="简体中文"></picture></a>
+  <a href="README.zh-TW.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/language-zhHant-dark.png"><img src="docs/buttons/language-zhHant.png" height="32" alt="繁體中文"></picture></a>
 </p>
 
 O Unfeed abre o YouTube numa janela própria do Mac, **com bloqueador de anúncios embutido**, e tira quase tudo o que o YouTube põe entre você e o vídeo. Suas inscrições, playlists e histórico estão todos lá, porque é a sua conta do YouTube.
@@ -92,7 +103,7 @@ Abra outra página e o vídeo vai pro canto. Cubra a janela com outro app e ele 
 - **Links do YouTube** do Mail, do Mensagens e de outros apps podem abrir aqui.
 - **Menus do botão direito** e **atalhos de teclado** que dá pra trocar.
 - **Cópia dos ajustes.** Exporte ajustes, grupos e fila pra um arquivo e importe em outro Mac.
-- Em português, inglês e espanhol, com tema claro e escuro.
+- Em 10 idiomas: português, inglês, espanhol, alemão, francês, italiano, japonês, coreano e chinês (simplificado e tradicional). Com tema claro e escuro.
 
 O [guia](docs/GUIDE.pt-BR.md) mostra cada clique, atalho e ajuste.
 
@@ -177,7 +188,7 @@ Cuido do Unfeed sozinha, então toda sugestão, aviso de erro e pull request aju
 | Sugerir algo, grande ou pequeno | [Mande uma ideia](https://github.com/lavinialencar/unfeed/issues/new?template=idea.yml). Não precisa saber programar |
 | Avisar que algo quebrou ou está lento | [Abra um aviso](https://github.com/lavinialencar/unfeed/issues/new?template=bug.yml) com os passos e a versão do macOS. Pode ser em português |
 | Mexer no código | Abra um pull request. Conserto pequeno não precisa de aviso antes |
-| Colocar o seu idioma | Acrescente uma coluna no [`Strings.swift`](Sources/Strings.swift), onde ficam todos os textos do app |
+| Colocar o seu idioma | Copie o [`Strings-en.swift`](Sources/Strings-en.swift) e traduza. Todos os textos do app ficam ali |
 
 Aviso de lentidão ajuda muito: diga qual página demorou e quantas abas estavam carregadas. O [CONTRIBUTING.md](CONTRIBUTING.md), em inglês, mostra como montar o app, onde fica cada parte e onde a ajuda faz mais falta.
 

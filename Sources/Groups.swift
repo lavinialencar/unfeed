@@ -211,13 +211,13 @@ extension Janela {
   }
   static func velocidade(_ v: Double) -> String {
     let s = String(format: "%g", (v * 100).rounded() / 100)
-    return (idiomaAtual == .en ? s : s.replacingOccurrences(of: ".", with: ",")) + "x"
+    return s.replacingOccurrences(of: ".", with: tr(",")) + "x"
   }
 
   // ---------- hidden words ----------
   static var palavras: String { UserDefaults.standard.string(forKey: "palavras") ?? "" }
   static func palavrasJSON() -> String {
-    jsonDe(palavras.split(whereSeparator: { ",;\n".contains($0) }).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty })
+    jsonDe(palavras.split(whereSeparator: { ",;\n，；、".contains($0) }).map { $0.trimmingCharacters(in: .whitespaces) }.filter { !$0.isEmpty })
   }
   func mudarPalavras(_ s: String) {
     guard s != Janela.palavras else { return }

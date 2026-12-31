@@ -412,7 +412,7 @@ extension NSToolbarItem.Identifier {
 extension Janela {
   var todasPaginas: [WKWebView] { Array(paginas.values) + [player, reserva].compactMap { $0 } }
   //dubbing language, subtitle language ("" = none) and quality. Previously disabled Portuguese stays disabled.
-  static let linguas = [("pt", "Português"), ("en", "Inglês"), ("es", "Espanhol"), ("fr", "Francês"), ("it", "Italiano"), ("de", "Alemão"), ("ja", "Japonês"), ("ko", "Coreano")]
+  static let linguas = [("pt", "Português"), ("en", "Inglês"), ("es", "Espanhol"), ("fr", "Francês"), ("it", "Italiano"), ("de", "Alemão"), ("ja", "Japonês"), ("ko", "Coreano"), ("zh-Hans", "Chinês simplificado"), ("zh-Hant", "Chinês tradicional")]
   static let qualidades = [("hd2160", "4K"), ("hd1440", "1440p"), ("hd1080", "1080p"), ("hd720", "720p"), ("large", "480p"), ("medium", "360p"), ("auto", "Automática")]
   static func pref(_ chave: String) -> String {
     let u = UserDefaults.standard
@@ -421,8 +421,9 @@ extension Janela {
   }
   //if no choice in Settings, uses the Mac language (or the one chosen for the app)
   static var linguaPadrao: String {
-    if escolhaDeIdioma != "auto" { return idiomaAtual.rawValue }
-    let doMac = String((Locale.preferredLanguages.first ?? "en").lowercased().prefix(2))
+    if escolhaDeIdioma != "auto" { return idiomaAtual == .zh ? "zh-Hans" : idiomaAtual.rawValue }
+    let inteiro = Locale.preferredLanguages.first ?? "en"
+    let doMac = inteiro.lowercased().hasPrefix("zh") ? (chinesTradicional(inteiro) ? "zh-Hant" : "zh-Hans") : String(inteiro.lowercased().prefix(2))
     return linguas.contains { $0.0 == doMac } ? doMac : "en"
   }
   static func prefsJSON() -> String { "{dub: '\(pref("dublagem"))', leg: '\(pref("legenda"))', qual: '\(pref("qualidade"))'}" }

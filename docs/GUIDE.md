@@ -111,7 +111,7 @@ Comments and recommendations can be turned off too.
 
 Pick a language for dubbing and one for captions in Settings. When a video is in another language, Unfeed turns on the dub. If there is no dub, it turns on captions.
 
-The app itself is in English, Portuguese and Spanish, and follows your Mac unless you choose one.
+The app itself is in English, German, Spanish, French, Italian, Portuguese, Japanese, Korean, and Simplified and Traditional Chinese, and follows your Mac unless you choose one.
 
 ## Keyboard
 

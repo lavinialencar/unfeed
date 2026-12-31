@@ -980,7 +980,7 @@
   window.telaOpcaoDoCartao = async (qual) => {
     const card = cartaoDireito; if (!card || !card.isConnected) return 'sumiu';
     const bs = [...card.querySelectorAll('button')].filter((b) => !b.closest('.tela-capa-acoes, yt-thumbnail-view-model, ytd-thumbnail') && b.getBoundingClientRect().width);
-    const b = bs.filter((x) => /menu|mais aç|more act|más acc/i.test(x.getAttribute('aria-label') || '')).pop() || bs.pop();
+    const b = bs.filter((x) => /menu|menü|mais aç|more act|más acc|weitere akt|autres act|altre az|メニュー|메뉴|추가 작업|菜单|選單/i.test(x.getAttribute('aria-label') || '')).pop() || bs.pop();
     if (!b) return 'sem menu';
     html.setAttribute('tela-menu-oculto', '');
     try {
@@ -1118,7 +1118,10 @@
   }
   window.telaPalavras = (l) => {
     const p = (l || []).map((x) => simples(x).trim().replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+')).filter(Boolean);
-    rePalavras = p.length ? new RegExp('(?:^|[^\\p{L}\\p{N}])(?:' + p.join('|') + ')(?![\\p{L}\\p{N}])', 'u') : null;
+    // Japanese and Chinese are written without spaces: there the word counts anywhere in the title
+    const colada = (x) => /[\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}]/u.test(x), soltas = p.filter((x) => !colada(x)), coladas = p.filter(colada);
+    const partes = [...(soltas.length ? ['(?:^|[^\\p{L}\\p{N}])(?:' + soltas.join('|') + ')(?![\\p{L}\\p{N}])'] : []), ...coladas];
+    rePalavras = partes.length ? new RegExp(partes.join('|'), 'u') : null;
     religarOlheiro();
   };
   window.telaFiltrosDeVideo = (f) => {
@@ -1315,7 +1318,7 @@
     html.setAttribute('tela-menu-oculto', '');
     sino.click();
     const opcao = await espera(() => [...document.querySelectorAll('tp-yt-iron-dropdown :is(yt-list-item-view-model, ytd-menu-service-item-renderer, tp-yt-paper-item)')]
-      .find((e) => e.getBoundingClientRect().width && /^\s*(cancelar (a )?inscri[cç][aã]o|unsubscribe|cancelar (la )?suscripci[oó]n|anular (la )?suscripci[oó]n)\s*$/i.test(e.textContent)), 2500);
+      .find((e) => e.getBoundingClientRect().width && /^\s*(cancelar (a )?inscri[cç][aã]o|unsubscribe|cancelar (la )?suscripci[oó]n|anular (la )?suscripci[oó]n|deabonnieren|abo beenden|se désabonner|annulla (l')?iscrizione|disiscriviti|(チャンネル)?登録(を)?解除|구독 ?취소|取消订阅|取消訂閱)\s*$/i.test(e.textContent)), 2500);
     if (opcao) (opcao.querySelector('button, a, tp-yt-paper-item') || opcao).click();
     setTimeout(() => html.removeAttribute('tela-menu-oculto'), opcao ? 250 : 0);
   }
@@ -1579,7 +1582,7 @@
     const vigiados = new WeakSet();
     const verAvisos = () => document.querySelectorAll('snackbar-container').forEach((c) => {
       if (vigiados.has(c)) return; vigiados.add(c);
-      const ver = () => c.toggleAttribute('tela-aviso', bloqueando() && /interrup/i.test(c.textContent));
+      const ver = () => c.toggleAttribute('tela-aviso', bloqueando() && /interrup|interruz|unterbrech|中断|중단|中斷/i.test(c.textContent));
       new MutationObserver(ver).observe(c, { subtree: true, childList: true, characterData: true }); ver();
     });
     window.addEventListener('yt-navigate-finish', verAvisos); window.addEventListener('playing', verAvisos, true); verAvisos();
@@ -1734,6 +1737,9 @@
       } catch (e) { return {}; }
     }
     const mesmaLingua = (a, b) => !!a && !!b && a.slice(0, 2).toLowerCase() === b.slice(0, 2).toLowerCase();
+    // Chinese comes in two scripts, and a caption in one does not serve who reads the other: Simplified or Traditional
+    const tradicional = (l) => /hant|-(tw|hk|mo)/i.test(l);
+    const mesmaEscrita = (a, b) => !/^zh/i.test(b) || tradicional(a) === tradicional(b);
     // subtitle that YouTube turns on by itself (or leftover from the previous video) is removed, and checked again for 6 s
     let legendaNossa = false;
     let vezLegenda = 0;   // each new request (turn on or off) cancels the previous one's checks
@@ -1749,13 +1755,14 @@
     // turns on subtitles in the requested language: human-written first, otherwise auto-translation
     function ligarLegenda(p, lingua) {
       const legendas = legendasDoVideo(); if (!legendas.length) return false;
-      const pronta = legendas.find((c) => mesmaLingua(c.languageCode, lingua) && c.kind !== 'asr') || legendas.find((c) => mesmaLingua(c.languageCode, lingua));
+      const iguais = legendas.filter((c) => mesmaLingua(c.languageCode, lingua) && mesmaEscrita(c.languageCode, lingua));
+      const pronta = iguais.find((c) => c.kind !== 'asr') || iguais[0];
       const asr = legendas.find((c) => c.kind === 'asr');
       const base = pronta || (asr && legendas.find((c) => c.languageCode === asr.languageCode && c.kind !== 'asr')) || asr || legendas[0];
       const pedido = { languageCode: base.languageCode, kind: base.kind || '' };
       if (!pronta) pedido.translationLanguage = { languageCode: lingua, languageName: lingua };
       const vez = ++vezLegenda, id = idAgora();
-      const naLingua = () => { try { const t = p.getOption('captions', 'track'), tr = t && t.translationLanguage && t.translationLanguage.languageCode; return !!t && (tr ? mesmaLingua(tr, lingua) : !!t.languageCode && (!!pronta && mesmaLingua(t.languageCode, lingua))); } catch (e) { return false; } };
+      const naLingua = () => { try { const t = p.getOption('captions', 'track'), tr = t && t.translationLanguage && t.translationLanguage.languageCode; return !!t && (tr ? mesmaLingua(tr, lingua) && mesmaEscrita(tr, lingua) : !!t.languageCode && (!!pronta && mesmaLingua(t.languageCode, lingua) && mesmaEscrita(t.languageCode, lingua))); } catch (e) { return false; } };
       const por = () => {   // the subtitle module is sometimes still loading and forgets the request: checks and repeats
         if (vez !== vezLegenda || idAgora() !== id || naLingua()) return;
         try { if (p.loadModule) p.loadModule('captions'); p.setOption('captions', 'track', pedido); } catch (e) {}
@@ -1881,9 +1888,9 @@
   function limpar() {
     if (document.hidden || location.pathname !== '/watch') return;
     const daIA = rotulosDoPerguntar().map((x) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
-    somePorTexto('ytd-watch-metadata #actions button-view-model, ytd-watch-metadata #actions ytd-button-renderer, ytd-watch-metadata #actions yt-button-view-model', new RegExp('^\\s*(?:(?:hype|pergunt\\w*|fa[çc]a (?:uma )?pergunta\\w*|ask|pregunt\\w*|gemini)\\b' + (daIA ? '|(?:' + daIA + ')' : '') + ')', 'i'));
+    somePorTexto('ytd-watch-metadata #actions button-view-model, ytd-watch-metadata #actions ytd-button-renderer, ytd-watch-metadata #actions yt-button-view-model', new RegExp('^\\s*(?:(?:hype|pergunt\\w*|fa[çc]a (?:uma )?pergunta\\w*|ask|pregunt\\w*|gemini|frage\\w*|poser (?:une )?question\\w*|(?:fai|fare) (?:una )?domand\\w*|chiedi)\\b|質問する|질문하기|ハイプ|提问|提問' + (daIA ? '|(?:' + daIA + ')' : '') + ')', 'i'));
     somePorTexto('ytd-watch-metadata #info span, ytd-watch-metadata #info-container span, ytd-watch-metadata #info a', /pontos de hype|hype points|puntos de hype/i);
-    somePorTexto('ytd-menu-service-item-renderer, tp-yt-paper-item, yt-list-item-view-model', /^\s*(valeu|super thanks|thanks|gracias)\b/i);
+    somePorTexto('ytd-menu-service-item-renderer, tp-yt-paper-item, yt-list-item-view-model', /^\s*(?:(valeu|super thanks|thanks|gracias|merci|grazie)\b|超级感谢|超級感謝)/i);
     inscricaoSimples();
   }
   // subscription: YouTube changes the button to a bell with arrow (notifications) after subscribing.
@@ -1892,7 +1899,7 @@
     const d = r.data || (r.__data && r.__data.data) || {};
     if (typeof d.subscribed === 'boolean') return d.subscribed;
     // two-channel video does not say if the user follows: only counts as subscribed if YouTube is not offering "Subscribe"
-    const oferece = [...r.querySelectorAll('button')].some((b) => /^\s*(inscrever-se|subscribe|suscrib\S*)\s*$/i.test(b.textContent || ''));
+    const oferece = [...r.querySelectorAll('button')].some((b) => /^\s*(inscrever-se|subscribe|suscrib\S*|abonnieren|s['’]abonner|iscriviti|チャンネル登録|구독|订阅|訂閱)\s*$/i.test(b.textContent || ''));
     return !oferece && !!r.querySelector('ytd-subscription-notification-toggle-button-renderer-next:not([hidden])');
   }
   function inscricaoSimples() {
@@ -1916,7 +1923,7 @@
       botao.click();
       const achar = (sel, re) => [...document.querySelectorAll(sel)].find((x) => x.offsetParent !== null && re.test(x.textContent || ''));
       const esperar = (f) => new Promise((ok) => { let n = 0; const t = setInterval(() => { const v = f(); if (v || ++n > 30) { clearInterval(t); ok(v); } }, 100); });
-      const sair = await esperar(() => achar('ytd-menu-service-item-renderer, tp-yt-paper-item, yt-list-item-view-model', /cancelar (a )?inscri|unsubscribe|(cancelar|anular) (la )?suscri/i));
+      const sair = await esperar(() => achar('ytd-menu-service-item-renderer, tp-yt-paper-item, yt-list-item-view-model', /cancelar (a )?inscri|unsubscribe|(cancelar|anular) (la )?suscri|deabonnieren|abo beenden|désabonner|annulla (l')?iscrizione|disiscriviti|登録(を)?解除|구독 ?취소|取消订阅|取消訂閱/i));
       if (!sair) return;
       sair.click();
       const ok = await esperar(() => [...document.querySelectorAll('yt-confirm-dialog-renderer #confirm-button button, yt-confirm-dialog-renderer #confirm-button')].find((x) => x.offsetParent !== null));

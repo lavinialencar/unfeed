@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.7.0
+
+Unfeed now speaks 10 languages. New ones: German, French, Italian, Japanese, Korean, and Simplified and Traditional Chinese.
+
+- Every text of the app is translated, from the menus to the guide. It follows your Mac, or choose it in Settings, Language
+- Captions and dubbing can be in Simplified or Traditional Chinese
+- Hiding videos by word works in languages written without spaces between words
+- The Shorts tab on channels is also hidden with YouTube in Japanese
+
 ## 1.6.3
 
 Six fixes from reading the last part of the code that had not been reviewed:

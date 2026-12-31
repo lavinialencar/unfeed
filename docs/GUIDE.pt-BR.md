@@ -111,7 +111,7 @@ Comentários e recomendações também podem ser desligados.
 
 Escolha nos Ajustes a língua da dublagem e a da legenda. Quando o vídeo está em outra língua, o Unfeed liga a dublagem. Se não houver, liga a legenda.
 
-O app está em português, inglês e espanhol, e segue a língua do Mac se você não escolher uma.
+O app está em português, inglês, espanhol, alemão, francês, italiano, japonês, coreano e chinês (simplificado e tradicional), e segue a língua do Mac se você não escolher uma.
 
 ## Teclado
 

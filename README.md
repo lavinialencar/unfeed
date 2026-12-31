@@ -4,8 +4,19 @@
   <a href="https://github.com/lavinialencar/unfeed/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/download-en-dark.png"><img src="docs/buttons/download-en.png" height="40" alt="Download for Mac"></picture></a>&nbsp;
   <a href="#install"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/install-en-dark.png"><img src="docs/buttons/install-en.png" height="40" alt="Install"></picture></a>&nbsp;
   <a href="docs/GUIDE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/guide-en-dark.png"><img src="docs/buttons/guide-en.png" height="40" alt="Guide"></picture></a>&nbsp;
-  <a href="#questions"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/questions-en-dark.png"><img src="docs/buttons/questions-en.png" height="40" alt="Questions"></picture></a>&nbsp;
-  <a href="README.pt-BR.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/language-en-dark.png"><img src="docs/buttons/language-en.png" height="40" alt="Português"></picture></a>
+  <a href="#questions"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/questions-en-dark.png"><img src="docs/buttons/questions-en.png" height="40" alt="Questions"></picture></a>
+</p>
+
+<p align="center">
+  <a href="README.de.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/language-de-dark.png"><img src="docs/buttons/language-de.png" height="32" alt="Deutsch"></picture></a>
+  <a href="README.es.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/language-es-dark.png"><img src="docs/buttons/language-es.png" height="32" alt="Español"></picture></a>
+  <a href="README.fr.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/language-fr-dark.png"><img src="docs/buttons/language-fr.png" height="32" alt="Français"></picture></a>
+  <a href="README.it.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/language-it-dark.png"><img src="docs/buttons/language-it.png" height="32" alt="Italiano"></picture></a>
+  <a href="README.pt-BR.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/language-pt-dark.png"><img src="docs/buttons/language-pt.png" height="32" alt="Português"></picture></a>
+  <a href="README.ja.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/language-ja-dark.png"><img src="docs/buttons/language-ja.png" height="32" alt="日本語"></picture></a>
+  <a href="README.ko.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/language-ko-dark.png"><img src="docs/buttons/language-ko.png" height="32" alt="한국어"></picture></a>
+  <a href="README.zh-CN.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/language-zh-dark.png"><img src="docs/buttons/language-zh.png" height="32" alt="简体中文"></picture></a>
+  <a href="README.zh-TW.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/language-zhHant-dark.png"><img src="docs/buttons/language-zhHant.png" height="32" alt="繁體中文"></picture></a>
 </p>
 
 Unfeed opens YouTube in its own Mac window, **with an ad blocker built in**, and leaves out most of what YouTube puts between you and a video. Your subscriptions, playlists and history are all there, because it is your own YouTube account.
@@ -92,7 +103,7 @@ Open another page and the video moves to the corner. Cover the window with anoth
 - **YouTube links** from Mail, Messages and other apps can open here.
 - **Right-click menus** and **keyboard shortcuts** you can change.
 - **Backup.** Export your settings, groups and queue to a file, and import them on another Mac.
-- In English, Portuguese and Spanish, with light and dark themes.
+- In 10 languages: English, German, Spanish, French, Italian, Portuguese, Japanese, Korean, and Simplified and Traditional Chinese. With light and dark themes.
 
 The [guide](docs/GUIDE.md) covers every click, shortcut and setting.
 
@@ -177,7 +188,7 @@ I look after Unfeed on my own, so every suggestion, bug report and pull request 
 | Suggest something, big or small | [Send an idea](https://github.com/lavinialencar/unfeed/issues/new?template=idea.yml). No code needed |
 | Report something broken or slow | [Report a bug](https://github.com/lavinialencar/unfeed/issues/new?template=bug.yml) with the steps and your macOS version |
 | Change the code | Open a pull request. A small fix needs no issue first |
-| Add your language | Add a column in [`Strings.swift`](Sources/Strings.swift), where every text of the app lives |
+| Add your language | Copy [`Strings-en.swift`](Sources/Strings-en.swift) and translate it. Every text of the app lives there |
 
 Speed reports are especially useful: say which page was slow and how many tabs you had loaded. [CONTRIBUTING.md](CONTRIBUTING.md) shows how to build the app, where each part of the code lives and where help is wanted most.
 
