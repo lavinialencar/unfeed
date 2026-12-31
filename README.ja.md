@@ -23,9 +23,9 @@ Unfeedは、Mac専用のウインドウでYouTubeを開けるアプリです。*
 
 Swiftで書かれており、macOSに標準搭載されているウェブエンジンを使用しています。アプリのサイズは約11MBで、そのほとんどが広告ブロック機能のデータです。
 
-[![デモを見る、95秒、音声あり。要素の多いYouTubeのページと、Unfeedで開いた同じ動画の比較](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)
+[![デモを見る、103秒、音声あり。要素の多いYouTubeのページと、Unfeedで開いた同じ動画の比較](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)
 
-[デモを見る](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)（95秒間）。YouTubeのホーム画面から始まり、Unfeedの画面で終わります。
+[デモを見る](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)（103秒間）。YouTubeのホーム画面から始まり、Unfeedの画面で終わります。
 
 ## 残り続けるキュー
 

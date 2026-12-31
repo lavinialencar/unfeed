@@ -23,9 +23,9 @@ Unfeed 在专属的 Mac 窗口中打开 YouTube，**内置广告拦截器**，�
 
 它使用 Swift 编写，并使用 macOS 自带的网页引擎。下载大小约为 11 MB，其中大部分空间都是广告拦截器。
 
-[![观看演示，带声音的 95 秒。同样的视频，更清爽的 YouTube：拥挤的 YouTube 页面旁边是 Unfeed 中的同一个视频](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)
+[![观看演示，带声音的 103 秒。同样的视频，更清爽的 YouTube：拥挤的 YouTube 页面旁边是 Unfeed 中的同一个视频](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)
 
-[观看演示](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)，95 秒。从 YouTube 首页开始，到 Unfeed 结束。
+[观看演示](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)，103 秒。从 YouTube 首页开始，到 Unfeed 结束。
 
 ## 不会消失的播放队列
 

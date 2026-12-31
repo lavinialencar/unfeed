@@ -23,9 +23,9 @@ Unfeed 以專屬的 Mac 視窗開啟 YouTube，**內建廣告封鎖功能**，�
 
 它是用 Swift 編寫的，並使用 macOS 原生內建的網頁引擎。下載大小約 11 MB，其中大部分是廣告封鎖元件。
 
-[![觀看示範影片，95 秒有聲。一樣的影片，更少的 YouTube：擁擠的 YouTube 頁面旁顯示 Unfeed 中的相同影片](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)
+[![觀看示範影片，103 秒有聲。一樣的影片，更少的 YouTube：擁擠的 YouTube 頁面旁顯示 Unfeed 中的相同影片](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)
 
-[觀看示範影片](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)，95 秒。從 YouTube 首頁開始，在 Unfeed 中結束。
+[觀看示範影片](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)，103 秒。從 YouTube 首頁開始，在 Unfeed 中結束。
 
 ## 隨時保留的佇列
 

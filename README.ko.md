@@ -23,9 +23,9 @@ Unfeed는 전용 Mac 윈도우에서 YouTube를 엽니다. **광고 차단 기�
 
 Swift로 작성되었으며 macOS에 기본 포함된 웹 엔진을 사용합니다. 다운로드 용량은 약 11MB이며, 대부분 광고 차단기 관련 파일입니다.
 
-[![데모 영상 시청, 소리가 나오는 95초 분량. 동일한 동영상, 더 적은 YouTube: 복잡한 YouTube 페이지와 Unfeed의 동일한 동영상 비교](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)
+[![데모 영상 시청, 소리가 나오는 103초 분량. 동일한 동영상, 더 적은 YouTube: 복잡한 YouTube 페이지와 Unfeed의 동일한 동영상 비교](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)
 
-[데모 영상 시청하기](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7), 95초 분량입니다. YouTube 홈 페이지에서 시작하여 Unfeed에서 끝납니다.
+[데모 영상 시청하기](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7), 103초 분량입니다. YouTube 홈 페이지에서 시작하여 Unfeed에서 끝납니다.
 
 ## 사라지지 않는 대기열
 

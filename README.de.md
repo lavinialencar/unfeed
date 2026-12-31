@@ -23,9 +23,9 @@ Unfeed öffnet YouTube in einem eigenen Mac-Fenster, **mit integriertem Werbeblo
 
 Es ist in Swift geschrieben und nutzt die Web-Engine, die bereits in macOS enthalten ist. Der Download ist ca. 11 MB groß, und der größte Teil davon ist der Werbeblocker.
 
-[![Demo ansehen, 95 Sekunden mit Ton. Dasselbe Video, weniger YouTube: eine überfüllte YouTube-Seite neben demselben Video in Unfeed](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)
+[![Demo ansehen, 103 Sekunden mit Ton. Dasselbe Video, weniger YouTube: eine überfüllte YouTube-Seite neben demselben Video in Unfeed](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)
 
-[Demo ansehen](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7), 95 Sekunden. Es startet auf der YouTube-Startseite und endet in Unfeed.
+[Demo ansehen](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7), 103 Sekunden. Es startet auf der YouTube-Startseite und endet in Unfeed.
 
 ## Eine Warteschlange, die bleibt
 
