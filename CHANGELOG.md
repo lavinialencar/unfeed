@@ -3,7 +3,7 @@
 ## 1.8.1
 
 - The Shorts filter above search results is hidden again. YouTube had changed how it is built
-- A daily check on GitHub opens YouTube in Unfeed and tells us when something it hides comes back
+- A daily check on GitHub opens YouTube search and channels in Unfeed and tells us when something it hides comes back
 
 ## 1.8.0
 

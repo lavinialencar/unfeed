@@ -1,4 +1,6 @@
 # Every day: opens YouTube in the published app, signed out, and checks that what Unfeed hides is still hidden.
+# Covers search and channels: YouTube does not play videos without an account on GitHub's network,
+# so the video page is checked by running scripts/check-youtube.py on a Mac before each release.
 # If YouTube changed something, an issue is opened here. Every Monday the app is also opened on other Macs.
 # To stop it: Actions, "YouTube watch", "Disable workflow".
 name: YouTube watch

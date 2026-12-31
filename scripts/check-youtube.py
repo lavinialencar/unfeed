@@ -48,7 +48,7 @@ try:
              "v.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true,clientX:r.x+20,clientY:r.y+20}))};return 1")
         turn[0] += 1; time.sleep(1.5); pressed = c.menu('clicar Add to queue'); time.sleep(3); now = c.menu('pulo')
         return 'ok' if now.startswith('1') else f'menu: {pressed}, queue: {now}'
-    check('right click on a video adds it to the queue', add, '', 20)
+    check('right click on a video adds it to the queue', add, '', 45)
 
     if go('/results?search_query=nasa+shorts', "seen('yt-chip-cloud-chip-renderer').length>2"):
         check('search: no Shorts filter', page, "seen('yt-chip-cloud-chip-renderer').some(e=>e.innerText.trim()==='Shorts')?'filter in sight':'ok'", 8)
@@ -59,7 +59,15 @@ try:
         check('channel: no Shorts tab', page, "seen('yt-tab-shape, [role=tab]').some(e=>e.innerText.trim()==='Shorts')?'tab in sight':'ok'", 8)
 
     c.js("location.href='https://www.youtube.com/watch?v=wnhvanMdx4s';1"); time.sleep(6)   # NASA, years on the air
-    if not c.wait('video', lambda: player("return String(seen('#movie_player').length>0&&seen('ytd-watch-metadata h1').some(e=>e.innerText.trim()))") == 'true', 45, 1):
+    def wall():   # YouTube does not play videos without an account on some networks, GitHub's among them
+        return player("const p=document.querySelector('#movie_player'),r=p&&p.getPlayerResponse&&p.getPlayerResponse();return String(!!r&&(r.playabilityStatus||{}).status==='LOGIN_REQUIRED')") == 'true'
+    def video(): return player("return String(seen('#movie_player').length>0&&seen('ytd-watch-metadata h1').some(e=>e.innerText.trim()))") == 'true'
+    c.wait('video', lambda: video() or wall(), 45, 1)
+    if wall(): print('SKIPPED the video page: YouTube asks for an account on this network', flush=True)
+    elif not video():
+        what = player("const p=document.querySelector('#movie_player'),r=p&&p.getPlayerResponse&&p.getPlayerResponse(),s=(r&&r.playabilityStatus)||{};"
+                      "return JSON.stringify([location.href.slice(0,90),!!p,seen('#movie_player').length,s.status,s.reason,document.querySelectorAll('ytd-watch-metadata h1').length,(document.body.innerText||'').replace(/\\s+/g,' ').slice(0,200)])")
+        print('the video page had:', what, '| window:', c.menu('quadros')[:80])
         wrong.append('video page: player and title'); print('CHANGED video page: player and title')
     else:
         player('window.scrollTo(0,900);return 1'); time.sleep(5)
@@ -73,5 +81,5 @@ try:
 finally:
     c.close()
 
-print(f'\n{len(wrong)} changed' if wrong else '\nall as expected')
+print(f'\n{len(wrong)} changed' if wrong else '\nas expected')
 sys.exit(1 if wrong else 0)

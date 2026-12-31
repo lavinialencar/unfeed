@@ -50,7 +50,7 @@ This builds the app, installs it in `/Applications` and opens it. An app built o
 
 When YouTube changes its site and something breaks, the fix is usually in `web/`.
 
-Changed what Unfeed hides or how it reads a page? Run `python3 scripts/check-youtube.py dist/Unfeed-X.zip`. It walks through search, a channel and a video in a separate copy of the app, signed out. The same check runs every day on GitHub and opens an issue when YouTube changes something.
+Changed what Unfeed hides or how it reads a page? Run `python3 scripts/check-youtube.py dist/Unfeed-X.zip`. It walks through search, a channel and a video in a separate copy of the app, signed out. GitHub runs it every day for search and channels and opens an issue when YouTube changes something. YouTube doesn't play videos on GitHub's network without an account, so the video page is only checked when you run it yourself.
 
 uBlock Origin Lite is updated by the "Ad blocker" job every Monday. To do it by hand, run `./ublock.sh --update`, then `./build.sh --package` and `python3 scripts/check-package.py dist/Unfeed-X.zip`, which opens a separate copy of the app and checks that ads are blocked. The version and hash are in `ublock.sh`, so commit that file.
 
