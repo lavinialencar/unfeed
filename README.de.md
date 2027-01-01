@@ -51,7 +51,7 @@ Klicke auf einem beliebigen Kanal, unter Abos, Startseite oder in der Suche auf 
 
 ## Downloads
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/download.png"><img src="docs/download.gif" alt="Das Download-Fenster mit Typ, Qualität, Format und Ordner"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/download.png"><img src="docs/download.gif" alt="Das Drei-Punkte-Menü öffnet sich, „Video herunterladen“ wird angeklickt, und das Fenster wechselt zwischen Video, Audio und Transkript"></picture>
 
 Öffne das Drei-Punkte-Menü eines Videos (auf dessen Miniaturansicht oder unter dem Player) und wähle **Video herunterladen…**. Wähle die Qualität, das Dateiformat (MP4, MOV, MKV oder WebM) und den Ordner. Für reines Audio stehen M4A, MP3, WAV und Opus zur Verfügung. Eine Download-Liste zeigt den Fortschritt und findet die Datei für dich. Dasselbe Menü speichert die Miniaturansicht und das Transkript als Klartext, Text mit Zeitangaben oder SRT-Untertitel.
 
@@ -59,7 +59,7 @@ Downloads nutzen [yt-dlp](https://github.com/yt-dlp/yt-dlp) und [ffmpeg](https:/
 
 ## Deine Kanäle in Gruppen
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/groups.png"><img src="docs/groups.gif" alt="Erstellung einer Gruppe namens Space mit vier ausgewählten Kanälen"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/groups.png"><img src="docs/groups.gif" alt="Kanäle werden zu einer Gruppe namens Space hinzugefügt, die Gruppe wird erstellt, und die Abos zeigen nur ihre Videos"></picture>
 
 Starte bei den Abos oder auf der Kanalseite. Wähle die Kanäle aus, benenne die Gruppe, und sie wird zu einem Filter oben in den Abos. Klicke auf Space, und du siehst nur Videos von deinen Space-Kanälen. Auf der Kanalseite kannst du außerdem suchen, sortieren und Abos beenden.
 
@@ -90,7 +90,7 @@ Music hat einen eigenen Tab neben deinen Abos, sodass du keine zweite App oder e
 
 ## Beim Stöbern weiterschauen
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/miniplayer.png"><img src="docs/miniplayer.gif" alt="Der Kanal von Kurzgesagt in Unfeed, während unten in der Ecke noch ein Video abgespielt wird"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/miniplayer.png"><img src="docs/miniplayer.gif" alt="Ein Video läuft, die Seite wechselt zurück zum Kanal von Kurzgesagt, und das Video läuft unten in der Ecke weiter"></picture>
 
 Öffne eine andere Seite, und das Video wandert in die Ecke. Verdeckt eine andere App das Fenster, schwebt das Video darüber.
 

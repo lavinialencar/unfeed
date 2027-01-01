@@ -51,7 +51,7 @@ macOS 15.4以降が必要です。[YouTubeでの広告ブロックに関する�
 
 ## ダウンロード
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/download.png"><img src="docs/download.gif" alt="種類、画質、形式、フォルダを選ぶダウンロードウインドウ"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/download.png"><img src="docs/download.gif" alt="3点メニューを開いて動画のダウンロードを選び、ウインドウで動画、音声、文字起こしを切り替える"></picture>
 
 動画のサムネイル上やプレーヤーの下にある3点リーダーメニューを開き、**動画をダウンロード**を選びます。画質、ファイル形式（MP4、MOV、MKV、WebM）、保存先フォルダを指定します。音声のみの場合は、M4A、MP3、WAV、Opusを選べます。ダウンロードリストで進捗状況を確認でき、完了したファイルの場所もすぐに分かります。同じメニューから、サムネイルの保存や、文字起こし（プレーンテキスト、タイムスタンプ付きテキスト、SRT字幕）の保存も行えます。
 
@@ -59,7 +59,7 @@ macOS 15.4以降が必要です。[YouTubeでの広告ブロックに関する�
 
 ## チャンネルをグループで整理
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/groups.png"><img src="docs/groups.gif" alt="4つのチャンネルを選んで「Space」というグループを作成"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/groups.png"><img src="docs/groups.gif" alt="「Space」というグループにチャンネルを追加して作成すると、登録チャンネルにそのグループの動画だけが表示される"></picture>
 
 登録チャンネルまたはチャンネルページから始めます。チャンネルを選んでグループに名前を付けると、登録チャンネルの上部にフィルターとして表示されます。例えば「Space」をクリックすると、宇宙関連のチャンネルの動画だけが表示されます。チャンネルページでは、検索、並び替え、登録解除も行えます。
 
@@ -90,7 +90,7 @@ macOS 15.4以降が必要です。[YouTubeでの広告ブロックに関する�
 
 ## ブラウジング中も動画を見続ける
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/miniplayer.png"><img src="docs/miniplayer.gif" alt="UnfeedでKurzgesagtのチャンネルを開き、下の隅で動画が再生され続けている"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/miniplayer.png"><img src="docs/miniplayer.gif" alt="動画の再生中にKurzgesagtのチャンネルへ戻っても、動画は下の隅で再生され続ける"></picture>
 
 別のページを開くと、動画が隅に移動します。他のアプリでウインドウが隠れると、動画だけが手前に浮かんで表示されます。
 

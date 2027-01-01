@@ -51,7 +51,7 @@ Sur n'importe quelle chaîne, dans Abonnements, Accueil ou la recherche, cliquez
 
 ## Téléchargements
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/download.png"><img src="docs/download.gif" alt="La fenêtre de téléchargement avec le type, la qualité, le format et le dossier"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/download.png"><img src="docs/download.gif" alt="Le menu à trois points s'ouvre, le téléchargement de la vidéo est choisi et la fenêtre passe de la vidéo à l'audio puis à la transcription"></picture>
 
 Ouvrez le menu à 3 points d'une vidéo, sur sa miniature ou sous le lecteur, et choisissez **Télécharger la vidéo…**. Choisissez la qualité, le format de fichier (MP4, MOV, MKV ou WebM) et le dossier. Pour l'audio seul, il y a M4A, MP3, WAV et Opus. Une liste de téléchargement affiche la progression et localise le fichier pour vous. Le même menu enregistre la miniature et la transcription, sous forme de texte brut, de texte avec les horodatages ou de sous-titres SRT.
 
@@ -59,7 +59,7 @@ Les téléchargements utilisent [yt-dlp](https://github.com/yt-dlp/yt-dlp) et [f
 
 ## Vos chaînes, par groupes
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/groups.png"><img src="docs/groups.gif" alt="Création d'un groupe nommé Space avec quatre chaînes sélectionnées"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/groups.png"><img src="docs/groups.gif" alt="Des chaînes sont ajoutées à un groupe nommé Space, le groupe est créé et les abonnements n'affichent que ses vidéos"></picture>
 
 Commencez depuis Abonnements ou depuis la page Chaînes. Choisissez les chaînes, nommez le groupe, et il devient un filtre en haut de la page Abonnements. Cliquez sur Space et vous ne voyez que les vidéos de vos chaînes sur l'espace. La page Chaînes permet également de rechercher, trier et se désabonner.
 
@@ -90,7 +90,7 @@ Music possède son propre onglet, à côté de vos abonnements, de sorte que vou
 
 ## Continuer à regarder pendant que vous naviguez
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/miniplayer.png"><img src="docs/miniplayer.gif" alt="La chaîne de Kurzgesagt dans Unfeed, avec une vidéo en cours de lecture dans le coin inférieur"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/miniplayer.png"><img src="docs/miniplayer.gif" alt="Une vidéo est en cours de lecture, la page revient à la chaîne de Kurzgesagt et la vidéo continue dans le coin inférieur"></picture>
 
 Ouvrez une autre page et la vidéo se déplace dans le coin. Recouvrez la fenêtre avec une autre application et elle flotte au premier plan.
 

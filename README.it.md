@@ -51,7 +51,7 @@ Su qualsiasi canale, su Iscrizioni, Home o nella ricerca, fai clic sul cerchio s
 
 ## Download
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/download.png"><img src="docs/download.gif" alt="La finestra di download con tipo, qualità, formato e cartella"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/download.png"><img src="docs/download.gif" alt="Si apre il menu con i tre puntini, si sceglie di scaricare il video e la finestra passa da video ad audio e trascrizione"></picture>
 
 Apri il menu a 3 puntini di un video, sulla sua miniatura o sotto il lettore, e scegli **Scarica video…**. Scegli la qualità, il formato del file (MP4, MOV, MKV o WebM) e la cartella. Solo per l'audio, ci sono M4A, MP3, WAV e Opus. Un elenco dei download mostra l'avanzamento e individua il file per te. Lo stesso menu salva la miniatura e la trascrizione, come testo normale, testo con orari o sottotitoli SRT.
 
@@ -59,7 +59,7 @@ I download usano [yt-dlp](https://github.com/yt-dlp/yt-dlp) e [ffmpeg](https://f
 
 ## I tuoi canali, in gruppi
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/groups.png"><img src="docs/groups.gif" alt="Creazione di un gruppo chiamato Space con quattro canali selezionati"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/groups.png"><img src="docs/groups.gif" alt="Alcuni canali vengono aggiunti a un gruppo chiamato Space, il gruppo viene creato e le iscrizioni mostrano solo i suoi video"></picture>
 
 Inizia da Iscrizioni o dalla pagina Canali. Scegli i canali, dai un nome al gruppo, e questo diventa un filtro in cima a Iscrizioni. Fai clic su Space e vedi solo i video dei tuoi canali sullo spazio. La pagina Canali ti consente anche di cercare, ordinare e annullare l'iscrizione.
 
@@ -90,7 +90,7 @@ Music ha la sua scheda, accanto alle tue iscrizioni, così non ti serve una seco
 
 ## Continua a guardare mentre navighi
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/miniplayer.png"><img src="docs/miniplayer.gif" alt="Il canale di Kurzgesagt in Unfeed, con un video ancora in riproduzione nell'angolo in basso"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/miniplayer.png"><img src="docs/miniplayer.gif" alt="Un video è in riproduzione, la pagina torna al canale di Kurzgesagt e il video continua nell'angolo in basso"></picture>
 
 Apri un'altra pagina e il video si sposta nell'angolo. Copri la finestra con un'altra app e fluttuerà in primo piano.
 

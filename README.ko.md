@@ -51,7 +51,7 @@ macOS 15.4 이상이 필요합니다. [YouTube 광고 차단에 대해 알아야
 
 ## 다운로드
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/download.png"><img src="docs/download.gif" alt="유형, 화질, 형식, 폴더가 표시된 다운로드 윈도우"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/download.png"><img src="docs/download.gif" alt="점 3개 메뉴를 열어 동영상 다운로드를 선택하고, 윈도우에서 동영상, 오디오, 스크립트를 전환하는 모습"></picture>
 
 썸네일 위나 플레이어 아래에 있는 동영상의 점 3개 메뉴를 열고 **동영상 다운로드…**를 선택합니다. 화질, 파일 형식(MP4, MOV, MKV 또는 WebM) 및 폴더를 선택합니다. 오디오 전용의 경우 M4A, MP3, WAV, Opus를 사용할 수 있습니다. 다운로드 목록에서 진행 상황을 확인하고 파일을 찾을 수 있습니다. 같은 메뉴에서 썸네일과 스크립트를 일반 텍스트, 타임스탬프가 포함된 텍스트 또는 SRT 자막으로 저장할 수 있습니다.
 
@@ -59,7 +59,7 @@ macOS 15.4 이상이 필요합니다. [YouTube 광고 차단에 대해 알아야
 
 ## 그룹으로 관리하는 채널
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/groups.png"><img src="docs/groups.gif" alt="Space라는 이름의 그룹에 4개의 채널이 선택되어 생성되는 모습"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/groups.png"><img src="docs/groups.gif" alt="Space라는 그룹에 채널을 추가해 그룹을 만들면 구독 화면에 그 그룹의 동영상만 표시되는 모습"></picture>
 
 구독 또는 채널 페이지에서 시작합니다. 채널을 선택하고 그룹 이름을 지정하면 구독 페이지 상단에 필터가 생성됩니다. Space를 클릭하면 우주 관련 채널의 동영상만 볼 수 있습니다. 채널 페이지에서는 검색, 정렬, 구독 취소도 할 수 있습니다.
 
@@ -90,7 +90,7 @@ macOS 15.4 이상이 필요합니다. [YouTube 광고 차단에 대해 알아야
 
 ## 탐색 중에도 계속 시청
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/miniplayer.png"><img src="docs/miniplayer.gif" alt="Unfeed의 Kurzgesagt 채널에서 동영상이 구석에서 계속 재생되는 모습"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/miniplayer.png"><img src="docs/miniplayer.gif" alt="동영상 재생 중 Kurzgesagt 채널로 돌아가도 동영상이 아래쪽 구석에서 계속 재생되는 모습"></picture>
 
 다른 페이지를 열면 동영상이 구석로 이동합니다. 다른 앱으로 창을 가리면 위에 떠 있습니다.
 

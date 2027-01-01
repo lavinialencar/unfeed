@@ -51,7 +51,7 @@ Unfeed 在专属的 Mac 窗口中打开 YouTube，**内置广告拦截器**，�
 
 ## 下载
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/download.png"><img src="docs/download.gif" alt="包含类型、画质、格式和文件夹的下载窗口"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/download.png"><img src="docs/download.gif" alt="打开三点菜单，点击下载视频，窗口在视频、音频和文字稿之间切换"></picture>
 
 打开视频的三点菜单（在封面或播放器下方），然后选择**下载视频**。选择画质、文件格式（MP4、MOV、MKV 或 WebM）以及文件夹。如果只需要音频，有 M4A、MP3、WAV 和 Opus 可选。下载列表会显示进度并为你找到文件。通过同一个菜单还可以保存封面以及文字稿（支持纯文本、带时间戳的文本或 SRT 字幕）。
 
@@ -59,7 +59,7 @@ Unfeed 在专属的 Mac 窗口中打开 YouTube，**内置广告拦截器**，�
 
 ## 将你的频道分类管理
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/groups.png"><img src="docs/groups.gif" alt="创建名为“Space”的分组并选中了四个频道"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/groups.png"><img src="docs/groups.gif" alt="将频道添加到名为“Space”的分组并创建，订阅页面只显示该分组的视频"></picture>
 
 从订阅页面或频道页面开始。选择频道，为分组命名，它就会变成订阅页面顶部的筛选器。例如点击“Space”，就只会看到太空类频道的视频。频道页面还允许你进行搜索、排序和取消订阅。
 
@@ -90,7 +90,7 @@ Unfeed 在专属的 Mac 窗口中打开 YouTube，**内置广告拦截器**，�
 
 ## 边浏览边观看
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/miniplayer.png"><img src="docs/miniplayer.gif" alt="Unfeed 中的 Kurzgesagt 频道，右下角仍然在播放视频"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/miniplayer.png"><img src="docs/miniplayer.gif" alt="视频播放时返回 Kurzgesagt 频道页面，视频继续在右下角播放"></picture>
 
 打开另一个页面，视频就会移动到角落。用另一个应用盖住窗口时，它会浮在最上方。
 

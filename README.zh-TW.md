@@ -51,7 +51,7 @@ Unfeed 以專屬的 Mac 視窗開啟 YouTube，**內建廣告封鎖功能**，�
 
 ## 下載
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/download.png"><img src="docs/download.gif" alt="包含類型、畫質、格式與檔案夾的下載視窗"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/download.png"><img src="docs/download.gif" alt="開啟三點選單，點選下載影片，視窗在影片、音訊和逐字稿之間切換"></picture>
 
 開啟影片的 三點選單（位於縮圖上或播放器下方），然後選擇**下載影片…**。選擇畫質、檔案格式（MP4、MOV、MKV 或 WebM）與檔案夾。若只要音訊，則有 M4A、MP3、WAV 與 Opus。下載清單會顯示進度並為你找出檔案。相同的選單也能儲存縮圖與轉錄稿（可選擇純文字、帶時間的文字或 SRT 字幕）。
 
@@ -59,7 +59,7 @@ Unfeed 以專屬的 Mac 視窗開啟 YouTube，**內建廣告封鎖功能**，�
 
 ## 將你的頻道分組
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/groups.png"><img src="docs/groups.gif" alt="建立名為 Space 的群組並選取四個頻道"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/groups.png"><img src="docs/groups.gif" alt="將頻道加入名為 Space 的群組並建立，訂閱頁面只顯示該群組的影片"></picture>
 
 從訂閱內容或頻道頁面開始。選取頻道、命名群組，它就會變成訂閱內容頂端的一個篩選條件。點一下 Space，你就只會看到來自你太空頻道的影片。頻道頁面也支援搜尋、排序與取消訂閱。
 
@@ -90,7 +90,7 @@ Unfeed 以專屬的 Mac 視窗開啟 YouTube，**內建廣告封鎖功能**，�
 
 ## 瀏覽時持續觀看
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/miniplayer.png"><img src="docs/miniplayer.gif" alt="Unfeed 中的 Kurzgesagt 頻道，影片仍在下方角落播放"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/miniplayer.png"><img src="docs/miniplayer.gif" alt="影片播放時返回 Kurzgesagt 頻道頁面，影片繼續在下方角落播放"></picture>
 
 開啟另一個頁面，影片就會移至角落。用另一個 App 覆蓋視窗，它就會浮動在最上方。
 

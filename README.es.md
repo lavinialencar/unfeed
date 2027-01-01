@@ -51,7 +51,7 @@ En cualquier canal, en Suscripciones, Inicio o búsquedas, haz clic en el círcu
 
 ## Descargas
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/download.png"><img src="docs/download.gif" alt="La ventana de descarga con tipo, calidad, formato y carpeta"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/download.png"><img src="docs/download.gif" alt="Se abre el menú de tres puntos, se hace clic en descargar el video y la ventana cambia entre video, audio y transcripción"></picture>
 
 Abre el menú de 3 puntos de un video, en su miniatura o debajo del reproductor, y elige **Descargar video…**. Elige la calidad, el formato de archivo (MP4, MOV, MKV o WebM) y la carpeta. Solo para audio, están M4A, MP3, WAV y Opus. Una lista de descargas muestra el progreso y encuentra el archivo por ti. El mismo menú guarda la miniatura y la transcripción, como texto plano, texto con marcas de tiempo o subtítulos SRT.
 
@@ -59,7 +59,7 @@ Las descargas usan [yt-dlp](https://github.com/yt-dlp/yt-dlp) y [ffmpeg](https:/
 
 ## Tus canales, en grupos
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/groups.png"><img src="docs/groups.gif" alt="Creando un grupo llamado Space con cuatro canales seleccionados"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/groups.png"><img src="docs/groups.gif" alt="Se añaden canales a un grupo llamado Space, se crea el grupo y las suscripciones muestran solo sus videos"></picture>
 
 Empieza desde Suscripciones o desde la página de Canales. Elige los canales, ponle nombre al grupo y se convierte en un filtro en la parte superior de Suscripciones. Haz clic en Space y ves solo los videos de tus canales sobre el espacio. La página de Canales también te permite buscar, ordenar y cancelar suscripciones.
 
@@ -90,7 +90,7 @@ Music tiene su propia pestaña, junto a tus suscripciones, para que no necesites
 
 ## Sigue viendo mientras navegas
 
-<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/miniplayer.png"><img src="docs/miniplayer.gif" alt="El canal de Kurzgesagt en Unfeed, con un video reproduciéndose todavía en la esquina inferior"></picture>
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/miniplayer.png"><img src="docs/miniplayer.gif" alt="Un video se está reproduciendo, la página vuelve al canal de Kurzgesagt y el video sigue en la esquina inferior"></picture>
 
 Abre otra página y el video se mueve a la esquina. Cubre la ventana con otra aplicación y flotará encima.
 
