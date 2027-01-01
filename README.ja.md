@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/lavinialencar/unfeed/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/download-ja-dark.png"><img src="docs/buttons/download-ja.png" height="40" alt="Mac版をダウンロード"></picture></a>&nbsp;
+  <a href="https://lavinialencar.com.br/en/lab/unfeed/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/website-ja-dark.png"><img src="docs/buttons/website-ja.png" height="40" alt="ウェブサイト"></picture></a>&nbsp;
   <a href="#インストール"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/install-ja-dark.png"><img src="docs/buttons/install-ja.png" height="40" alt="インストール"></picture></a>&nbsp;
   <a href="docs/GUIDE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/guide-ja-dark.png"><img src="docs/buttons/guide-ja.png" height="40" alt="ガイド"></picture></a>&nbsp;
   <a href="#よくある質問"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/questions-ja-dark.png"><img src="docs/buttons/questions-ja.png" height="40" alt="よくある質問"></picture></a>

@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/lavinialencar/unfeed/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/download-ko-dark.png"><img src="docs/buttons/download-ko.png" height="40" alt="Mac용 다운로드"></picture></a>&nbsp;
+  <a href="https://lavinialencar.com.br/en/lab/unfeed/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/website-ko-dark.png"><img src="docs/buttons/website-ko.png" height="40" alt="웹사이트"></picture></a>&nbsp;
   <a href="#설치"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/install-ko-dark.png"><img src="docs/buttons/install-ko.png" height="40" alt="설치"></picture></a>&nbsp;
   <a href="docs/GUIDE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/guide-ko-dark.png"><img src="docs/buttons/guide-ko.png" height="40" alt="가이드"></picture></a>&nbsp;
   <a href="#질문"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/questions-ko-dark.png"><img src="docs/buttons/questions-ko.png" height="40" alt="질문"></picture></a>

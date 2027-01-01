@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/lavinialencar/unfeed/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/download-zh-dark.png"><img src="docs/buttons/download-zh.png" height="40" alt="下载 Mac 版"></picture></a>&nbsp;
+  <a href="https://lavinialencar.com.br/en/lab/unfeed/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/website-zh-dark.png"><img src="docs/buttons/website-zh.png" height="40" alt="网站"></picture></a>&nbsp;
   <a href="#安装"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/install-zh-dark.png"><img src="docs/buttons/install-zh.png" height="40" alt="安装"></picture></a>&nbsp;
   <a href="docs/GUIDE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/guide-zh-dark.png"><img src="docs/buttons/guide-zh.png" height="40" alt="指南"></picture></a>&nbsp;
   <a href="#常见问题"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/questions-zh-dark.png"><img src="docs/buttons/questions-zh.png" height="40" alt="常见问题"></picture></a>

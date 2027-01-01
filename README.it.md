@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/lavinialencar/unfeed/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/download-it-dark.png"><img src="docs/buttons/download-it.png" height="40" alt="Scarica per Mac"></picture></a>&nbsp;
+  <a href="https://lavinialencar.com.br/en/lab/unfeed/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/website-it-dark.png"><img src="docs/buttons/website-it.png" height="40" alt="Sito web"></picture></a>&nbsp;
   <a href="#installa"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/install-it-dark.png"><img src="docs/buttons/install-it.png" height="40" alt="Installa"></picture></a>&nbsp;
   <a href="docs/GUIDE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/guide-it-dark.png"><img src="docs/buttons/guide-it.png" height="40" alt="Guida"></picture></a>&nbsp;
   <a href="#domande"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/questions-it-dark.png"><img src="docs/buttons/questions-it.png" height="40" alt="Domande"></picture></a>

@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/lavinialencar/unfeed/releases/latest"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/download-zhHant-dark.png"><img src="docs/buttons/download-zhHant.png" height="40" alt="下載 Mac 版"></picture></a>&nbsp;
+  <a href="https://lavinialencar.com.br/en/lab/unfeed/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/website-zhHant-dark.png"><img src="docs/buttons/website-zhHant.png" height="40" alt="網站"></picture></a>&nbsp;
   <a href="#安裝"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/install-zhHant-dark.png"><img src="docs/buttons/install-zhHant.png" height="40" alt="安裝"></picture></a>&nbsp;
   <a href="docs/GUIDE.md"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/guide-zhHant-dark.png"><img src="docs/buttons/guide-zhHant.png" height="40" alt="指南"></picture></a>&nbsp;
   <a href="#常見問題"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/buttons/questions-zhHant-dark.png"><img src="docs/buttons/questions-zhHant.png" height="40" alt="常見問題"></picture></a>
