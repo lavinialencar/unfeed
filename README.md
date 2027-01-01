@@ -25,7 +25,7 @@ It is written in Swift and uses the web engine that already comes with macOS. Th
 
 [![Watch the demo, 103 seconds with sound. Same video, less YouTube: a crowded YouTube page beside the same video in Unfeed](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)
 
-[Watch the demo](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7), 103 seconds. It starts on the YouTube home page and ends in Unfeed.
+[Watch the demo](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7), 103 seconds. It starts on the YouTube home page and ends in Unfeed. More on the [website](https://lavinialencar.com.br/en/lab/unfeed/).
 
 ## A queue that stays
 
@@ -51,7 +51,7 @@ On any channel, on Subscriptions, Home or search, click the circle on a thumbnai
 
 ## Downloads
 
-![The download window with type, quality, format and folder](docs/download.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/download.png"><img src="docs/download.gif" alt="The 3-dot menu opens, Download video is clicked, and the window switches between video, audio and transcript"></picture>
 
 Open the 3-dot menu of a video, on its thumbnail or under the player, and pick **Download video**. Choose the quality, the file format (MP4, MOV, MKV or WebM) and the folder. For audio only, there is M4A, MP3, WAV and Opus. A download list shows the progress and finds the file for you. The same menu saves the thumbnail and the transcript, as plain text, text with times or SRT subtitles.
 
@@ -59,7 +59,7 @@ Downloads use [yt-dlp](https://github.com/yt-dlp/yt-dlp) and [ffmpeg](https://ff
 
 ## Your channels, in groups
 
-![Creating a group called Space with four channels selected](docs/groups.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/groups.png"><img src="docs/groups.gif" alt="Channels are added to a group called Space, the group is created, and Subscriptions shows only its videos"></picture>
 
 Start from Subscriptions or from the Channels page. Pick the channels, name the group, and it becomes a filter at the top of Subscriptions. Click Space and you only see videos from your space channels. The Channels page also lets you search, sort and unsubscribe.
 
@@ -71,7 +71,7 @@ Music has its own tab, next to your subscriptions, so you don't need a second ap
 
 ## Only the videos
 
-![A video with no comments or suggestions around it, and the switches for ads, comments and the rest](docs/clean.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/clean.png"><img src="docs/clean.gif" alt="The Comments and Recommendations switches are turned off one by one, and each part leaves the video page"></picture>
 
 **Gone from the start**
 
@@ -90,7 +90,7 @@ Music has its own tab, next to your subscriptions, so you don't need a second ap
 
 ## Keep watching while you browse
 
-![Kurzgesagt's channel in Unfeed, with a video still playing in the bottom corner](docs/miniplayer.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/miniplayer.png"><img src="docs/miniplayer.gif" alt="A video is playing, the page goes back to Kurzgesagt's channel, and the video keeps playing in the bottom corner"></picture>
 
 Open another page and the video moves to the corner. Cover the window with another app and it floats on top.
 
@@ -127,6 +127,8 @@ Download the zip from the [latest release](https://github.com/lavinialencar/unfe
 macOS will say it can't verify Unfeed, because the app doesn't have Apple's paid signature. Click **Done**, open System Settings, then Privacy & Security, and click **Open Anyway**. Confirm in the window that comes up. You only do this once.
 
 ![Three steps: open Unfeed and click Done, click Open Anyway in Privacy & Security, then click Open Anyway again to confirm](docs/first-open-en.png)
+
+[Watch the install](https://youtu.be/2oCdQ8iv2Ys) in a 1-minute video.
 
 Then Unfeed asks what you want to see, and lets you sign in with Google or use it without an account.
 

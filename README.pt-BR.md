@@ -25,7 +25,7 @@ Ele é escrito em Swift e usa o motor de páginas que já vem no macOS. O downlo
 
 [![Assista à demonstração, 103 segundos com som. A página cheia do YouTube ao lado do mesmo vídeo no Unfeed](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)
 
-[Assista à demonstração](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7), 103 segundos, em inglês. Ela começa no Início do YouTube e termina no Unfeed.
+[Assista à demonstração](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7), 103 segundos, em inglês. Ela começa no Início do YouTube e termina no Unfeed. Tem mais no [site](https://lavinialencar.com.br/lab/unfeed/).
 
 ## Uma fila que não some
 
@@ -51,7 +51,7 @@ Num canal, nas Inscrições, no Início ou na busca, clique no círculo da capa 
 
 ## Downloads
 
-![A janela de baixar, com tipo, qualidade, formato e pasta](docs/download.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/download.png"><img src="docs/download.gif" alt="O menu de três pontinhos abre, Baixar vídeo é clicado e a janela troca entre vídeo, áudio e transcrição"></picture>
 
 Abra os 3 pontinhos de um vídeo, na capa ou embaixo do player, e escolha **Baixar vídeo**. Você decide a qualidade, o formato do arquivo (MP4, MOV, MKV ou WebM) e a pasta. Pra levar só o som, tem M4A, MP3, WAV e Opus. Uma lista mostra o andamento e acha o arquivo. O mesmo menu salva a capa e a transcrição, em texto corrido, texto com o tempo ou legenda SRT.
 
@@ -59,7 +59,7 @@ Os downloads usam o [yt-dlp](https://github.com/yt-dlp/yt-dlp) e o [ffmpeg](http
 
 ## Seus canais em grupos
 
-![Criando um grupo chamado Space com quatro canais marcados](docs/groups.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/groups.png"><img src="docs/groups.gif" alt="Canais entram num grupo chamado Space, o grupo é criado e as Inscrições mostram só os vídeos dele"></picture>
 
 Comece pelas Inscrições ou pela página Canais. Marque os canais, dê um nome, e o grupo vira filtro no topo das Inscrições. Clicou em Space, só aparecem os vídeos dos seus canais de espaço. Na página Canais também dá pra buscar, ordenar e cancelar inscrição.
 
@@ -71,7 +71,7 @@ A música tem aba própria, do lado das suas inscrições, e você não precisa 
 
 ## Só os vídeos
 
-![Um vídeo sem comentários nem sugestões em volta, e as chaves de anúncios, comentários e do resto](docs/clean.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/clean.png"><img src="docs/clean.gif" alt="As chaves de comentários e de sugestões são desligadas uma a uma, e cada parte some da página do vídeo"></picture>
 
 **Já vem sem**
 
@@ -90,7 +90,7 @@ A música tem aba própria, do lado das suas inscrições, e você não precisa 
 
 ## Continue vendo enquanto navega
 
-![Canal do Kurzgesagt no Unfeed, com um vídeo tocando no canto de baixo](docs/miniplayer.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/miniplayer.png"><img src="docs/miniplayer.gif" alt="Um vídeo está tocando, a página volta pro canal do Kurzgesagt e o vídeo continua no canto de baixo"></picture>
 
 Abra outra página e o vídeo vai pro canto. Cubra a janela com outro app e ele flutua por cima.
 
@@ -127,6 +127,8 @@ Baixe o zip da [última versão](https://github.com/lavinialencar/unfeed/release
 O macOS vai dizer que não consegue verificar o Unfeed, porque ele não tem a assinatura paga da Apple. Clique em **OK**, abra os Ajustes do Sistema, depois Privacidade e Segurança, e clique em **Abrir Mesmo Assim**. Confirme na janela que aparece. É uma vez só.
 
 ![Três passos: abra o Unfeed e clique em OK, clique em Abrir Mesmo Assim em Privacidade e Segurança, depois clique em Abrir Mesmo Assim de novo pra confirmar](docs/first-open-pt.png)
+
+[Veja a instalação](https://youtu.be/NSVKKwv9Ins) num vídeo de 1 minuto.
 
 Depois o Unfeed pergunta o que você quer ver, e você entra com o Google ou usa sem conta.
 

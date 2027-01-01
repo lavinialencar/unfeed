@@ -25,7 +25,7 @@ Está escrito en Swift y usa el motor web que ya viene con macOS. La descarga pe
 
 [![Mira la demo, 103 segundos con sonido. El mismo video, menos YouTube: una página de YouTube llena junto al mismo video en Unfeed](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)
 
-[Mira la demo](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7), 103 segundos. Empieza en la página de inicio de YouTube y termina en Unfeed.
+[Mira la demo](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7), 103 segundos. Empieza en la página de inicio de YouTube y termina en Unfeed. Hay más en el [sitio web](https://lavinialencar.com.br/en/lab/unfeed/).
 
 ## Una cola que se queda
 
@@ -51,7 +51,7 @@ En cualquier canal, en Suscripciones, Inicio o búsquedas, haz clic en el círcu
 
 ## Descargas
 
-![La ventana de descarga con tipo, calidad, formato y carpeta](docs/download.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/download.png"><img src="docs/download.gif" alt="La ventana de descarga con tipo, calidad, formato y carpeta"></picture>
 
 Abre el menú de 3 puntos de un video, en su miniatura o debajo del reproductor, y elige **Descargar video…**. Elige la calidad, el formato de archivo (MP4, MOV, MKV o WebM) y la carpeta. Solo para audio, están M4A, MP3, WAV y Opus. Una lista de descargas muestra el progreso y encuentra el archivo por ti. El mismo menú guarda la miniatura y la transcripción, como texto plano, texto con marcas de tiempo o subtítulos SRT.
 
@@ -59,7 +59,7 @@ Las descargas usan [yt-dlp](https://github.com/yt-dlp/yt-dlp) y [ffmpeg](https:/
 
 ## Tus canales, en grupos
 
-![Creando un grupo llamado Space con cuatro canales seleccionados](docs/groups.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/groups.png"><img src="docs/groups.gif" alt="Creando un grupo llamado Space con cuatro canales seleccionados"></picture>
 
 Empieza desde Suscripciones o desde la página de Canales. Elige los canales, ponle nombre al grupo y se convierte en un filtro en la parte superior de Suscripciones. Haz clic en Space y ves solo los videos de tus canales sobre el espacio. La página de Canales también te permite buscar, ordenar y cancelar suscripciones.
 
@@ -71,7 +71,7 @@ Music tiene su propia pestaña, junto a tus suscripciones, para que no necesites
 
 ## Solo los videos
 
-![Un video sin comentarios ni sugerencias a su alrededor, y los interruptores para anuncios, comentarios y el resto](docs/clean.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/clean.png"><img src="docs/clean.gif" alt="Los interruptores de comentarios y recomendaciones se apagan uno a uno, y cada parte desaparece de la página del video"></picture>
 
 **Eliminado desde el principio**
 
@@ -90,7 +90,7 @@ Music tiene su propia pestaña, junto a tus suscripciones, para que no necesites
 
 ## Sigue viendo mientras navegas
 
-![El canal de Kurzgesagt en Unfeed, con un video reproduciéndose todavía en la esquina inferior](docs/miniplayer.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/miniplayer.png"><img src="docs/miniplayer.gif" alt="El canal de Kurzgesagt en Unfeed, con un video reproduciéndose todavía en la esquina inferior"></picture>
 
 Abre otra página y el video se mueve a la esquina. Cubre la ventana con otra aplicación y flotará encima.
 
@@ -127,6 +127,8 @@ Descarga el archivo zip desde la [última versión](https://github.com/laviniale
 macOS dirá que no puede verificar Unfeed porque la aplicación no tiene la firma de pago de Apple. Haz clic en **Listo** (**Aceptar** en España), abre Configuración del Sistema (Ajustes del Sistema en España), luego Privacidad y seguridad, y haz clic en **Abrir de todos modos** (**Abrir igualmente** en España). Confirma en la ventana que aparece. Solo haces esto una vez.
 
 ![Tres pasos: abre Unfeed y haz clic en Listo, haz clic en Abrir de todos modos en Privacidad y seguridad, y luego haz clic en Abrir de todos modos de nuevo para confirmar](docs/first-open-en.png)
+
+[Mira la instalación](https://youtu.be/2oCdQ8iv2Ys) en un video de 1 minuto, en inglés.
 
 Luego Unfeed te pregunta qué quieres ver y te permite iniciar sesión con Google o usarlo sin una cuenta.
 

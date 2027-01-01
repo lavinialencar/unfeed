@@ -25,7 +25,7 @@ Unfeed apre YouTube in una sua finestra per Mac, **con un blocco annunci integra
 
 [![Guarda la demo, 103 secondi con audio. Stesso video, meno YouTube: una pagina affollata di YouTube accanto allo stesso video in Unfeed](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)
 
-[Guarda la demo](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7), 103 secondi. Inizia nella home page di YouTube e finisce in Unfeed.
+[Guarda la demo](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7), 103 secondi. Inizia nella home page di YouTube e finisce in Unfeed. Altre informazioni sul [sito web](https://lavinialencar.com.br/en/lab/unfeed/).
 
 ## Una coda che resta
 
@@ -51,7 +51,7 @@ Su qualsiasi canale, su Iscrizioni, Home o nella ricerca, fai clic sul cerchio s
 
 ## Download
 
-![La finestra di download con tipo, qualità, formato e cartella](docs/download.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/download.png"><img src="docs/download.gif" alt="La finestra di download con tipo, qualità, formato e cartella"></picture>
 
 Apri il menu a 3 puntini di un video, sulla sua miniatura o sotto il lettore, e scegli **Scarica video…**. Scegli la qualità, il formato del file (MP4, MOV, MKV o WebM) e la cartella. Solo per l'audio, ci sono M4A, MP3, WAV e Opus. Un elenco dei download mostra l'avanzamento e individua il file per te. Lo stesso menu salva la miniatura e la trascrizione, come testo normale, testo con orari o sottotitoli SRT.
 
@@ -59,7 +59,7 @@ I download usano [yt-dlp](https://github.com/yt-dlp/yt-dlp) e [ffmpeg](https://f
 
 ## I tuoi canali, in gruppi
 
-![Creazione di un gruppo chiamato Space con quattro canali selezionati](docs/groups.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/groups.png"><img src="docs/groups.gif" alt="Creazione di un gruppo chiamato Space con quattro canali selezionati"></picture>
 
 Inizia da Iscrizioni o dalla pagina Canali. Scegli i canali, dai un nome al gruppo, e questo diventa un filtro in cima a Iscrizioni. Fai clic su Space e vedi solo i video dei tuoi canali sullo spazio. La pagina Canali ti consente anche di cercare, ordinare e annullare l'iscrizione.
 
@@ -71,7 +71,7 @@ Music ha la sua scheda, accanto alle tue iscrizioni, così non ti serve una seco
 
 ## Solo i video
 
-![Un video senza commenti o suggerimenti intorno, e gli interruttori per annunci, commenti e il resto](docs/clean.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/clean.png"><img src="docs/clean.gif" alt="Gli interruttori di commenti e consigliati vengono spenti uno alla volta, e ogni parte scompare dalla pagina del video"></picture>
 
 **Rimossi dall'inizio**
 
@@ -90,7 +90,7 @@ Music ha la sua scheda, accanto alle tue iscrizioni, così non ti serve una seco
 
 ## Continua a guardare mentre navighi
 
-![Il canale di Kurzgesagt in Unfeed, con un video ancora in riproduzione nell'angolo in basso](docs/miniplayer.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/miniplayer.png"><img src="docs/miniplayer.gif" alt="Il canale di Kurzgesagt in Unfeed, con un video ancora in riproduzione nell'angolo in basso"></picture>
 
 Apri un'altra pagina e il video si sposta nell'angolo. Copri la finestra con un'altra app e fluttuerà in primo piano.
 
@@ -127,6 +127,8 @@ Scarica lo zip dall'[ultima release](https://github.com/lavinialencar/unfeed/rel
 macOS dirà che non può verificare Unfeed, perché l'app non ha la firma a pagamento di Apple. Clicca **Fine**, apri Impostazioni di Sistema, poi Privacy e sicurezza, e clicca **Apri comunque**. Conferma nella finestra che compare. Questa operazione si fa una sola volta.
 
 ![Tre passaggi: apri Unfeed e fai clic su Fine, fai clic su Apri comunque in Privacy e sicurezza, poi di nuovo su Apri comunque per confermare](docs/first-open-en.png)
+
+[Guarda l'installazione](https://youtu.be/2oCdQ8iv2Ys) in un video di 1 minuto, in inglese.
 
 Poi Unfeed chiede cosa vuoi vedere e ti permette di effettuare l'accesso con Google o di usarlo senza account.
 

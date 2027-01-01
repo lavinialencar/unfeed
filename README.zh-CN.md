@@ -25,7 +25,7 @@ Unfeed 在专属的 Mac 窗口中打开 YouTube，**内置广告拦截器**，�
 
 [![观看演示，带声音的 103 秒。同样的视频，更清爽的 YouTube：拥挤的 YouTube 页面旁边是 Unfeed 中的同一个视频](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)
 
-[观看演示](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)，103 秒。从 YouTube 首页开始，到 Unfeed 结束。
+[观看演示](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)，103 秒。从 YouTube 首页开始，到 Unfeed 结束。更多内容见[网站](https://lavinialencar.com.br/en/lab/unfeed/)（英文）。
 
 ## 不会消失的播放队列
 
@@ -51,7 +51,7 @@ Unfeed 在专属的 Mac 窗口中打开 YouTube，**内置广告拦截器**，�
 
 ## 下载
 
-![包含类型、画质、格式和文件夹的下载窗口](docs/download.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/download.png"><img src="docs/download.gif" alt="包含类型、画质、格式和文件夹的下载窗口"></picture>
 
 打开视频的三点菜单（在封面或播放器下方），然后选择**下载视频**。选择画质、文件格式（MP4、MOV、MKV 或 WebM）以及文件夹。如果只需要音频，有 M4A、MP3、WAV 和 Opus 可选。下载列表会显示进度并为你找到文件。通过同一个菜单还可以保存封面以及文字稿（支持纯文本、带时间戳的文本或 SRT 字幕）。
 
@@ -59,7 +59,7 @@ Unfeed 在专属的 Mac 窗口中打开 YouTube，**内置广告拦截器**，�
 
 ## 将你的频道分类管理
 
-![创建名为“Space”的分组并选中了四个频道](docs/groups.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/groups.png"><img src="docs/groups.gif" alt="创建名为“Space”的分组并选中了四个频道"></picture>
 
 从订阅页面或频道页面开始。选择频道，为分组命名，它就会变成订阅页面顶部的筛选器。例如点击“Space”，就只会看到太空类频道的视频。频道页面还允许你进行搜索、排序和取消订阅。
 
@@ -71,7 +71,7 @@ Unfeed 在专属的 Mac 窗口中打开 YouTube，**内置广告拦截器**，�
 
 ## 只留视频
 
-![没有评论或周围推荐的视频，以及用于广告、评论及其他内容的开关](docs/clean.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/clean.png"><img src="docs/clean.gif" alt="依次关闭评论和推荐的开关，对应的部分从视频页面消失"></picture>
 
 **从一开始就移除**
 
@@ -90,7 +90,7 @@ Unfeed 在专属的 Mac 窗口中打开 YouTube，**内置广告拦截器**，�
 
 ## 边浏览边观看
 
-![Unfeed 中的 Kurzgesagt 频道，右下角仍然在播放视频](docs/miniplayer.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/miniplayer.png"><img src="docs/miniplayer.gif" alt="Unfeed 中的 Kurzgesagt 频道，右下角仍然在播放视频"></picture>
 
 打开另一个页面，视频就会移动到角落。用另一个应用盖住窗口时，它会浮在最上方。
 
@@ -127,6 +127,8 @@ brew install --cask lavinialencar/unfeed/unfeed
 macOS 会提示无法验证 Unfeed，因为该应用没有 Apple 的付费签名。点击**完成**，打开“系统设置”，然后进入“隐私与安全性”，点击**仍要打开**。在弹出的窗口中确认。你只需要做这一次。
 
 ![三个步骤：打开 Unfeed 并点击完成，在隐私与安全性中点击仍要打开，然后再次点击仍要打开进行确认](docs/first-open-en.png)
+
+[观看安装视频](https://youtu.be/2oCdQ8iv2Ys)（1 分钟，英文）。
 
 之后 Unfeed 会询问你想看什么内容，并允许你登录 Google 账号或在不登录的情况下使用。
 

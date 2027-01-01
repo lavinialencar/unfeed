@@ -25,7 +25,7 @@ Il est écrit en Swift et utilise le moteur web déjà inclus dans macOS. Le té
 
 [![Regarder la démo, 103 secondes avec du son. Même vidéo, moins de YouTube : une page YouTube encombrée à côté de la même vidéo dans Unfeed](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)
 
-[Regarder la démo](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7), 103 secondes. Elle commence sur la page d'accueil de YouTube et se termine dans Unfeed.
+[Regarder la démo](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7), 103 secondes. Elle commence sur la page d'accueil de YouTube et se termine dans Unfeed. Plus d'infos sur le [site web](https://lavinialencar.com.br/en/lab/unfeed/).
 
 ## Une file d'attente qui reste
 
@@ -51,7 +51,7 @@ Sur n'importe quelle chaîne, dans Abonnements, Accueil ou la recherche, cliquez
 
 ## Téléchargements
 
-![La fenêtre de téléchargement avec le type, la qualité, le format et le dossier](docs/download.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/download.png"><img src="docs/download.gif" alt="La fenêtre de téléchargement avec le type, la qualité, le format et le dossier"></picture>
 
 Ouvrez le menu à 3 points d'une vidéo, sur sa miniature ou sous le lecteur, et choisissez **Télécharger la vidéo…**. Choisissez la qualité, le format de fichier (MP4, MOV, MKV ou WebM) et le dossier. Pour l'audio seul, il y a M4A, MP3, WAV et Opus. Une liste de téléchargement affiche la progression et localise le fichier pour vous. Le même menu enregistre la miniature et la transcription, sous forme de texte brut, de texte avec les horodatages ou de sous-titres SRT.
 
@@ -59,7 +59,7 @@ Les téléchargements utilisent [yt-dlp](https://github.com/yt-dlp/yt-dlp) et [f
 
 ## Vos chaînes, par groupes
 
-![Création d'un groupe nommé Space avec quatre chaînes sélectionnées](docs/groups.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/groups.png"><img src="docs/groups.gif" alt="Création d'un groupe nommé Space avec quatre chaînes sélectionnées"></picture>
 
 Commencez depuis Abonnements ou depuis la page Chaînes. Choisissez les chaînes, nommez le groupe, et il devient un filtre en haut de la page Abonnements. Cliquez sur Space et vous ne voyez que les vidéos de vos chaînes sur l'espace. La page Chaînes permet également de rechercher, trier et se désabonner.
 
@@ -71,7 +71,7 @@ Music possède son propre onglet, à côté de vos abonnements, de sorte que vou
 
 ## Uniquement les vidéos
 
-![Une vidéo sans commentaires ni suggestions autour, et les interrupteurs pour les publicités, les commentaires et le reste](docs/clean.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/clean.png"><img src="docs/clean.gif" alt="Les interrupteurs des commentaires et des recommandations sont désactivés un à un, et chaque partie disparaît de la page de la vidéo"></picture>
 
 **Supprimé dès le départ**
 
@@ -90,7 +90,7 @@ Music possède son propre onglet, à côté de vos abonnements, de sorte que vou
 
 ## Continuer à regarder pendant que vous naviguez
 
-![La chaîne de Kurzgesagt dans Unfeed, avec une vidéo en cours de lecture dans le coin inférieur](docs/miniplayer.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/miniplayer.png"><img src="docs/miniplayer.gif" alt="La chaîne de Kurzgesagt dans Unfeed, avec une vidéo en cours de lecture dans le coin inférieur"></picture>
 
 Ouvrez une autre page et la vidéo se déplace dans le coin. Recouvrez la fenêtre avec une autre application et elle flotte au premier plan.
 
@@ -127,6 +127,8 @@ Téléchargez le fichier zip depuis la [dernière version](https://github.com/la
 macOS indiquera qu'il ne peut pas vérifier Unfeed, car l'application ne dispose pas de la signature payante d'Apple. Cliquez sur **Terminé**, ouvrez Réglages Système, puis Confidentialité et sécurité, et cliquez sur **Ouvrir quand même**. Confirmez dans la fenêtre qui s'affiche. Vous ne le faites qu'une seule fois.
 
 ![Trois étapes : ouvrez Unfeed et cliquez sur Terminé, cliquez sur Ouvrir quand même dans Confidentialité et sécurité, puis de nouveau sur Ouvrir quand même pour confirmer](docs/first-open-en.png)
+
+[Regarder l'installation](https://youtu.be/2oCdQ8iv2Ys) dans une vidéo d'une minute, en anglais.
 
 Ensuite, Unfeed demande ce que vous souhaitez voir et vous permet de vous connecter avec Google ou de l'utiliser sans compte.
 

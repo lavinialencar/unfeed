@@ -25,7 +25,7 @@ Unfeed 以專屬的 Mac 視窗開啟 YouTube，**內建廣告封鎖功能**，�
 
 [![觀看示範影片，103 秒有聲。一樣的影片，更少的 YouTube：擁擠的 YouTube 頁面旁顯示 Unfeed 中的相同影片](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)
 
-[觀看示範影片](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)，103 秒。從 YouTube 首頁開始，在 Unfeed 中結束。
+[觀看示範影片](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)，103 秒。從 YouTube 首頁開始，在 Unfeed 中結束。更多內容請見[網站](https://lavinialencar.com.br/en/lab/unfeed/)（英文）。
 
 ## 隨時保留的佇列
 
@@ -51,7 +51,7 @@ Unfeed 以專屬的 Mac 視窗開啟 YouTube，**內建廣告封鎖功能**，�
 
 ## 下載
 
-![包含類型、畫質、格式與檔案夾的下載視窗](docs/download.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/download.png"><img src="docs/download.gif" alt="包含類型、畫質、格式與檔案夾的下載視窗"></picture>
 
 開啟影片的 三點選單（位於縮圖上或播放器下方），然後選擇**下載影片…**。選擇畫質、檔案格式（MP4、MOV、MKV 或 WebM）與檔案夾。若只要音訊，則有 M4A、MP3、WAV 與 Opus。下載清單會顯示進度並為你找出檔案。相同的選單也能儲存縮圖與轉錄稿（可選擇純文字、帶時間的文字或 SRT 字幕）。
 
@@ -59,7 +59,7 @@ Unfeed 以專屬的 Mac 視窗開啟 YouTube，**內建廣告封鎖功能**，�
 
 ## 將你的頻道分組
 
-![建立名為 Space 的群組並選取四個頻道](docs/groups.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/groups.png"><img src="docs/groups.gif" alt="建立名為 Space 的群組並選取四個頻道"></picture>
 
 從訂閱內容或頻道頁面開始。選取頻道、命名群組，它就會變成訂閱內容頂端的一個篩選條件。點一下 Space，你就只會看到來自你太空頻道的影片。頻道頁面也支援搜尋、排序與取消訂閱。
 
@@ -71,7 +71,7 @@ Unfeed 以專屬的 Mac 視窗開啟 YouTube，**內建廣告封鎖功能**，�
 
 ## 只保留影片
 
-![沒有留言或周圍推薦內容的影片，以及用於廣告、留言和其他項目的開關](docs/clean.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/clean.png"><img src="docs/clean.gif" alt="依序關閉留言和推薦的開關，對應的部分從影片頁面消失"></picture>
 
 **一開始就移除**
 
@@ -90,7 +90,7 @@ Unfeed 以專屬的 Mac 視窗開啟 YouTube，**內建廣告封鎖功能**，�
 
 ## 瀏覽時持續觀看
 
-![Unfeed 中的 Kurzgesagt 頻道，影片仍在下方角落播放](docs/miniplayer.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/miniplayer.png"><img src="docs/miniplayer.gif" alt="Unfeed 中的 Kurzgesagt 頻道，影片仍在下方角落播放"></picture>
 
 開啟另一個頁面，影片就會移至角落。用另一個 App 覆蓋視窗，它就會浮動在最上方。
 
@@ -127,6 +127,8 @@ brew install --cask lavinialencar/unfeed/unfeed
 macOS 會顯示無法驗證 Unfeed，因為該 App 沒有 Apple 的付費簽章。請點一下**完成**，打開系統設定，接著前往隱私權與安全性，然後點一下**強制打開**。在跳出的視窗中確認。這個步驟只需要做一次。
 
 ![三個步驟：打開 Unfeed 並點一下完成，在隱私權與安全性中點一下強制打開，然後再次點一下強制打開以進行確認](docs/first-open-en.png)
+
+[觀看安裝影片](https://youtu.be/2oCdQ8iv2Ys)（1 分鐘，英文）。
 
 接著 Unfeed 會詢問你想看什麼內容，並允許你使用 Google 帳號登入或在不使用帳號的情況下使用。
 

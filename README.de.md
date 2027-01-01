@@ -25,7 +25,7 @@ Es ist in Swift geschrieben und nutzt die Web-Engine, die bereits in macOS entha
 
 [![Demo ansehen, 103 Sekunden mit Ton. Dasselbe Video, weniger YouTube: eine überfüllte YouTube-Seite neben demselben Video in Unfeed](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)
 
-[Demo ansehen](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7), 103 Sekunden. Es startet auf der YouTube-Startseite und endet in Unfeed.
+[Demo ansehen](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7), 103 Sekunden. Es startet auf der YouTube-Startseite und endet in Unfeed. Mehr dazu auf der [Website](https://lavinialencar.com.br/en/lab/unfeed/).
 
 ## Eine Warteschlange, die bleibt
 
@@ -51,7 +51,7 @@ Klicke auf einem beliebigen Kanal, unter Abos, Startseite oder in der Suche auf 
 
 ## Downloads
 
-![Das Download-Fenster mit Typ, Qualität, Format und Ordner](docs/download.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/download.png"><img src="docs/download.gif" alt="Das Download-Fenster mit Typ, Qualität, Format und Ordner"></picture>
 
 Öffne das Drei-Punkte-Menü eines Videos (auf dessen Miniaturansicht oder unter dem Player) und wähle **Video herunterladen…**. Wähle die Qualität, das Dateiformat (MP4, MOV, MKV oder WebM) und den Ordner. Für reines Audio stehen M4A, MP3, WAV und Opus zur Verfügung. Eine Download-Liste zeigt den Fortschritt und findet die Datei für dich. Dasselbe Menü speichert die Miniaturansicht und das Transkript als Klartext, Text mit Zeitangaben oder SRT-Untertitel.
 
@@ -59,7 +59,7 @@ Downloads nutzen [yt-dlp](https://github.com/yt-dlp/yt-dlp) und [ffmpeg](https:/
 
 ## Deine Kanäle in Gruppen
 
-![Erstellung einer Gruppe namens Space mit vier ausgewählten Kanälen](docs/groups.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/groups.png"><img src="docs/groups.gif" alt="Erstellung einer Gruppe namens Space mit vier ausgewählten Kanälen"></picture>
 
 Starte bei den Abos oder auf der Kanalseite. Wähle die Kanäle aus, benenne die Gruppe, und sie wird zu einem Filter oben in den Abos. Klicke auf Space, und du siehst nur Videos von deinen Space-Kanälen. Auf der Kanalseite kannst du außerdem suchen, sortieren und Abos beenden.
 
@@ -71,7 +71,7 @@ Music hat einen eigenen Tab neben deinen Abos, sodass du keine zweite App oder e
 
 ## Nur die Videos
 
-![Ein Video ohne Kommentare oder Vorschläge drumherum sowie die Schalter für Werbung, Kommentare und den Rest](docs/clean.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/clean.png"><img src="docs/clean.gif" alt="Die Schalter für Kommentare und Empfehlungen werden nacheinander ausgeschaltet, und der jeweilige Bereich verschwindet von der Videoseite"></picture>
 
 **Von Anfang an weg**
 
@@ -90,7 +90,7 @@ Music hat einen eigenen Tab neben deinen Abos, sodass du keine zweite App oder e
 
 ## Beim Stöbern weiterschauen
 
-![Der Kanal von Kurzgesagt in Unfeed, während unten in der Ecke noch ein Video abgespielt wird](docs/miniplayer.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/miniplayer.png"><img src="docs/miniplayer.gif" alt="Der Kanal von Kurzgesagt in Unfeed, während unten in der Ecke noch ein Video abgespielt wird"></picture>
 
 Öffne eine andere Seite, und das Video wandert in die Ecke. Verdeckt eine andere App das Fenster, schwebt das Video darüber.
 
@@ -127,6 +127,8 @@ Lade die Zip-Datei aus dem [neuesten Release](https://github.com/lavinialencar/u
 macOS zeigt an, dass Unfeed nicht verifiziert werden kann, da die App nicht über Apples kostenpflichtige Signatur verfügt. Klicke auf **Fertig**, öffne die Systemeinstellungen, gehe zu Datenschutz & Sicherheit und klicke auf **Dennoch öffnen**. Bestätige dies in dem sich öffnenden Fenster. Das musst du nur einmal machen.
 
 ![Drei Schritte: Unfeed öffnen und auf Fertig klicken, in Datenschutz & Sicherheit auf Dennoch öffnen klicken und dann zur Bestätigung nochmals auf Dennoch öffnen klicken](docs/first-open-en.png)
+
+[Installation ansehen](https://youtu.be/2oCdQ8iv2Ys), ein Video von 1 Minute auf Englisch.
 
 Danach fragt Unfeed, was du sehen möchtest, und lässt dich mit Google anmelden oder die App ohne Konto nutzen.
 

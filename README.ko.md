@@ -25,7 +25,7 @@ Swift로 작성되었으며 macOS에 기본 포함된 웹 엔진을 사용합니
 
 [![데모 영상 시청, 소리가 나오는 103초 분량. 동일한 동영상, 더 적은 YouTube: 복잡한 YouTube 페이지와 Unfeed의 동일한 동영상 비교](docs/demo-cover.jpg)](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7)
 
-[데모 영상 시청하기](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7), 103초 분량입니다. YouTube 홈 페이지에서 시작하여 Unfeed에서 끝납니다.
+[데모 영상 시청하기](https://lavinialencar.com.br/assets/unfeed-demo.mp4?v=7), 103초 분량입니다. YouTube 홈 페이지에서 시작하여 Unfeed에서 끝납니다. 자세한 내용은 [웹사이트](https://lavinialencar.com.br/en/lab/unfeed/)(영어)에서 볼 수 있습니다.
 
 ## 사라지지 않는 대기열
 
@@ -51,7 +51,7 @@ macOS 15.4 이상이 필요합니다. [YouTube 광고 차단에 대해 알아야
 
 ## 다운로드
 
-![유형, 화질, 형식, 폴더가 표시된 다운로드 윈도우](docs/download.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/download.png"><img src="docs/download.gif" alt="유형, 화질, 형식, 폴더가 표시된 다운로드 윈도우"></picture>
 
 썸네일 위나 플레이어 아래에 있는 동영상의 점 3개 메뉴를 열고 **동영상 다운로드…**를 선택합니다. 화질, 파일 형식(MP4, MOV, MKV 또는 WebM) 및 폴더를 선택합니다. 오디오 전용의 경우 M4A, MP3, WAV, Opus를 사용할 수 있습니다. 다운로드 목록에서 진행 상황을 확인하고 파일을 찾을 수 있습니다. 같은 메뉴에서 썸네일과 스크립트를 일반 텍스트, 타임스탬프가 포함된 텍스트 또는 SRT 자막으로 저장할 수 있습니다.
 
@@ -59,7 +59,7 @@ macOS 15.4 이상이 필요합니다. [YouTube 광고 차단에 대해 알아야
 
 ## 그룹으로 관리하는 채널
 
-![Space라는 이름의 그룹에 4개의 채널이 선택되어 생성되는 모습](docs/groups.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/groups.png"><img src="docs/groups.gif" alt="Space라는 이름의 그룹에 4개의 채널이 선택되어 생성되는 모습"></picture>
 
 구독 또는 채널 페이지에서 시작합니다. 채널을 선택하고 그룹 이름을 지정하면 구독 페이지 상단에 필터가 생성됩니다. Space를 클릭하면 우주 관련 채널의 동영상만 볼 수 있습니다. 채널 페이지에서는 검색, 정렬, 구독 취소도 할 수 있습니다.
 
@@ -71,7 +71,7 @@ macOS 15.4 이상이 필요합니다. [YouTube 광고 차단에 대해 알아야
 
 ## 동영상에만 집중
 
-![댓글이나 추천 없이 동영상만 표시되며 광고, 댓글 등의 스위치가 있는 모습](docs/clean.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/clean.png"><img src="docs/clean.gif" alt="댓글과 추천 스위치를 하나씩 끄면 해당 부분이 동영상 페이지에서 사라지는 모습"></picture>
 
 **처음부터 제거된 항목**
 
@@ -90,7 +90,7 @@ macOS 15.4 이상이 필요합니다. [YouTube 광고 차단에 대해 알아야
 
 ## 탐색 중에도 계속 시청
 
-![Unfeed의 Kurzgesagt 채널에서 동영상이 구석에서 계속 재생되는 모습](docs/miniplayer.png)
+<picture><source media="(prefers-reduced-motion: reduce)" srcset="docs/miniplayer.png"><img src="docs/miniplayer.gif" alt="Unfeed의 Kurzgesagt 채널에서 동영상이 구석에서 계속 재생되는 모습"></picture>
 
 다른 페이지를 열면 동영상이 구석로 이동합니다. 다른 앱으로 창을 가리면 위에 떠 있습니다.
 
@@ -127,6 +127,8 @@ brew install --cask lavinialencar/unfeed/unfeed
 Unfeed에 Apple의 유료 서명이 없기 때문에 macOS에서 Unfeed를 확인할 수 없다는 경고가 표시됩니다. **완료**를 클릭하고 시스템 설정으로 이동한 다음 개인정보 보호 및 보안을 선택하고 **그래도 열기**를 클릭합니다. 나타나는 창에서 확인합니다. 이 작업은 처음에 한 번만 수행합니다.
 
 ![세 단계: Unfeed를 열고 완료 클릭, 개인정보 보호 및 보안에서 그래도 열기 클릭, 확인을 위해 그래도 열기 다시 클릭](docs/first-open-en.png)
+
+[설치 과정을 동영상으로 보기](https://youtu.be/2oCdQ8iv2Ys)(1분, 영어).
 
 그런 다음 Unfeed가 보고 싶은 콘텐츠를 묻고 Google 계정으로 로그인하거나 계정 없이 사용할 수 있도록 허용합니다.
 
